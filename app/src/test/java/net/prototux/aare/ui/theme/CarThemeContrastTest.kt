@@ -70,8 +70,8 @@ class CarThemeContrastTest {
     }
 
     @Test
-    fun unknownIdFallsBackToAare() {
-        assertEquals(AareTheme, CarThemes.byId("gone"))
-        assertEquals(AareTheme, CarThemes.byId(null))
+    fun unknownIdFallsBackToDashDeck() {
+        assertEquals(DashDeckTheme, CarThemes.byId("gone"))
+        assertEquals(DashDeckTheme, CarThemes.byId(null))
     }
 }

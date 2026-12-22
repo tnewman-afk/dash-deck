@@ -1,4 +1,4 @@
-<p>AARE is an open-source replacement for the phone side of Android Auto. Plug your phone into the car, or connect wirelessly, and get your navigation, music, messages and voice assistant on the car's screen, with the apps you choose. No Google Play Services, no account.</p>
+<p>DashDeck is an open-source replacement for the phone side of Android Auto. Plug your phone into the car, or connect wirelessly, and get your navigation, music, messages and voice assistant on the car's screen, with the apps you choose. No Google Play Services, no account.</p>
 
 <p><b>Your apps on the car screen</b></p>
 <ul>
@@ -21,6 +21,8 @@
 
 <p><b>Good to know</b></p>
 <ul>
-<li>Many factory head units only accept a certificate issued by Google. AARE can download the one extracted from the Android Auto app, from a third-party repository, only when you tap it; head units that don't check work without it. See the README for the list of tested cars.</li>
+<li>Many factory head units only accept a certificate issued by Google. DashDeck can download the one extracted from the Android Auto app, from a third-party repository, only when you tap it; head units that don't check work without it. See the README for the list of tested cars.</li>
 <li>Some features need a recent Android version, root or Shizuku: the app says which.</li>
 </ul>
+
+DashDeck is a modified version of AARE by prototux and contributors (GPL-3.0-or-later).

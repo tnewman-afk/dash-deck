@@ -8,10 +8,7 @@
       defines it, so we define it (normal protection) and hold it. Newer library versions ignore it
       on phones: those apps need our signing digest in their allow-list instead (see docs).
     -->
-    <permission
-        android:name="android.car.permission.TEMPLATE_RENDERER"
-        android:protectionLevel="normal"
-        tools:ignore="ReservedSystemPermission" />
+    <!-- The definition itself is in src/full/AndroidManifest.xml: see the flavors in build.gradle.kts. -->
     <uses-permission android:name="android.car.permission.TEMPLATE_RENDERER" />
 
     <uses-permission android:name="android.permission.INTERNET" />
@@ -194,7 +191,7 @@
         <!-- Car tools for the voice assistant (CarControlProvider checks the caller). -->
         <provider
             android:name=".host.CarControlProvider"
-            android:authorities="net.prototux.aare.car"
+            android:authorities="${applicationId}.car"
             android:exported="true" />
 
         <!-- aare:// links in an assistant's reply (a notification action, a link in its app): see

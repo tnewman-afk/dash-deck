@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What DashDeck adds to AARE. A file of its own, so that upstream's strings.xml merges cleanly. -->
+<resources>
+    <string name="dashdeck_credit" translatable="false">DashDeck is a modified version of AARE by prototux and its contributors, thanked below. Licensed under GPL-3.0-or-later, like AARE. The links here are to the original project: please don\'t report DashDeck\'s bugs there.</string>
+    <string name="hyperos_title" translatable="false">Xiaomi background limits</string>
+    <string name="hyperos_subtitle" translatable="false">HyperOS stops DashDeck from starting with the car and from opening its screens. Allow Autostart, Show on Lock screen and Open new windows while running in the background</string>
+    <string name="hyperos_autostart" translatable="false">Autostart (HyperOS)</string>
+    <string name="hyperos_lock_screen" translatable="false">Show on Lock screen (HyperOS)</string>
+    <string name="hyperos_background_start" translatable="false">Open windows from the background (HyperOS)</string>
+    <string name="hyperos_battery" translatable="false">No battery restrictions</string>
+    <string name="nav_setup_title" translatable="false">%1$s in the car</string>
+    <string name="nav_setup_subtitle" translatable="false">These only accept Google\'s Android Auto. DashDeck runs them on a car-sized screen of their own through Shizuku instead, also while driving and with the phone locked</string>
+    <string name="nav_setup_action" translatable="false">Turn on</string>
+</resources>

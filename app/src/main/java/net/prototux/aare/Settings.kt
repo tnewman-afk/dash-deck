@@ -209,7 +209,7 @@ class Settings(context: Context) {
      * ("car_style"): CarPlay's keeps its look, everyone else gets AARE's.
      */
     var carThemeId: String
-        get() = prefs.getString("style_theme", null) ?: if (legacyCarPlay) "carplay" else "aare"
+        get() = prefs.getString("style_theme", null) ?: if (legacyCarPlay) "carplay" else "dashdeck"
         set(v) = prefs.edit { putString("style_theme", v) }
 
     /** The car screen's layout, an id from `CarLayout`: [carThemeId]'s rule for the old setting. */

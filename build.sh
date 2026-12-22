@@ -1,7 +1,7 @@
 #!/bin/sh
-# Builds the debug APK (app/build/outputs/apk/debug/app-debug.apk) or runs the given Gradle tasks:
+# Builds the debug APK (app/build/outputs/apk/full/debug/app-full-debug.apk) or runs the given Gradle tasks:
 #
-#   ./build.sh                    assembleDebug
+#   ./build.sh                    assembleFullDebug
 #   ./build.sh :aap:test          protocol tests
 #
 # Gradle and the Android Gradle plugin want a JDK 17-21: JAVA_HOME is used if it is one, otherwise
@@ -28,7 +28,7 @@ if [ -z "$JAVA_HOME" ]; then
     exit 1
 fi
 export JAVA_HOME
-[ $# -eq 0 ] && set -- assembleDebug
+[ $# -eq 0 ] && set -- assembleFullDebug
 
 if [ -n "$AARE_BUILD_MEMORY" ] && command -v systemd-run >/dev/null 2>&1; then
     exec systemd-run --user --scope --quiet -p MemoryMax="$AARE_BUILD_MEMORY" -p MemorySwapMax=0 ./gradlew "$@"

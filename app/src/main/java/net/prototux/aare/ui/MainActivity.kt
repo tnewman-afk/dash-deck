@@ -50,6 +50,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
@@ -125,8 +126,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -248,7 +251,12 @@ private enum class Page(val titleRes: Int, val subtitleRes: Int, val icon: Image
     ADVANCED(R.string.setup_page_advanced_title, R.string.setup_page_advanced_subtitle, Icons.Rounded.Tune),
     ABOUT(R.string.setup_page_about_title, R.string.setup_page_about_subtitle, Icons.Rounded.Info),
     /** Opened from [AUDIO], not listed on the home screen. */
-    VISUALS(R.string.visuals_title, R.string.visualizer_toggle_subtitle, Icons.Rounded.GraphicEq, parent = AUDIO),
+    VISUALS(R.string.visuals_title, R.string.visualizer_toggle_subtitle, Icons.Rounded.GraphicEq, parent = AUDIO);
+
+    companion object {
+        /** The home screen's tiles; the other pages are listed under them. */
+        val TILES = listOf(CAR_SCREEN, APPS, AUDIO, CONNECTION)
+    }
 }
 
 @Composable
@@ -287,9 +295,18 @@ private fun Home() {
                 item { CertificateExpiryBanner() }
                 item { StatusCard(state) }
                 item { Setup(state, refresh, { refresh++ }) { page = it } }
+                item { NavigationSetupCard(settings, refresh) }
+                items(Page.TILES.chunked(2)) { pair ->
+                    // As tall as the taller of the two, whose text may wrap once more.
+                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        pair.forEach { p ->
+                            PageTile(stringResource(p.titleRes), stringResource(p.subtitleRes), p.icon, Modifier.weight(1f).fillMaxHeight()) { page = p }
+                        }
+                    }
+                }
                 item {
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(MaterialTheme.colorScheme.surfaceContainer)) {
-                        Page.entries.filter { it.parent == null }.forEach { CategoryRow(it) { page = it } }
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(MaterialTheme.colorScheme.surfaceContainer).padding(vertical = 6.dp)) {
+                        Page.entries.filter { it.parent == null && it !in Page.TILES }.forEach { CategoryRow(it) { page = it } }
                     }
                 }
             }
@@ -342,8 +359,8 @@ private fun Home() {
 @Composable
 private fun CategoryRow(page: Page, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(page.icon, null, tint = MaterialTheme.colorScheme.primary)
-        Spacer(Modifier.width(18.dp))
+        IconChip(page.icon)
+        Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
             Text(stringResource(page.titleRes), style = MaterialTheme.typography.bodyLarge)
             Text(stringResource(page.subtitleRes), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -355,12 +372,13 @@ private fun CategoryRow(page: Page, onClick: () -> Unit) {
 @Composable
 private fun Header() {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
-            Icon(Icons.Rounded.DirectionsCar, null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+        // The launcher icon's own drawing: its artwork fills the middle two thirds, hence the larger image.
+        Box(Modifier.size(48.dp).clip(RoundedCornerShape(15.dp)).background(Hero.top), contentAlignment = Alignment.Center) {
+            Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.requiredSize(72.dp))
         }
         Spacer(Modifier.width(14.dp))
         Column {
-            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(stringResource(R.string.setup_tagline), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
@@ -463,9 +481,11 @@ private fun OldAndroidNotice(settings: Settings) {
 @Composable
 private fun StatusCard(state: ProjectionService.State) {
     val ctx = LocalContext.current
-    val bg = if (state.connected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(bg).padding(24.dp)) {
-        Text(if (state.connected) state.status else stringResource(R.string.notif_status_not_connected), style = MaterialTheme.typography.titleLarge)
+    // Night colours in either phone theme (see Hero), so every text here names its own.
+    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))) {
+    RoadBackdrop(state.connected, Modifier.matchParentSize())
+    Column(Modifier.fillMaxWidth().padding(24.dp)) {
+        Text(if (state.connected) state.status else stringResource(R.string.notif_status_not_connected), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, color = Hero.text)
         Spacer(Modifier.height(6.dp))
         val certLabel = stringResource(R.string.setup_status_certificate, state.certificate)
         val disconnectedHint = stringResource(R.string.setup_status_disconnected_hint)
@@ -473,26 +493,27 @@ private fun StatusCard(state: ProjectionService.State) {
             state.connected -> listOf(state.transport, state.video, certLabel).filter { it.isNotBlank() }.joinToString("\n")
             else -> disconnectedHint
         }
-        Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(detail, style = MaterialTheme.typography.bodyMedium, color = Hero.muted)
         state.lastError?.let {
             Spacer(Modifier.height(8.dp))
-            Text(stringResource(R.string.setup_status_last_error, it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            Text(stringResource(R.string.setup_status_last_error, it), style = MaterialTheme.typography.bodySmall, color = Hero.error)
         }
         // The same Trust as the notification's, for when notifications are off.
         state.pendingTrust?.let { p ->
             Spacer(Modifier.height(8.dp))
-            Text(stringResource(R.string.notif_trust_reconnect_suffix, stringResource(R.string.notif_trust_warning)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.notif_trust_reconnect_suffix, stringResource(R.string.notif_trust_warning)), style = MaterialTheme.typography.bodySmall, color = Hero.muted)
             Spacer(Modifier.height(8.dp))
             val trustLabel = stringResource(if (p.changed) R.string.setup_trust_new_cert else R.string.setup_trust_head_unit)
             Pill(stringResource(R.string.setup_trust_fingerprint_suffix, trustLabel, p.fingerprint.take(16)), null) { ProjectionService.trust(ctx, p.peerKey, p.fingerprint) }
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(28.dp))
         // Disconnect goes below the preview when both don't fit: squeezed beside it, it had no
         // room left and its label wrapped a letter a line.
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Pill(stringResource(R.string.setup_preview_car_screen), Icons.Rounded.Tv) { ctx.startActivity(Intent(ctx, CarPreviewActivity::class.java)) }
             if (state.connected) Pill(stringResource(R.string.setup_disconnect), null) { ProjectionService.disconnect(ctx) }
         }
+    }
     }
 }
 
@@ -563,6 +584,8 @@ private fun Setup(state: ProjectionService.State, refresh: Int, recheck: () -> U
                 }
             SetupChecklist.Item.NOTIFICATION_ACCESS -> Check(stringResource(R.string.setup_check_notification_access_title),
                 stringResource(R.string.setup_check_notification_access_subtitle), row.done) { ctx.openFix(Capability.NOTIFICATION_LISTENER) }
+            SetupChecklist.Item.HYPEROS -> Check(stringResource(R.string.hyperos_title),
+                stringResource(R.string.hyperos_subtitle), row.done) { ctx.openFix(Capability.HYPEROS_BACKGROUND) }
             SetupChecklist.Item.AUDIO ->
                 Check(stringResource(R.string.audio_settings_title), stringResource(R.string.setup_check_audio_subtitle), row.done) { open(Page.AUDIO) }
         }
@@ -2580,6 +2603,8 @@ private fun AboutScreen() {
     val ctx = LocalContext.current
     Section(stringResource(R.string.about_section_what_title)) {
         Text(stringResource(R.string.about_text), style = MaterialTheme.typography.bodyMedium)
+        Spacer(Modifier.height(8.dp))
+        Text(stringResource(R.string.dashdeck_credit), style = MaterialTheme.typography.bodyMedium)
     }
     Spacer(Modifier.height(16.dp))
     Section(stringResource(R.string.about_section_links_title)) {

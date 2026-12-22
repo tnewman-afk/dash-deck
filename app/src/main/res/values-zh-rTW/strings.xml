@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AARE</string>
-    <string name="mirror_touch_description">讓你在車上使用手機畫面：AARE 會把在車機螢幕上的觸控操作傳送到手機，並檢查目前最前方的軟體，以便行駛時暫停手機畫面，導航軟體除外。AARE 不會讀取其他任何內容。</string>
+    <string name="app_name">DashDeck</string>
+    <string name="mirror_touch_description">讓你在車上使用手機畫面：DashDeck 會把在車機螢幕上的觸控操作傳送到手機，並檢查目前最前方的軟體，以便行駛時暫停手機畫面，導航軟體除外。DashDeck 不會讀取其他任何內容。</string>
     <string name="mirror_locked_placeholder">手機鎖定時，手機畫面會暫停。請解鎖手機以顯示畫面。</string>
-    <string name="mirror_driving_no_accessibility">行駛時手機畫面會暫停。若要在行駛時顯示導航軟體，請在手機的無障礙設定中開啟 AARE：這樣 AARE 才能知道目前開啟的是哪個軟體。</string>
+    <string name="mirror_driving_no_accessibility">行駛時手機畫面會暫停。若要在行駛時顯示導航軟體，請在手機的無障礙設定中開啟 DashDeck：這樣 DashDeck 才能知道目前開啟的是哪個軟體。</string>
     <string name="mirror_driving_nav_only">行駛時手機畫面會暫停，僅顯示導航軟體。</string>
-    <string name="mirror_need_screen_capture">手機畫面需要 Android 的螢幕擷取權限。請在手機上開啟 AARE 的車用音訊設定，點選「螢幕擷取權限」，然後選擇「整個螢幕」。</string>
-    <string name="mirror_capture_failed">Android 拒絕分享手機畫面。請在手機上的 AARE 車用音訊設定中再次點選「螢幕擷取權限」，然後選擇「整個螢幕」。</string>
-    <string name="mirror_need_accessibility">若要在車上使用手機，請在手機的無障礙設定中開啟 AARE。</string>
+    <string name="mirror_need_screen_capture">手機畫面需要 Android 的螢幕擷取權限。請在手機上開啟 DashDeck 的車用音訊設定，點選「螢幕擷取權限」，然後選擇「整個螢幕」。</string>
+    <string name="mirror_capture_failed">Android 拒絕分享手機畫面。請在手機上的 DashDeck 車用音訊設定中再次點選「螢幕擷取權限」，然後選擇「整個螢幕」。</string>
+    <string name="mirror_need_accessibility">若要在車上使用手機，請在手機的無障礙設定中開啟 DashDeck。</string>
 
     <!-- common: shared across screens -->
     <string name="common_back">返回</string>
@@ -38,7 +38,7 @@
     <string name="setup_page_car_data_title">車輛資料</string>
     <string name="setup_page_car_data_subtitle">來自車輛的即時車速、檔位與感測器資料</string>
     <string name="setup_page_about_title">關於</string>
-    <string name="setup_page_about_subtitle">AARE 簡介、專案連結，以及協助開發的人</string>
+    <string name="setup_page_about_subtitle">DashDeck 簡介、專案連結，以及協助開發的人</string>
 
     <!-- car_data: the read-only car sensor viewer -->
     <string name="car_data_not_connected">連線到車輛即可查看其資料。</string>
@@ -95,7 +95,7 @@
     <string name="car_data_show_in_car_title">顯示在車機畫面</string>
     <string name="car_data_show_in_car_subtitle">在車上新增診斷軟體，以顯示這些即時資料</string>
     <string name="obd_adapter_title">讀取 OBD2 轉接器</string>
-    <string name="obd_adapter_subtitle">透過藍牙配對的 ELM327 轉接器，在車輛連線時讀取：取得車輛不會傳給 AARE 的引擎資料。僅供讀取：AARE 絕不會寫入車輛。</string>
+    <string name="obd_adapter_subtitle">透過藍牙配對的 ELM327 轉接器，在車輛連線時讀取：取得車輛不會傳給 DashDeck 的引擎資料。僅供讀取：DashDeck 絕不會寫入車輛。</string>
     <string name="obd_adapter_pick">轉接器</string>
     <string name="obd_adapter_auto">自動：名稱類似轉接器的已配對裝置（OBD、ELM327、V-LINK…）</string>
     <string name="obd_simulated_title">模擬 OBD2 轉接器（除錯）</string>
@@ -118,8 +118,8 @@
     <string name="obd_ethanol">乙醇</string>
 
     <!-- about: the About page -->
-    <string name="about_section_what_title">AARE 是什麼</string>
-    <string name="about_text">AARE 是 Android Auto 手機端的開放原始碼重新實作：它直接以 Android Auto 投影通訊協定與車機溝通，自行繪製車機畫面，並可執行導航、媒體與訊息軟體，無需 Google Play 服務。</string>
+    <string name="about_section_what_title">DashDeck 是什麼</string>
+    <string name="about_text">DashDeck 是 Android Auto 手機端的開放原始碼重新實作：它直接以 Android Auto 投影通訊協定與車機溝通，自行繪製車機畫面，並可執行導航、媒體與訊息軟體，無需 Google Play 服務。</string>
     <string name="about_section_links_title">專案</string>
     <string name="about_link_repository">程式庫</string>
     <string name="about_link_issues">問題</string>
@@ -141,7 +141,7 @@
     <string name="vehicles_import">匯入檔案…</string>
     <string name="vehicles_template">寫入範本</string>
     <string name="vehicles_builtin_fixes_title">內建車輛修正</string>
-    <string name="vehicles_builtin_fixes_subtitle">AARE 針對特定車機內建的修正：無線連線失敗時停用無線、影像大小、導航語音、電動車、螢幕像素形狀、「離開」標籤。關閉：所有車輛維持原本行為。vehicles.json 規則可為單一車輛開啟這些修正（builtInFixes）。</string>
+    <string name="vehicles_builtin_fixes_subtitle">DashDeck 針對特定車機內建的修正：無線連線失敗時停用無線、影像大小、導航語音、電動車、螢幕像素形狀、「離開」標籤。關閉：所有車輛維持原本行為。vehicles.json 規則可為單一車輛開啟這些修正（builtInFixes）。</string>
 
     <!-- quirks: per-car Automatic/On/Off overrides for vehicles.json quirks, for the head unit last connected -->
     <string name="quirks_section_title">車輛特殊處理</string>
@@ -159,9 +159,9 @@
     <string name="quirks_single_channel_capture_title">單一聲道導航語音</string>
     <string name="quirks_single_channel_capture_subtitle">開：導航語音走音樂聲道，不使用導引聲道。關：正常使用導引聲道。</string>
     <string name="quirks_wifi_media_silence_title">Wi-Fi 音樂開始靜音</string>
-    <string name="quirks_wifi_media_silence_subtitle">開：透過 Wi-Fi 開始音樂串流前，先送出 vehicles.json 的靜音訊息（或 AARE 預設值）。關：不送出。</string>
+    <string name="quirks_wifi_media_silence_subtitle">開：透過 Wi-Fi 開始音樂串流前，先送出 vehicles.json 的靜音訊息（或 DashDeck 預設值）。關：不送出。</string>
     <string name="quirks_wifi_guidance_silence_title">Wi-Fi 導引開始靜音</string>
-    <string name="quirks_wifi_guidance_silence_subtitle">開：透過 Wi-Fi 開始導航語音串流前，先送出 vehicles.json 的靜音訊息（或 AARE 預設值）。關：不送出。</string>
+    <string name="quirks_wifi_guidance_silence_subtitle">開：透過 Wi-Fi 開始導航語音串流前，先送出 vehicles.json 的靜音訊息（或 DashDeck 預設值）。關：不送出。</string>
     <string name="quirks_media_on_gain_transient_title">導航提示期間播放音樂</string>
     <string name="quirks_media_on_gain_transient_subtitle">開：車機以 GAIN_TRANSIENT 回應導航提示的請求時，音樂仍繼續播放。關：此時只播放導航語音。若 GAIN_TRANSIENT 是回應音樂本身的請求，或由車機主動送出，音樂一律可播放。</string>
     <string name="quirks_pause_on_guidance_only_title">僅導引時暫停音樂</string>
@@ -171,19 +171,19 @@
     <string name="quirks_wireless_allow">允許</string>
     <string name="quirks_wireless_block">封鎖</string>
     <string name="ble_knob_title">藍牙旋鈕</string>
-    <string name="ble_knob_hint">自製旋鈕，給沒有旋鈕的車機畫面使用：執行 AARE 旋鈕協定（docs/ble-knob.md）的 ESP32 或類似裝置。它的旋轉和按鍵就像車上的旋鈕一樣運作。AARE 在投影時連線到它。在 Android 11 及更早版本中，尋找它需要開啟定位。</string>
+    <string name="ble_knob_hint">自製旋鈕，給沒有旋鈕的車機畫面使用：執行 DashDeck 旋鈕協定（docs/ble-knob.md）的 ESP32 或類似裝置。它的旋轉和按鍵就像車上的旋鈕一樣運作。DashDeck 在投影時連線到它。在 Android 11 及更早版本中，尋找它需要開啟定位。</string>
     <string name="ble_knob_scan">尋找旋鈕</string>
     <string name="ble_knob_scanning">正在尋找旋鈕…</string>
     <string name="ble_knob_picked">旋鈕：%1$s（%2$s）</string>
     <string name="ble_knob_connected">已連線</string>
-    <string name="ble_knob_not_connected">未連線：AARE 在投影時連線到它</string>
+    <string name="ble_knob_not_connected">未連線：DashDeck 在投影時連線到它</string>
     <string name="ble_knob_forget">忘記旋鈕</string>
     <string name="ble_knob_buttons_hint">按過一次後，它的按鍵會列在 進階 → 車用按鍵 中，可在那裡為每個按鍵指定動作。</string>
     <string name="ble_knob_none_found">找不到旋鈕。它已開啟且在附近嗎？</string>
     <string name="ble_knob_scan_failed">無法尋找旋鈕：請檢查藍牙權限，以及藍牙（Android 11 及更早版本還有定位）是否已開啟。</string>
     <string name="ble_knob_pairing">正在配對…</string>
     <string name="ble_knob_pair_failed">無法與旋鈕配對。請再試一次，並接受 Android 的配對要求。</string>
-    <string name="ble_knob_not_bonded">未配對：AARE 只接受已配對旋鈕的按鍵。</string>
+    <string name="ble_knob_not_bonded">未配對：DashDeck 只接受已配對旋鈕的按鍵。</string>
     <string name="ble_knob_pair">配對</string>
     <string name="quirks_force_electric_title">強制電動車</string>
     <string name="quirks_force_electric_subtitle">開：即使車輛未回報燃料類型或回報未知類型，也告知軟體此車為電動車。關：採用車輛回報的內容。</string>
@@ -212,27 +212,27 @@
     <string name="setup_check_audio_subtitle">讓手機的聲音傳到車上</string>
     <string name="setup_action_set_up">設定</string>
     <string name="setup_old_android_title">正在較舊的 Android 上執行</string>
-    <string name="setup_old_android_message">AARE 也能在 Android 7 上執行，但 Android 8 是支援度較佳的基準。在 Android 7 上，連線通知無法放入專屬頻道，因此無法在系統設定中與 AARE 的其他通知分開靜音。其餘功能皆相同，或會自動改用較舊的方法。</string>
+    <string name="setup_old_android_message">DashDeck 也能在 Android 7 上執行，但 Android 8 是支援度較佳的基準。在 Android 7 上，連線通知無法放入專屬頻道，因此無法在系統設定中與 DashDeck 的其他通知分開靜音。其餘功能皆相同，或會自動改用較舊的方法。</string>
     <string name="setup_old_android_dont_show_again">不再顯示</string>
-    <string name="shizuku_setup_title">使用 Shizuku 授予 AARE 的權限</string>
+    <string name="shizuku_setup_title">使用 Shizuku 授予 DashDeck 的權限</string>
     <string name="shizuku_setup_subtitle">點一下即可授予尚未取得的權限，不需逐一跳出各權限的對話框：麥克風、位置、聯絡人、通話記錄、日曆、電話、鄰近裝置（藍牙、Wi-Fi）、區域網路、通知與通知存取權</string>
     <string name="shizuku_setup_working">授予中…</string>
     <string name="shizuku_setup_result_title">已透過 Shizuku 授予</string>
     <string name="shizuku_setup_nothing_to_grant">所有權限皆已授予。</string>
     <string name="shizuku_setup_not_granted">未授予：%1$s</string>
     <string name="shizuku_setup_notification_access">通知存取權</string>
-    <string name="shizuku_setup_helper_failed">Shizuku 的輔助程式未啟動。請確認 Shizuku 正在執行，且已允許 AARE。</string>
+    <string name="shizuku_setup_helper_failed">Shizuku 的輔助程式未啟動。請確認 Shizuku 正在執行，且已允許 DashDeck。</string>
     <string name="aa_section_title">Google 的 Android Auto</string>
-    <string name="aa_state_enabled">已安裝並啟用：車輛連線時，Android 可能會交給 Android Auto 而非 AARE，或詢問要使用哪個軟體。</string>
+    <string name="aa_state_enabled">已安裝並啟用：車輛連線時，Android 可能會交給 Android Auto 而非 DashDeck，或詢問要使用哪個軟體。</string>
     <string name="aa_state_disabled">已停用：Android Auto 不會接管車輛，其資料會保留。</string>
     <string name="aa_action_disable">不讓 Android Auto 接管車輛</string>
     <string name="aa_action_enable">重新啟用 Android Auto</string>
     <string name="aa_working">處理中…</string>
-    <string name="aa_needs_shizuku">透過 Shizuku（需正在執行且已允許 AARE），或手動在 Android Auto 的應用程式資訊中操作。</string>
+    <string name="aa_needs_shizuku">透過 Shizuku（需正在執行且已允許 DashDeck），或手動在 Android Auto 的應用程式資訊中操作。</string>
     <string name="aa_app_info">Android Auto 的應用程式資訊</string>
     <string name="aa_failed">操作失敗：%1$s</string>
     <string name="aa_confirm_title">要停用 Android Auto 嗎？</string>
-    <string name="aa_confirm_text">AARE 會透過 Shizuku（pm disable-user）為此使用者停用 Google 的 Android Auto。它會停止執行、從軟體清單中消失，且車輛連線時不再回應，因此車輛一律會連到 AARE。\n\n不會解除安裝任何內容，其資料也會保留。需要 Google Android Auto 的車輛、軟體或功能，在你用此處的按鈕重新啟用之前都無法使用。</string>
+    <string name="aa_confirm_text">DashDeck 會透過 Shizuku（pm disable-user）為此使用者停用 Google 的 Android Auto。它會停止執行、從軟體清單中消失，且車輛連線時不再回應，因此車輛一律會連到 DashDeck。\n\n不會解除安裝任何內容，其資料也會保留。需要 Google Android Auto 的車輛、軟體或功能，在你用此處的按鈕重新啟用之前都無法使用。</string>
     <string name="aa_confirm_action">停用</string>
     <string name="setup_section_connecting">連線中</string>
     <string name="setup_toggle_wireless_title">無線</string>
@@ -244,12 +244,12 @@
     <string name="setup_hint_wireless_compat">內建車機與後裝無線轉接器（插在車上的 USB）期望手機以不同的順序回應。「自動」使用標準順序，若某輛車上次是透過轉接器連線，則使用轉接器順序。若你的無線轉接器無法連線，請選「轉接器」；「內建」則讓所有車輛恢復標準順序。</string>
 
     <string name="setup_section_companion">一鍵無線連線</string>
-    <string name="setup_companion_hint">關聯一輛你已用無線方式連線過的車輛：之後該車的藍牙連線時，即使手機放在口袋裡，Android 也會啟動 AARE。每輛車只需確認一次。</string>
+    <string name="setup_companion_hint">關聯一輛你已用無線方式連線過的車輛：之後該車的藍牙連線時，即使手機放在口袋裡，Android 也會啟動 DashDeck。每輛車只需確認一次。</string>
     <string name="setup_companion_empty">請先以無線方式連線到車輛一次，再回到這裡進行關聯。</string>
     <string name="setup_companion_failed">Android 未能關聯此車輛：%1$s</string>
     <string name="setup_action_associate">關聯</string>
     <string name="setup_toggle_companion_shizuku_title">使用 Shizuku 核准車輛的 Wi-Fi</string>
-    <string name="setup_toggle_companion_shizuku_subtitle">對已關聯的車輛，由 Shizuku 回答 Android 的「連線到裝置」詢問，之後不會再詢問。車輛的網路僅供 AARE 使用，絕不會成為手機的網際網路連線。需要 Shizuku 正在執行且已允許 AARE。</string>
+    <string name="setup_toggle_companion_shizuku_subtitle">對已關聯的車輛，由 Shizuku 回答 Android 的「連線到裝置」詢問，之後不會再詢問。車輛的網路僅供 DashDeck 使用，絕不會成為手機的網際網路連線。需要 Shizuku 正在執行且已允許 DashDeck。</string>
     <string name="setup_toggle_resume_music_title">繼續播放音樂</string>
     <string name="setup_toggle_resume_music_subtitle">車輛連線時，開始播放上次使用的音樂軟體</string>
     <string name="setup_toggle_pause_while_recording_title">軟體錄音時暫停</string>
@@ -259,7 +259,7 @@
     <string name="setup_toggle_resume_after_call_title">通話後恢復音樂</string>
     <string name="setup_toggle_resume_after_call_subtitle">在手機上通話或語音助理聆聽結束後，向車輛重新要求音訊，並繼續播放被暫停的內容。適用於會保留通話音訊直到被要求釋放的車輛。需要 Android 12 以上。下次連線時生效。</string>
     <string name="setup_toggle_auto_pair_title">自動配對車輛的藍牙</string>
-    <string name="setup_toggle_auto_pair_subtitle">用於通話：當尚未與手機配對的車輛透過 Android Auto 要求配對時，若配對碼與車輛傳來的相符，就透過 Shizuku 與該車輛配對，而不是顯示 Android 的對話框。絕不會配對其他任何裝置。需要 Shizuku 正在執行且已允許 AARE。</string>
+    <string name="setup_toggle_auto_pair_subtitle">用於通話：當尚未與手機配對的車輛透過 Android Auto 要求配對時，若配對碼與車輛傳來的相符，就透過 Shizuku 與該車輛配對，而不是顯示 Android 的對話框。絕不會配對其他任何裝置。需要 Shizuku 正在執行且已允許 DashDeck。</string>
     <string name="setup_bt_address_label">手機藍牙位址（選填）</string>
     <string name="setup_bt_address_hint">部分車機在得知連線的是哪支手機之前會顯示黑畫面。可在「設定」&gt;「關於手機」&gt;「狀態」中找到。若你的車輛已能正常運作，請留空。</string>
     <string name="setup_section_updates">更新</string>
@@ -268,7 +268,7 @@
     <string name="update_check_now">立即檢查</string>
     <string name="update_checking">檢查中…</string>
     <string name="update_check_latest">你使用的是最新版本（%1$s）。</string>
-    <string name="update_check_available">AARE %1$s 已推出：請見主畫面。</string>
+    <string name="update_check_available">DashDeck %1$s 已推出：請見主畫面。</string>
     <string name="update_check_failed">無法連上 GitHub，請稍後再試。</string>
     <string name="update_available_title">有可用更新 — %1$s</string>
     <string name="update_available_subtitle">你目前使用 %1$s。點一下以查看此版本。</string>
@@ -280,11 +280,11 @@
     <string name="setup_toggle_location_off_title">中斷連線時關閉位置</string>
     <string name="setup_toggle_location_off_subtitle">車輛不再連線後，關閉手機的位置。需使用 Shizuku 或 root。</string>
     <string name="setup_toggle_location_off_always_title">先前已開啟時也關閉</string>
-    <string name="setup_toggle_location_off_always_subtitle">即使車輛連線時位置已經開啟，也會將其關閉。否則只會關閉由 AARE 開啟的位置。</string>
-    <string name="setup_check_mock_location_title">允許 AARE 設定位置</string>
-    <string name="setup_check_mock_location_subtitle">開發人員選項 &gt; 選取模擬位置應用程式 &gt; AARE</string>
+    <string name="setup_toggle_location_off_always_subtitle">即使車輛連線時位置已經開啟，也會將其關閉。否則只會關閉由 DashDeck 開啟的位置。</string>
+    <string name="setup_check_mock_location_title">允許 DashDeck 設定位置</string>
+    <string name="setup_check_mock_location_subtitle">開發人員選項 &gt; 選取模擬位置應用程式 &gt; DashDeck</string>
     <string name="setup_check_background_location_title">手機鎖定時的導航</string>
-    <string name="setup_check_background_location_subtitle">選填。當 AARE 自行啟動時（車輛的藍牙），導航軟體在手機鎖定時仍能保持定位。權限 &gt; 位置 &gt; 一律允許</string>
+    <string name="setup_check_background_location_subtitle">選填。當 DashDeck 自行啟動時（車輛的藍牙），導航軟體在手機鎖定時仍能保持定位。權限 &gt; 位置 &gt; 一律允許</string>
     <string name="setup_section_video">影像</string>
     <string name="setup_toggle_60fps_title">優先使用 60 fps</string>
     <string name="setup_toggle_60fps_subtitle">車輛支援時畫面更流暢</string>
@@ -293,13 +293,13 @@
     <string name="setup_toggle_force_h264_title">強制使用 H.264 影像</string>
     <string name="setup_toggle_constant_bitrate_title">固定位元率影像</string>
     <string name="setup_toggle_constant_bitrate_subtitle">讓每個影格大小大致相同。若整個畫面變動時（如手機畫面或影片）車輛會中斷連線，請開啟。複雜的畫面會稍微模糊。下次連線時生效。</string>
-    <string name="setup_toggle_force_h264_subtitle">預設情況下，AARE 會使用車輛與手機共同支援的最佳編碼器（H.265…）。若車輛畫面有雜訊，請開啟。</string>
+    <string name="setup_toggle_force_h264_subtitle">預設情況下，DashDeck 會使用車輛與手機共同支援的最佳編碼器（H.265…）。若車輛畫面有雜訊，請開啟。</string>
     <string name="setup_section_your_cars">你的車輛</string>
     <string name="setup_cars_empty">首次連線後，車輛會顯示在這裡。</string>
     <string name="setup_car_last_connected">上次連線 %1$s</string>
     <string name="setup_action_forget">移除</string>
     <string name="setup_forget_car_title">要移除 %1$s 嗎？</string>
-    <string name="setup_forget_car_body">AARE 記住的該車機相關資料也會一併刪除。下次連線時，這輛車會再次顯示在這裡。</string>
+    <string name="setup_forget_car_body">DashDeck 記住的該車機相關資料也會一併刪除。下次連線時，這輛車會再次顯示在這裡。</string>
     <string name="setup_section_trusted_head_units">信任的車機</string>
     <string name="setup_trusted_head_units_hint">已配對的無線車輛會在首次連線時受到信任；新的 USB 或開發人員車機，則要在你點選「信任」之後才會受信任（在其通知中或主畫面上）。請只信任你目前正連線的車機。若車機之後出示不同的憑證，系統會再次詢問：只有在其軟體已更新時才應予以信任。</string>
     <string name="setup_trusted_head_units_empty">目前沒有。</string>
@@ -408,9 +408,9 @@
     <string name="setup_app_kind_media">音樂、Podcast、廣播</string>
     <string name="setup_app_group_messaging">訊息</string>
     <string name="setup_app_kind_messaging">來自其通知的訊息</string>
-    <string name="setup_app_group_aare">AARE</string>
-    <string name="setup_app_builtin_subtitle">AARE 內建。隱藏後只會從軟體格狀清單中消失：通話與通知鈴仍可使用。</string>
-    <string name="setup_section_unsupported_apps">AARE 無法顯示的 Android Auto 軟體</string>
+    <string name="setup_app_group_aare">DashDeck</string>
+    <string name="setup_app_builtin_subtitle">DashDeck 內建。隱藏後只會從軟體格狀清單中消失：通話與通知鈴仍可使用。</string>
+    <string name="setup_section_unsupported_apps">DashDeck 無法顯示的 Android Auto 軟體</string>
     <string name="setup_hint_allowlist">以較新版本 Google 車用程式庫開發的軟體，只接受允許清單中的主機；請見 README。</string>
     <string name="setup_app_entry_phone">電話</string>
     <string name="setup_app_entry_settings">設定</string>
@@ -426,7 +426,7 @@
     <string name="setup_rail_spacing_reset">標準</string>
     <string name="setup_section_connection_log">連線記錄</string>
     <string name="setup_section_car_buttons">車用按鍵</string>
-    <string name="setup_car_buttons_hint">AARE 在這輛車上偵測到的按鍵。選擇每個按鍵的功能；保持「預設」的按鍵會維持原本的行為。</string>
+    <string name="setup_car_buttons_hint">DashDeck 在這輛車上偵測到的按鍵。選擇每個按鍵的功能；保持「預設」的按鍵會維持原本的行為。</string>
     <string name="setup_car_buttons_empty">尚未偵測到任何按鍵。請連線到車輛並按下一個按鍵。</string>
     <string name="setup_car_button_default">預設</string>
     <string name="setup_car_action_home">首頁</string>
@@ -464,7 +464,7 @@
     <string name="setup_log_save">儲存</string>
     <string name="setup_section_developer_log">開發人員記錄</string>
     <string name="setup_toggle_dev_log_title">開發人員模式</string>
-    <string name="setup_toggle_dev_log_subtitle">將 AARE 記錄的所有內容寫入 %1$s 中的文字檔（最多 50 MB）。關閉後會刪除這些檔案：請先儲存。</string>
+    <string name="setup_toggle_dev_log_subtitle">將 DashDeck 記錄的所有內容寫入 %1$s 中的文字檔（最多 50 MB）。關閉後會刪除這些檔案：請先儲存。</string>
     <string name="setup_toggle_dev_log_privacy_title">隱藏個人資料</string>
     <string name="setup_toggle_dev_log_privacy_subtitle">遮蔽位址、網路與裝置名稱，以及其他能辨識出的個人資料。分享檔案前請先閱讀內容。</string>
     <string name="setup_dev_log_save">儲存開發人員記錄</string>
@@ -472,7 +472,7 @@
     <string name="setup_toggle_verbose_log_title">詳細通訊協定記錄</string>
     <string name="setup_toggle_verbose_log_subtitle">將完整的車機通訊協定追蹤記錄在此記錄中，供附加到錯誤回報。記錄量很大；不需要時請保持關閉。</string>
     <string name="setup_section_backup">設定備份</string>
-    <string name="setup_backup_hint">將你的設定儲存為檔案，或載入先前的檔案。信任的車機、憑證、手機專屬狀態，以及會讓 AARE 對網路開放或解除安全檢查的選項（車機伺服器、乘客模式、root 音訊…）不包含在內：請在每支手機上手動設定。</string>
+    <string name="setup_backup_hint">將你的設定儲存為檔案，或載入先前的檔案。信任的車機、憑證、手機專屬狀態，以及會讓 DashDeck 對網路開放或解除安全檢查的選項（車機伺服器、乘客模式、root 音訊…）不包含在內：請在每支手機上手動設定。</string>
     <string name="setup_backup_export">匯出…</string>
     <string name="setup_backup_import">匯入…</string>
     <string name="setup_backup_import_confirm_title">要取代你的設定嗎？</string>
@@ -481,9 +481,9 @@
     <string name="setup_backup_import_done">已匯入設定。</string>
     <string name="setup_backup_import_done_skipped">已匯入設定。因未知、遭封鎖或無效而略過：%1$d</string>
     <string name="setup_backup_import_blocked">基於安全考量未匯入（請在這支手機上手動開啟）：%1$s</string>
-    <string name="setup_backup_import_failed">無法匯入此檔案：它不是 AARE 設定檔，或檔案過大。</string>
+    <string name="setup_backup_import_failed">無法匯入此檔案：它不是 DashDeck 設定檔，或檔案過大。</string>
     <string name="setup_backup_export_failed">無法儲存設定檔。</string>
-    <string name="setup_about_text">AARE %1$s · GPL-3.0-or-later · 與 Google 無關。Android Auto 是 Google LLC 的商標。</string>
+    <string name="setup_about_text">DashDeck %1$s · GPL-3.0-or-later · 與 Google 無關。Android Auto 是 Google LLC 的商標。</string>
     <string name="setup_choice_style">樣式</string>
     <string name="setup_choice_theme">主題</string>
     <string name="setup_choice_layout">版面配置</string>
@@ -514,16 +514,16 @@
 
     <!-- cert: certificate management -->
     <string name="cert_section_title">手機憑證</string>
-    <string name="cert_hint">車機會檢查手機的憑證。開放原始碼車機接受自動產生的憑證；使用 Google 車機軟體的車輛只接受由 Google 簽發的憑證，AARE 無法內建。你可以匯入你有權使用的憑證（PEM 憑證加 PKCS#8 金鑰，或 PKCS#12），或下載最新版 Android Auto 軟體中的憑證（來自 github.com/iscle/android-auto-certificates）。</string>
+    <string name="cert_hint">車機會檢查手機的憑證。開放原始碼車機接受自動產生的憑證；使用 Google 車機軟體的車輛只接受由 Google 簽發的憑證，DashDeck 無法內建。你可以匯入你有權使用的憑證（PEM 憑證加 PKCS#8 金鑰，或 PKCS#12），或下載最新版 Android Auto 軟體中的憑證（來自 github.com/iscle/android-auto-certificates）。</string>
     <string name="cert_entry_subtitle">%1$s · 至 %2$s 為止</string>
     <string name="cert_action_remove">移除</string>
     <string name="cert_action_import">匯入憑證…</string>
     <string name="cert_action_download">下載憑證</string>
     <string name="cert_auto_update_title">自動更新已下載的憑證</string>
-    <string name="cert_auto_update_subtitle">每天一次，且絕不在連線期間，AARE 會向同一個程式庫詢問較新的憑證並使用。無論如何，AARE 都會在 Google 憑證到期前兩週提醒你。</string>
+    <string name="cert_auto_update_subtitle">每天一次，且絕不在連線期間，DashDeck 會向同一個程式庫詢問較新的憑證並使用。無論如何，DashDeck 都會在 Google 憑證到期前兩週提醒你。</string>
     <string name="cert_expiring_banner_title">Google 憑證將於 %1$s 到期</string>
     <string name="cert_expired_banner_title">Google 憑證已於 %1$s 到期</string>
-    <string name="cert_expiry_banner_subtitle">只接受該憑證的車輛會拒絕 AARE。點一下以下載較新的憑證。</string>
+    <string name="cert_expiry_banner_subtitle">只接受該憑證的車輛會拒絕 DashDeck。點一下以下載較新的憑證。</string>
     <string name="cert_action_downloading">下載中…</string>
     <string name="cert_download_unavailable">憑證程式庫已不存在（已刪除或下架）：%1$s。請改從 Android Auto 軟體中擷取憑證（見 README）。</string>
     <string name="cert_download_network">無法下載憑證：%1$s。請檢查連線後再試一次。</string>
@@ -534,7 +534,7 @@
 
     <!-- huserver: developer head unit server -->
     <string name="huserver_label">車機伺服器</string>
-    <string name="huserver_toggle_subtitle">類似 Android Auto 的開發人員模式，供桌面車機、DHU、openauto、Headunit Revived 使用。僅能透過 adb 連接：adb forward tcp:5277 localabstract:aare_hu</string>
+    <string name="huserver_toggle_subtitle">類似 Android Auto 的開發人員模式，供桌面車機、DHU、openauto、Headunit Revived 使用。僅能透過 adb 連接：adb forward tcp:5277 localabstract:dashdeck_hu</string>
     <string name="huserver_toggle_network_title">接受來自網路的連線</string>
     <string name="huserver_toggle_network_subtitle">同時在每個網路上監聽 TCP 連接埠 5277，且不需密碼。同一個 Wi-Fi 上的任何人都能連線、查看車機畫面並使用麥克風。</string>
     <string name="huserver_toggle_lanonce_title">工作階段結束後關閉網路模式</string>
@@ -560,7 +560,7 @@
     <string name="msg_section_while_driving">行駛時</string>
     <string name="msg_toggle_dnd_title">零打擾</string>
     <string name="msg_toggle_dnd_subtitle">連線期間讓手機靜音；來電與優先對話仍會通知</string>
-    <string name="msg_check_dnd_access_title">允許 AARE 開啟零打擾</string>
+    <string name="msg_check_dnd_access_title">允許 DashDeck 開啟零打擾</string>
     <string name="msg_check_dnd_access_subtitle">Android 只會詢問一次</string>
     <string name="msg_toggle_autoreply_title">自動回覆</string>
     <string name="msg_toggle_autoreply_subtitle">回覆傳訊息給你的人，每次行駛中每段對話只回覆一次（群組除外）</string>
@@ -571,11 +571,11 @@
     <!-- audio: car audio settings -->
     <string name="root_title">Root</string>
     <string name="root_toggle_title">使用 root</string>
-    <string name="root_found">在這支手機上偵測到 root。開啟後讓 AARE 使用，用於車用音訊與在車機畫面上顯示手機軟體：你的 root 管理員會要求你確認。</string>
+    <string name="root_found">在這支手機上偵測到 root。開啟後讓 DashDeck 使用，用於車用音訊與在車機畫面上顯示手機軟體：你的 root 管理員會要求你確認。</string>
     <string name="root_not_found">未偵測到 root。若這支手機已 root，可開啟試試：你的 root 管理員會要求你確認。</string>
     <string name="root_asking">正在詢問你的 root 管理員…</string>
     <string name="root_allowed">已允許：車用音訊、在車機畫面上顯示手機軟體，以及其他需要 root 的功能都會使用。</string>
-    <string name="root_refused">已拒絕。請在你的 root 管理員中允許 AARE，然後再試一次。</string>
+    <string name="root_refused">已拒絕。請在你的 root 管理員中允許 DashDeck，然後再試一次。</string>
     <string name="audio_status_title">狀態</string>
     <string name="audio_status_title_expected">狀態 · 預期下次行車</string>
     <string name="audio_status_working">音訊正常運作</string>
@@ -587,7 +587,7 @@
     <string name="audio_status_active">使用中的方式：%1$s</string>
     <string name="audio_status_none">無</string>
     <string name="audio_status_forced">（強制）</string>
-    <string name="audio_how_title">AARE 如何擷取聲音</string>
+    <string name="audio_how_title">DashDeck 如何擷取聲音</string>
     <string name="audio_force_warning">除非音訊無法運作，否則請保持「自動」。強制的方式絕不會退而求其次：若失敗就沒有聲音。</string>
     <string name="audio_force_automatic">自動：採用可行的最佳方式</string>
     <string name="audio_tried_title">依此順序嘗試</string>
@@ -611,17 +611,17 @@
     <string name="audio_state_not_tried">未嘗試</string>
     <string name="audio_why_failed">本次行車失敗：%1$s</string>
     <string name="audio_why_failed_unknown">本次行車失敗。</string>
-    <string name="audio_why_refused">這支手機在上次行車時拒絕了（%1$s）：%2$s。AARE 會優先再試一次。</string>
+    <string name="audio_why_refused">這支手機在上次行車時拒絕了（%1$s）：%2$s。DashDeck 會優先再試一次。</string>
     <string name="audio_why_unknown">未提供原因</string>
     <string name="audio_why_backup">已就緒，作為備援。</string>
     <string name="audio_why_not_tried">未嘗試：已強制使用另一種方式。</string>
-    <string name="audio_why_not_system_app">AARE 並未安裝為系統軟體。</string>
+    <string name="audio_why_not_system_app">DashDeck 並未安裝為系統軟體。</string>
     <string name="audio_why_android_too_old">需要較新的 Android 版本。</string>
     <string name="audio_why_not_rooted">這支手機未 root。</string>
     <string name="audio_why_root_not_allowed">已偵測到 root，但尚未允許。</string>
     <string name="audio_why_shizuku_not_installed">未安裝 Shizuku。</string>
     <string name="audio_why_shizuku_not_running">Shizuku 已安裝但未執行：請啟動它（無線偵錯，每次重新開機一次）。</string>
-    <string name="audio_why_shizuku_not_allowed">Shizuku 正在執行：請在其中允許 AARE。</string>
+    <string name="audio_why_shizuku_not_allowed">Shizuku 正在執行：請在其中允許 DashDeck。</string>
     <string name="audio_why_no_consent">尚未授權。</string>
     <string name="audio_tag_root">需要 root</string>
     <string name="audio_tag_shizuku">需要 Shizuku</string>
@@ -633,13 +633,13 @@
     <string name="audio_action_open_shizuku">開啟 Shizuku</string>
     <string name="audio_action_allow_shizuku">允許</string>
     <string name="audio_action_allow_capture">允許螢幕擷取</string>
-    <string name="audio_notice_allow_capture">請在手機上開啟 AARE 以允許螢幕擷取：Android 只會在那裡詢問。</string>
+    <string name="audio_notice_allow_capture">請在手機上開啟 DashDeck 以允許螢幕擷取：Android 只會在那裡詢問。</string>
     <string name="audio_settings_title">車用音訊</string>
     <string name="audio_page_subtitle">手機的聲音如何傳到車上</string>
     <string name="audio_toggle_enable_title">車上播放手機音訊</string>
     <string name="audio_toggle_enable_subtitle">音樂、Podcast、語音助理，以及視方式而定的導航語音</string>
     <string name="audio_toggle_full_volume_title">以最大音量傳送到車上</string>
-    <string name="audio_toggle_full_volume_subtitle">以最大音量傳送聲音，與 Android Auto 的做法相同，音量由車輛調整。首次使用前請先調低車輛音量：聲音會比以前大聲許多。關閉：套用手機的媒體音量。音訊政策擷取（AARE 作為系統軟體、Shizuku 或 root），需要 Android 12 以上。下次連線時生效。</string>
+    <string name="audio_toggle_full_volume_subtitle">以最大音量傳送聲音，與 Android Auto 的做法相同，音量由車輛調整。首次使用前請先調低車輛音量：聲音會比以前大聲許多。關閉：套用手機的媒體音量。音訊政策擷取（DashDeck 作為系統軟體、Shizuku 或 root），需要 Android 12 以上。下次連線時生效。</string>
     <string name="audio_using_method">使用：%1$s</string>
     <string name="audio_no_method">尚未設定任何方式：請在下方選擇一種。</string>
     <string name="audio_section_methods">方式，由佳至次</string>
@@ -649,35 +649,35 @@
     <string name="audio_method_shizuku">輸出錄製</string>
     <string name="audio_method_root_policy">音訊路由（root）</string>
     <string name="audio_method_playback_capture">螢幕擷取</string>
-    <string name="audio_policy_not_ready">與 Android Auto 相同：音樂與導航語音分開，手機喇叭關閉。需要已 root 的手機：用 Magisk 模組將 AARE 安裝為系統軟體（見 README）。</string>
+    <string name="audio_policy_not_ready">與 Android Auto 相同：音樂與導航語音分開，手機喇叭關閉。需要已 root 的手機：用 Magisk 模組將 DashDeck 安裝為系統軟體（見 README）。</string>
     <string name="audio_shizuku_ready">已就緒。手機播放的所有聲音都會傳到車上，包括導航語音；手機保持安靜。</string>
     <string name="audio_shizuku_needs_android12">需要 Android 12 或更新版本。</string>
-    <string name="audio_shizuku_tap_allow">Shizuku 正在執行：點一下以允許 AARE。</string>
+    <string name="audio_shizuku_tap_allow">Shizuku 正在執行：點一下以允許 DashDeck。</string>
     <string name="audio_shizuku_install_hint">不需要 root。請安裝 Shizuku 並啟動它（無線偵錯，每次重新開機一次），然後回到這裡。</string>
     <string name="audio_root_ready">已就緒，透過 root。手機播放的所有聲音都會傳到車上，包括導航語音；手機保持安靜。</string>
     <string name="audio_shizuku_or_root_hint">若手機已 root（KernelSU、Magisk、APatch…），點一下以允許 root。否則請安裝 Shizuku 並啟動它（無線偵錯，每次重新開機一次）。</string>
     <string name="audio_playback_ready">已就緒。僅限媒體：沒有導航語音，部分軟體會選擇不參與，手機也會繼續播放。</string>
     <string name="audio_playback_not_ready">到處都能用，但有限制：僅限媒體，沒有導航語音。Android 會詢問是否擷取螢幕：請選擇「整個螢幕」（手機畫面也會使用）。</string>
-    <string name="audio_notice_setup_hint">請在手機上開啟 AARE 並設定車用音訊，才能在車上聽到手機的聲音</string>
+    <string name="audio_notice_setup_hint">請在手機上開啟 DashDeck 並設定車用音訊，才能在車上聽到手機的聲音</string>
     <string name="audio_section_car_mic">車用麥克風</string>
     <string name="audio_toggle_car_mic_title">手機軟體使用車用麥克風</string>
     <string name="audio_toggle_car_mic_subtitle">連線到有麥克風的車輛時，手機上的語音輸入、錄音機與語音訊息會收聽車輛而非手機的聲音。通話則保持使用自己的麥克風。需要 root 或 Shizuku。</string>
     <string name="audio_car_mic_ready">已就緒：開啟或關閉會立即生效，連線期間也一樣。</string>
     <string name="audio_car_mic_needs_android10">需要 Android 10 或更新版本。</string>
-    <string name="audio_car_mic_needs_shizuku">需要已允許 AARE 使用 root（進階），或 Shizuku 正在執行且已允許 AARE。</string>
+    <string name="audio_car_mic_needs_shizuku">需要已允許 DashDeck 使用 root（進階），或 Shizuku 正在執行且已允許 DashDeck。</string>
 
     <!-- phone: phone screen feature -->
     <string name="phone_section_title">手機畫面</string>
     <string name="phone_toggle_enable_title">車上顯示手機畫面</string>
-    <string name="phone_toggle_enable_subtitle">手機本身的畫面，用於 AARE 無法代管的軟體（Google 地圖、Waze）。手機鎖定時會暫停，行駛時也會暫停，除非有導航軟體正在導引。除非在車機伺服器上啟用，否則不會提供給它</string>
+    <string name="phone_toggle_enable_subtitle">手機本身的畫面，用於 DashDeck 無法代管的軟體（Google 地圖、Waze）。手機鎖定時會暫停，行駛時也會暫停，除非有導航軟體正在導引。除非在車機伺服器上啟用，否則不會提供給它</string>
     <string name="phone_check_touch_title">手機畫面觸控</string>
-    <string name="phone_check_touch_subtitle">在「無障礙」中開啟 AARE。側載的軟體可能需要先在 AARE 的應用程式資訊中選擇「允許受限制的設定」</string>
+    <string name="phone_check_touch_subtitle">在「無障礙」中開啟 DashDeck。側載的軟體可能需要先在 DashDeck 的應用程式資訊中選擇「允許受限制的設定」</string>
     <string name="phone_hint_touch_capture">畫面使用螢幕擷取權限（車用音訊頁面，選擇「整個螢幕」）。</string>
-    <string name="phone_app_row_subtitle">手機本身的畫面，用於 AARE 無法代管的軟體</string>
+    <string name="phone_app_row_subtitle">手機本身的畫面，用於 DashDeck 無法代管的軟體</string>
 
     <!-- standalone: launching ordinary phone apps on the car screen (root/Shizuku, parked only) -->
     <string name="standalone_section_title">車機畫面上的軟體（進階）</string>
-    <string name="standalone_section_warning">這些不是 Android Auto 軟體：AARE 會顯示它們一般的手機畫面，預設只在停車時顯示，且需要 root 或 Shizuku。使用風險自負。</string>
+    <string name="standalone_section_warning">這些不是 Android Auto 軟體：DashDeck 會顯示它們一般的手機畫面，預設只在停車時顯示，且需要 root 或 Shizuku。使用風險自負。</string>
     <string name="standalone_toggle_title">在車機畫面上啟動手機軟體</string>
     <string name="standalone_toggle_subtitle">在下方挑選軟體，並為每個軟體設定行駛時可執行的操作。</string>
     <string name="standalone_keep_awake_title">獨立軟體的防休眠模式</string>
@@ -706,7 +706,7 @@
     <string name="browser_address_hint">搜尋或輸入網址</string>
     <string name="browser_http_blocked">這裡不允許純 http:// 頁面。請使用 https://。</string>
 
-    <!-- video: AARE's video player on the car screen -->
+    <!-- video: DashDeck's video player on the car screen -->
     <string name="video_paused_driving">行駛時隱藏畫面，聲音持續播放。</string>
     <string name="video_error">無法播放此影片（%1$s）</string>
     <string name="video_play">播放</string>
@@ -725,14 +725,14 @@
     <string name="video_zoom_in">放大</string>
     <string name="videos_app_label">影片</string>
     <string name="videos_app_row_subtitle">在車機畫面上播放手機的影片，供停車時使用；聲音會傳到車上</string>
-    <string name="videos_check_permission_title">允許 AARE 查看你的影片</string>
+    <string name="videos_check_permission_title">允許 DashDeck 查看你的影片</string>
     <string name="videos_check_permission_subtitle">以便在車上列出手機的影片</string>
     <string name="videos_recent">最近</string>
     <string name="videos_unnamed_folder">影片</string>
     <string name="videos_parked_only">請在停車時選擇影片。正在播放的影片在行駛時仍會保有聲音。</string>
     <string name="videos_load_failed">無法載入此清單：%1$s</string>
     <string name="videos_none">這裡沒有影片</string>
-    <string name="videos_no_permission">請允許 AARE 查看手機上的影片（軟體設定）</string>
+    <string name="videos_no_permission">請允許 DashDeck 查看手機上的影片（軟體設定）</string>
     <string name="videos_jellyfin">Jellyfin</string>
     <string name="videos_jellyfin_empty">這裡沒有可播放的內容</string>
     <string name="videos_jellyfin_not_set_up">請先在手機上登入 Jellyfin</string>
@@ -751,7 +751,7 @@
     <string name="jellyfin_http_lan_subtitle">預設為關閉。讓家用網路上的 http:// 位址可以使用（192.168.…、10.…、name.local）。未加密：同一網路上的任何人都能讀取你的密碼與影片。其他位址一律需要 https://。</string>
     <string name="jellyfin_error_http_outside_home">純 http:// 只能在家用網路上使用：請使用 https://</string>
     <string name="jellyfin_error_http_lan_off">純 http:// 已關閉：請開啟「在家用網路上允許純 http」</string>
-    <string name="jellyfin_hint">你的 Jellyfin 伺服器媒體庫會顯示在車上的影片軟體中。密碼不會被保存：AARE 只保留 Jellyfin 給它的登入憑證。</string>
+    <string name="jellyfin_hint">你的 Jellyfin 伺服器媒體庫會顯示在車上的影片軟體中。密碼不會被保存：DashDeck 只保留 Jellyfin 給它的登入憑證。</string>
     <plurals name="videos_count">
         <item quantity="other">%d 部影片</item>
     </plurals>
@@ -783,12 +783,12 @@
     <string name="notif_action_navigate">導航</string>
     <string name="notif_action_open">開啟</string>
     <string name="notif_cert_updated_title">憑證已更新</string>
-    <string name="notif_cert_updated_message">AARE 已下載較新的 Android Auto 憑證，有效期限至 %1$s。</string>
+    <string name="notif_cert_updated_message">DashDeck 已下載較新的 Android Auto 憑證，有效期限至 %1$s。</string>
     <string name="notif_cert_expiring_title">憑證即將到期</string>
-    <string name="notif_cert_expiring_text">%1$s 將於 %2$s 到期。只接受 Google 憑證的車輛屆時會拒絕 AARE：請下載較新的憑證。</string>
+    <string name="notif_cert_expiring_text">%1$s 將於 %2$s 到期。只接受 Google 憑證的車輛屆時會拒絕 DashDeck：請下載較新的憑證。</string>
     <string name="notif_cert_expired_title">憑證已到期</string>
-    <string name="notif_cert_expired_text">%1$s 已於 %2$s 到期。只接受 Google 憑證的車輛現在會拒絕 AARE：請下載較新的憑證。</string>
-    <string name="notif_cert_download_title">車機拒絕了 AARE 的憑證</string>
+    <string name="notif_cert_expired_text">%1$s 已於 %2$s 到期。只接受 Google 憑證的車輛現在會拒絕 DashDeck：請下載較新的憑證。</string>
+    <string name="notif_cert_download_title">車機拒絕了 DashDeck 的憑證</string>
     <string name="notif_cert_download_message">此車機只接受 Google 的憑證。請下載最新版 Android Auto 軟體中的憑證，然後重新連線。</string>
     <string name="notif_cert_download_progress">正在下載 Android Auto 的憑證…</string>
     <string name="notif_cert_download_ready_title">憑證已就緒</string>
@@ -797,7 +797,7 @@
     <string name="notif_cert_download_failed">無法下載憑證：%1$s</string>
     <string name="notif_status_connecting_wirelessly">正在以無線方式連線…</string>
     <string name="notif_status_not_connected">未連線</string>
-    <string name="wireless_error_vpn_blocks_car_wifi">手機的 VPN 不允許 AARE 使用車輛的 Wi-Fi：請將 AARE 加入 VPN 軟體的排除清單，或關閉 VPN</string>
+    <string name="wireless_error_vpn_blocks_car_wifi">手機的 VPN 不允許 DashDeck 使用車輛的 Wi-Fi：請將 DashDeck 加入 VPN 軟體的排除清單，或關閉 VPN</string>
     <string name="notif_status_reconnecting">與車輛的連線中斷，正在重新連線（%1$d/%2$d）…</string>
     <string name="notif_keeping_consent_suffix">%1$s · 為車用音訊保留螢幕擷取同意（按「停止」即可釋放）</string>
     <string name="notif_cert_changed_title">車機憑證已變更</string>
@@ -805,11 +805,11 @@
     <string name="notif_trust_warning">請只信任你目前正連線的車機</string>
     <string name="notif_untrusted_message">SHA-256 %1$s... %2$s，然後重新連線。</string>
     <string name="notif_trust_reconnect_suffix">%1$s，然後重新連線。</string>
-    <string name="notif_cert_changed_message">車機憑證已變更：只有在其軟體已更新時，才在通知或 AARE 中點選「信任」，然後重新連線</string>
-    <string name="notif_cert_untrusted_message">尚未信任車機憑證：請在通知或 AARE 中點選「信任」，然後重新連線</string>
+    <string name="notif_cert_changed_message">車機憑證已變更：只有在其軟體已更新時，才在通知或 DashDeck 中點選「信任」，然後重新連線</string>
+    <string name="notif_cert_untrusted_message">尚未信任車機憑證：請在通知或 DashDeck 中點選「信任」，然後重新連線</string>
     <string name="notif_cert_dates_title">請檢查車輛的日期與時間</string>
-    <string name="notif_cert_not_yet_valid_message">車機表示 AARE 的憑證尚未生效：其時鐘可能偏慢。請設定車輛的日期與時間，然後重新連線</string>
-    <string name="notif_cert_expired_message">車機表示 AARE 的憑證已過期：若實際上並未過期，則是車輛的時鐘偏快。請設定車輛的日期與時間，或在「進階」中取得較新的憑證，然後重新連線</string>
+    <string name="notif_cert_not_yet_valid_message">車機表示 DashDeck 的憑證尚未生效：其時鐘可能偏慢。請設定車輛的日期與時間，然後重新連線</string>
+    <string name="notif_cert_expired_message">車機表示 DashDeck 的憑證已過期：若實際上並未過期，則是車輛的時鐘偏快。請設定車輛的日期與時間，或在「進階」中取得較新的憑證，然後重新連線</string>
     <string name="notif_car_nearby_title">車輛在附近</string>
     <string name="notif_car_nearby_text">點一下以無線連線</string>
     <string name="notif_status_connecting_to">正在連線到 %1$s</string>
@@ -829,8 +829,8 @@
     <string name="notif_navigation_title">導航</string>
     <string name="notif_navigation_no_app_text">車上沒有導航軟體</string>
     <string name="notif_assistant_title">助理</string>
-    <string name="notif_assistant_choose_text">請在手機上的 AARE 設定中選擇語音助理</string>
-    <string name="notif_assistant_cant_open">無法開啟 %1$s。請在 AARE 設定中選擇其他助理</string>
+    <string name="notif_assistant_choose_text">請在手機上的 DashDeck 設定中選擇語音助理</string>
+    <string name="notif_assistant_cant_open">無法開啟 %1$s。請在 DashDeck 設定中選擇其他助理</string>
     <string name="notif_parked_only_title">行駛時無法使用</string>
     <string name="notif_parked_only_text">請停車後使用</string>
     <string name="notif_empty">沒有通知</string>
@@ -900,14 +900,14 @@
     <string name="media_error_skip_limit">已達跳過次數上限</string>
     <string name="media_error_setup">請在手機上完成 %1$s 的設定</string>
     <string name="media_error_end_of_playlist">已到播放清單結尾</string>
-    <string name="media_error_permission">%1$s 不允許 AARE 瀏覽</string>
+    <string name="media_error_permission">%1$s 不允許 DashDeck 瀏覽</string>
     <string name="media_error_io">網路或儲存空間問題</string>
     <string name="media_error_not_supported">%1$s 不支援</string>
     <string name="media_error_disconnected">%1$s 已中斷連線</string>
     <string name="media_error_code">%1$s 回報了錯誤（%2$d）</string>
 
     <!-- msg: messaging screen (notifications-based conversations) -->
-    <string name="msg_no_access">請在手機上授予 AARE 通知存取權，才能在這裡查看訊息</string>
+    <string name="msg_no_access">請在手機上授予 DashDeck 通知存取權，才能在這裡查看訊息</string>
     <string name="msg_listener_not_ready">這裡還沒有內容</string>
     <string name="msg_reply_sent">已傳送回覆</string>
     <string name="msg_reply_rejected">%1$s 未接受回覆</string>
@@ -941,7 +941,7 @@
     <string name="phone_tab_recents">最近通話</string>
     <string name="phone_tab_contacts">聯絡人</string>
     <string name="phone_tab_keypad">撥號鍵盤</string>
-    <string name="phone_permissions_placeholder">請在手機上的 AARE 中允許通話、通話記錄與聯絡人權限（完成設定）。</string>
+    <string name="phone_permissions_placeholder">請在手機上的 DashDeck 中允許通話、通話記錄與聯絡人權限（完成設定）。</string>
     <string name="phone_notice_calling_title">撥號中</string>
     <string name="phone_no_recent_calls">沒有最近的通話</string>
     <string name="phone_no_contacts">沒有含電話號碼的聯絡人</string>
@@ -987,7 +987,7 @@
     <string name="carapp_error_api_level">%1$s 需要車用 API 等級 %2$d；此主機支援 %3$d</string>
     <string name="carapp_error_stopped">%1$s 已停止</string>
     <string name="carapp_error_stopped_repeatedly">%1$s 連續當機三次，不會再重新啟動</string>
-    <string name="carapp_error_google_only">%1$s 只接受 Google 的 Android Auto。它必須允許 AARE（請見手機上的軟體清單）。</string>
+    <string name="carapp_error_google_only">%1$s 只接受 Google 的 Android Auto。它必須允許 DashDeck（請見手機上的軟體清單）。</string>
     <string name="carapp_error_cant_start">%1$s 無法啟動：%2$s</string>
 
     <!-- home: smart-home actions and tiles (phone page, car card and app) -->
@@ -995,7 +995,7 @@
     <string name="home_page_title">智慧家庭操作</string>
     <string name="home_page_subtitle">透過 MQTT 或 HTTP 在車上使用智慧家庭按鈕與數值</string>
     <string name="home_toggle_title">在車上顯示智慧家庭操作</string>
-    <string name="home_toggle_subtitle">智慧家庭軟體與儀表板卡片。AARE 只在車機畫面開啟時才連線到你的伺服器。</string>
+    <string name="home_toggle_subtitle">智慧家庭軟體與儀表板卡片。DashDeck 只在車機畫面開啟時才連線到你的伺服器。</string>
     <string name="home_intro">「操作」是會發佈 MQTT 訊息或傳送 HTTP 要求的按鈕（開車庫門、開燈）。「磚」則顯示來自 MQTT 主題或 HTTP 回應的數值。Home Assistant 可透過其 REST API、webhook 或 MQTT 運作。</string>
     <string name="home_section_connections">連線</string>
     <string name="home_broker_title">MQTT 代理伺服器</string>
@@ -1095,7 +1095,7 @@
     <string name="home_preset_http_webhook_subtitle">對某個位址傳送 POST</string>
     <string name="home_preset_http_json">HTTP JSON 數值</string>
     <string name="home_preset_http_json_subtitle">顯示 JSON 回應中單一數值並定期輪詢的磚</string>
-    <string name="home_car_empty">請在手機上設定智慧家庭操作：AARE &gt; 智慧家庭操作。</string>
+    <string name="home_car_empty">請在手機上設定智慧家庭操作：DashDeck &gt; 智慧家庭操作。</string>
     <string name="home_confirm_question">現在要%1$s嗎？</string>
     <string name="home_confirm_run">執行</string>
     <string name="home_action_done">完成</string>
@@ -1121,7 +1121,7 @@
     <string name="calibration_start">開始校正</string>
     <string name="calibration_reset">重設為車輛原本的值</string>
     <string name="calibration_forget">移除</string>
-    <string name="calibration_area_help">第 1 步（共 3 步）。車機畫面上的黃色 L 形標記出 AARE 繪製區域的每個角落。請移動各邊，直到每個 L 正好貼齊螢幕邊緣並完整可見。</string>
+    <string name="calibration_area_help">第 1 步（共 3 步）。車機畫面上的黃色 L 形標記出 DashDeck 繪製區域的每個角落。請移動各邊，直到每個 L 正好貼齊螢幕邊緣並完整可見。</string>
     <string name="calibration_area_value">%1$s：%2$d px</string>
     <string name="calibration_edge_left">左</string>
     <string name="calibration_edge_top">上</string>

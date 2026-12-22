@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AARE</string>
-    <string name="mirror_touch_description">Hiermee kunt u het telefoonscherm vanuit de auto gebruiken: AARE geeft de aanrakingen op het autoscherm door aan de telefoon en controleert welke app op de voorgrond staat, zodat het telefoonscherm tijdens het rijden gepauzeerd blijft, behalve wanneer een navigatie-app wordt weergegeven. AARE leest niets anders.</string>
+    <string name="app_name">DashDeck</string>
+    <string name="mirror_touch_description">Hiermee kunt u het telefoonscherm vanuit de auto gebruiken: DashDeck geeft de aanrakingen op het autoscherm door aan de telefoon en controleert welke app op de voorgrond staat, zodat het telefoonscherm tijdens het rijden gepauzeerd blijft, behalve wanneer een navigatie-app wordt weergegeven. DashDeck leest niets anders.</string>
     <string name="mirror_locked_placeholder">Het telefoonscherm is gepauzeerd zolang de telefoon vergrendeld is. Ontgrendel de telefoon om het te tonen.</string>
-    <string name="mirror_driving_no_accessibility">Het telefoonscherm is gepauzeerd tijdens het rijden. Om navigatie-apps tijdens het rijden te tonen, schakelt u AARE in bij de toegankelijkheidsinstellingen van de telefoon: zo weet AARE welke app open is.</string>
+    <string name="mirror_driving_no_accessibility">Het telefoonscherm is gepauzeerd tijdens het rijden. Om navigatie-apps tijdens het rijden te tonen, schakelt u DashDeck in bij de toegankelijkheidsinstellingen van de telefoon: zo weet DashDeck welke app open is.</string>
     <string name="mirror_driving_nav_only">Het telefoonscherm is gepauzeerd tijdens het rijden. Het toont alleen navigatie-apps.</string>
-    <string name="mirror_need_screen_capture">Het telefoonscherm heeft Android\'s schermopname-machtiging nodig. Open op de telefoon de Autoaudio-instellingen van AARE, tik op Schermopname-machtiging en kies Volledig scherm.</string>
-    <string name="mirror_capture_failed">Android heeft het delen van het telefoonscherm geweigerd. Tik op de telefoon opnieuw op Schermopname-machtiging in de Autoaudio-instellingen van AARE en kies Volledig scherm.</string>
-    <string name="mirror_need_accessibility">Om de telefoon vanuit de auto te gebruiken, schakelt u AARE in bij de toegankelijkheidsinstellingen van de telefoon.</string>
+    <string name="mirror_need_screen_capture">Het telefoonscherm heeft Android\'s schermopname-machtiging nodig. Open op de telefoon de Autoaudio-instellingen van DashDeck, tik op Schermopname-machtiging en kies Volledig scherm.</string>
+    <string name="mirror_capture_failed">Android heeft het delen van het telefoonscherm geweigerd. Tik op de telefoon opnieuw op Schermopname-machtiging in de Autoaudio-instellingen van DashDeck en kies Volledig scherm.</string>
+    <string name="mirror_need_accessibility">Om de telefoon vanuit de auto te gebruiken, schakelt u DashDeck in bij de toegankelijkheidsinstellingen van de telefoon.</string>
 
     <!-- common: shared across screens -->
     <string name="common_back">Terug</string>
@@ -49,7 +49,7 @@
     <string name="setup_check_audio_subtitle">Laat het geluid van de telefoon naar de auto gaan</string>
     <string name="setup_action_set_up">Instellen</string>
     <string name="setup_old_android_title">Draait op een oudere Android</string>
-    <string name="setup_old_android_message">AARE draait ook op Android 7, maar Android 8 is de beter ondersteunde basis. Op Android 7 kunnen verbindingsmeldingen niet in hun eigen kanaal worden geplaatst, dus ze kunnen niet los van AAREs andere meldingen worden gedempt in de systeeminstellingen. Al het andere werkt op dezelfde manier, of valt automatisch terug op een oudere methode.</string>
+    <string name="setup_old_android_message">DashDeck draait ook op Android 7, maar Android 8 is de beter ondersteunde basis. Op Android 7 kunnen verbindingsmeldingen niet in hun eigen kanaal worden geplaatst, dus ze kunnen niet los van DashDecks andere meldingen worden gedempt in de systeeminstellingen. Al het andere werkt op dezelfde manier, of valt automatisch terug op een oudere methode.</string>
     <string name="setup_old_android_dont_show_again">Niet meer weergeven</string>
     <string name="setup_section_connecting">Verbinden</string>
     <string name="setup_toggle_wireless_title">Draadloos</string>
@@ -68,10 +68,10 @@
     <string name="setup_section_location">Locatie</string>
     <string name="setup_toggle_car_gps_title">GPS van de auto gebruiken</string>
     <string name="setup_toggle_car_gps_subtitle">Tijdens de verbinding zien apps op de telefoon de positie van de auto in plaats van die van de telefoon zelf, zodat navigatie-apps de twee niet mengen</string>
-    <string name="setup_check_mock_location_title">AARE toestaan de locatie in te stellen</string>
-    <string name="setup_check_mock_location_subtitle">Ontwikkelaarsopties &gt; App voor neplocatie selecteren &gt; AARE</string>
+    <string name="setup_check_mock_location_title">DashDeck toestaan de locatie in te stellen</string>
+    <string name="setup_check_mock_location_subtitle">Ontwikkelaarsopties &gt; App voor neplocatie selecteren &gt; DashDeck</string>
     <string name="setup_check_background_location_title">Navigatie met vergrendelde telefoon</string>
-    <string name="setup_check_background_location_subtitle">Optioneel. Wanneer AARE zichzelf start (de Bluetooth van de auto), houden navigatie-apps de locatie bij met de telefoon vergrendeld. Machtigingen &gt; Locatie &gt; Altijd toestaan</string>
+    <string name="setup_check_background_location_subtitle">Optioneel. Wanneer DashDeck zichzelf start (de Bluetooth van de auto), houden navigatie-apps de locatie bij met de telefoon vergrendeld. Machtigingen &gt; Locatie &gt; Altijd toestaan</string>
     <string name="setup_section_video">Video</string>
     <string name="setup_toggle_60fps_title">Voorkeur voor 60 fps</string>
     <string name="setup_toggle_60fps_subtitle">Vloeiender als de auto het ondersteunt</string>
@@ -188,9 +188,9 @@
     <string name="setup_app_kind_media">Muziek, podcasts, radio</string>
     <string name="setup_app_group_messaging">Berichten</string>
     <string name="setup_app_kind_messaging">Berichten uit hun meldingen</string>
-    <string name="setup_app_group_aare">AARE</string>
-    <string name="setup_app_builtin_subtitle">Ingebouwd in AARE. Verborgen verdwijnt hij alleen uit het app-raster: bellen en de bel blijven werken.</string>
-    <string name="setup_section_unsupported_apps">Android Auto-apps die AARE niet kan tonen</string>
+    <string name="setup_app_group_aare">DashDeck</string>
+    <string name="setup_app_builtin_subtitle">Ingebouwd in DashDeck. Verborgen verdwijnt hij alleen uit het app-raster: bellen en de bel blijven werken.</string>
+    <string name="setup_section_unsupported_apps">Android Auto-apps die DashDeck niet kan tonen</string>
     <string name="setup_hint_allowlist">Apps die zijn gebouwd met recente versies van Google\'s auto-bibliotheek accepteren alleen hosts op hun toestaanlijst; zie de README.</string>
     <string name="setup_app_entry_phone">Telefoon</string>
     <string name="setup_app_entry_settings">Instellingen</string>
@@ -203,7 +203,7 @@
     <string name="setup_toggle_compact_rail_subtitle">Een smallere balk, met kleinere pictogrammen en minder ruimte ertussen</string>
     <string name="setup_section_connection_log">Verbindingslogboek</string>
     <string name="setup_section_car_buttons">Knoppen in de auto</string>
-    <string name="setup_car_buttons_hint">Toetsen die AARE van deze auto heeft gezien. Kies wat elke toets doet; een toets op ‘Standaard’ houdt zijn normale werking.</string>
+    <string name="setup_car_buttons_hint">Toetsen die DashDeck van deze auto heeft gezien. Kies wat elke toets doet; een toets op ‘Standaard’ houdt zijn normale werking.</string>
     <string name="setup_car_buttons_empty">Nog geen knoppen gezien. Maak verbinding met een auto en druk op een knop.</string>
     <string name="setup_car_button_default">Standaard</string>
     <string name="setup_car_action_home">Start</string>
@@ -238,7 +238,7 @@
     <string name="setup_car_key_radio">Radio</string>
     <string name="setup_car_key_tel">Telefoon</string>
     <string name="setup_car_key_button">Knop %d</string>
-    <string name="setup_about_text">AARE %1$s · GPL-3.0-or-later · Niet aangesloten bij Google. Android Auto is een handelsmerk van Google LLC.</string>
+    <string name="setup_about_text">DashDeck %1$s · GPL-3.0-or-later · Niet aangesloten bij Google. Android Auto is een handelsmerk van Google LLC.</string>
     <string name="setup_choice_style">Stijl</string>
     <string name="setup_choice_theme">Thema</string>
     <string name="setup_choice_layout">Indeling</string>
@@ -265,16 +265,16 @@
 
     <!-- cert: certificate management -->
     <string name="cert_section_title">Telefooncertificaten</string>
-    <string name="cert_hint">Head units controleren het certificaat van de telefoon. Opensource head units accepteren het gegenereerde certificaat; auto\'s met Google\'s head-unit-software accepteren alleen een certificaat dat door Google is uitgegeven, dat AARE niet kan meeleveren. U kunt een certificaat importeren dat u mag gebruiken (PEM-certificaat + PKCS#8-sleutel, of PKCS#12). U kunt ook het certificaat van de nieuwste Android Auto-app downloaden (github.com/iscle/android-auto-certificates).</string>
+    <string name="cert_hint">Head units controleren het certificaat van de telefoon. Opensource head units accepteren het gegenereerde certificaat; auto\'s met Google\'s head-unit-software accepteren alleen een certificaat dat door Google is uitgegeven, dat DashDeck niet kan meeleveren. U kunt een certificaat importeren dat u mag gebruiken (PEM-certificaat + PKCS#8-sleutel, of PKCS#12). U kunt ook het certificaat van de nieuwste Android Auto-app downloaden (github.com/iscle/android-auto-certificates).</string>
     <string name="cert_entry_subtitle">%1$s · tot %2$s</string>
     <string name="cert_action_remove">Verwijderen</string>
     <string name="cert_action_import">Certificaat importeren…</string>
     <string name="cert_action_download">Certificaat downloaden</string>
     <string name="cert_auto_update_title">Gedownload certificaat automatisch bijwerken</string>
-    <string name="cert_auto_update_subtitle">Eén keer per dag, nooit terwijl er verbinding is, vraagt AARE dezelfde repository om een nieuwer certificaat en gebruikt dit. In elk geval waarschuwt AARE twee weken voordat het certificaat van Google verloopt.</string>
+    <string name="cert_auto_update_subtitle">Eén keer per dag, nooit terwijl er verbinding is, vraagt DashDeck dezelfde repository om een nieuwer certificaat en gebruikt dit. In elk geval waarschuwt DashDeck twee weken voordat het certificaat van Google verloopt.</string>
     <string name="cert_expiring_banner_title">Het certificaat van Google verloopt op %1$s</string>
     <string name="cert_expired_banner_title">Het certificaat van Google is verlopen op %1$s</string>
-    <string name="cert_expiry_banner_subtitle">Auto\'s die alleen dit accepteren, zullen AARE weigeren. Tik om een nieuwer certificaat te downloaden.</string>
+    <string name="cert_expiry_banner_subtitle">Auto\'s die alleen dit accepteren, zullen DashDeck weigeren. Tik om een nieuwer certificaat te downloaden.</string>
     <string name="cert_action_downloading">Downloaden…</string>
     <string name="cert_download_unavailable">De certificaatrepository bestaat niet meer (verwijderd of offline gehaald): %1$s. Haal het certificaat in plaats daarvan uit de Android Auto-app (zie de README).</string>
     <string name="cert_download_network">Kan het certificaat niet downloaden: %1$s. Controleer de verbinding en probeer het opnieuw.</string>
@@ -285,7 +285,7 @@
 
     <!-- huserver: developer head unit server -->
     <string name="huserver_label">Head-unit-server</string>
-    <string name="huserver_toggle_subtitle">Zoals de ontwikkelaarsmodus van Android Auto, voor de desktop head unit, DHU, openauto, Headunit Revived. Alleen bereikbaar via adb: adb forward tcp:5277 localabstract:aare_hu</string>
+    <string name="huserver_toggle_subtitle">Zoals de ontwikkelaarsmodus van Android Auto, voor de desktop head unit, DHU, openauto, Headunit Revived. Alleen bereikbaar via adb: adb forward tcp:5277 localabstract:dashdeck_hu</string>
     <string name="huserver_toggle_network_title">Accepteren vanaf het netwerk</string>
     <string name="huserver_toggle_network_subtitle">Ook luisteren op TCP-poort 5277 op elk netwerk, zonder wachtwoord. Iedereen op dezelfde Wi-Fi kan verbinding maken, het autoscherm zien en de microfoon gebruiken.</string>
     <string name="huserver_toggle_lanonce_title">Netwerkmodus uitschakelen na een sessie</string>
@@ -309,7 +309,7 @@
     <string name="msg_section_while_driving">Tijdens het rijden</string>
     <string name="msg_toggle_dnd_title">Niet storen</string>
     <string name="msg_toggle_dnd_subtitle">Zet de telefoon op stil tijdens de verbinding; oproepen en prioritaire gesprekken komen nog steeds door</string>
-    <string name="msg_check_dnd_access_title">AARE toestaan Niet storen in te schakelen</string>
+    <string name="msg_check_dnd_access_title">DashDeck toestaan Niet storen in te schakelen</string>
     <string name="msg_check_dnd_access_subtitle">Android vraagt dit eenmaal</string>
     <string name="msg_toggle_autoreply_title">Automatisch antwoord</string>
     <string name="msg_toggle_autoreply_subtitle">Beantwoordt mensen die schrijven, eenmaal per gesprek per rit (geen groepen)</string>
@@ -329,29 +329,29 @@
     <string name="audio_method_shizuku">Shizuku of root</string>
     <string name="audio_method_root_policy">Root, muziek en navigatie apart</string>
     <string name="audio_method_playback_capture">Schermopname-machtiging</string>
-    <string name="audio_policy_not_ready">Zoals Android Auto: muziek en navigatiestem apart, telefoonluidspreker uit. Vereist een geroote telefoon: installeer AARE als systeemapp met de Magisk-module (zie de README).</string>
+    <string name="audio_policy_not_ready">Zoals Android Auto: muziek en navigatiestem apart, telefoonluidspreker uit. Vereist een geroote telefoon: installeer DashDeck als systeemapp met de Magisk-module (zie de README).</string>
     <string name="audio_shizuku_ready">Gereed. Alles wat de telefoon afspeelt gaat naar de auto, inclusief navigatiestem; de telefoon blijft stil.</string>
     <string name="audio_shizuku_needs_android12">Vereist Android 12 of nieuwer.</string>
-    <string name="audio_shizuku_tap_allow">Shizuku draait: tik om AARE toe te staan.</string>
+    <string name="audio_shizuku_tap_allow">Shizuku draait: tik om DashDeck toe te staan.</string>
     <string name="audio_shizuku_install_hint">Geen root nodig. Installeer Shizuku, start het (draadloos debuggen, eenmaal per herstart), en kom dan hier terug.</string>
     <string name="audio_playback_ready">Gereed. Alleen media: geen navigatiestem, sommige apps doen niet mee, en de telefoon blijft ook afspelen.</string>
     <string name="audio_playback_not_ready">Werkt overal, met beperkingen: alleen media, geen navigatiestem. Android vraagt om het scherm op te nemen: kies Volledig scherm (ook gebruikt door het telefoonscherm).</string>
-    <string name="audio_notice_setup_hint">Open AARE op de telefoon en stel Autoaudio in om de telefoon in de auto te horen</string>
+    <string name="audio_notice_setup_hint">Open DashDeck op de telefoon en stel Autoaudio in om de telefoon in de auto te horen</string>
     <string name="audio_section_car_mic">Microfoon van de auto</string>
     <string name="audio_toggle_car_mic_title">Microfoon van de auto voor telefoon-apps</string>
     <string name="audio_toggle_car_mic_subtitle">Verbonden met een auto met microfoon horen spraakinvoer, spraakrecorders en spraakberichten op de telefoon de auto in plaats van de telefoon. Gesprekken houden hun eigen microfoon. Vereist Shizuku.</string>
     <string name="audio_car_mic_ready">Gereed: aan- of uitzetten werkt meteen, ook tijdens een verbinding.</string>
     <string name="audio_car_mic_needs_android10">Vereist Android 10 of nieuwer.</string>
-    <string name="audio_car_mic_needs_shizuku">Vereist Shizuku, actief en toegestaan voor AARE (zie de Shizuku-methode hierboven).</string>
+    <string name="audio_car_mic_needs_shizuku">Vereist Shizuku, actief en toegestaan voor DashDeck (zie de Shizuku-methode hierboven).</string>
 
     <!-- phone: phone screen feature -->
     <string name="phone_section_title">Telefoonscherm</string>
     <string name="phone_toggle_enable_title">Telefoonscherm in de auto</string>
-    <string name="phone_toggle_enable_subtitle">Het eigen scherm van de telefoon, voor apps die AARE niet kan hosten (Google Maps, Waze). Gepauzeerd zolang de telefoon vergrendeld is, en tijdens het rijden, behalve wanneer een navigatie-app de weg wijst. Niet aangeboden op de head-unit-server, behalve als daar ingeschakeld</string>
+    <string name="phone_toggle_enable_subtitle">Het eigen scherm van de telefoon, voor apps die DashDeck niet kan hosten (Google Maps, Waze). Gepauzeerd zolang de telefoon vergrendeld is, en tijdens het rijden, behalve wanneer een navigatie-app de weg wijst. Niet aangeboden op de head-unit-server, behalve als daar ingeschakeld</string>
     <string name="phone_check_touch_title">Aanraken op het telefoonscherm</string>
-    <string name="phone_check_touch_subtitle">Schakel AARE in bij Toegankelijkheid. Sideloaded apps hebben mogelijk eerst "Beperkte instellingen toestaan" nodig in de app-info van AARE</string>
+    <string name="phone_check_touch_subtitle">Schakel DashDeck in bij Toegankelijkheid. Sideloaded apps hebben mogelijk eerst "Beperkte instellingen toestaan" nodig in de app-info van DashDeck</string>
     <string name="phone_hint_touch_capture">De afbeelding gebruikt de schermopname-machtiging (pagina Autoaudio, kies Volledig scherm).</string>
-    <string name="phone_app_row_subtitle">Het eigen scherm van de telefoon, voor apps die AARE niet kan hosten</string>
+    <string name="phone_app_row_subtitle">Het eigen scherm van de telefoon, voor apps die DashDeck niet kan hosten</string>
 
     <!-- assistant: voice assistant settings and bar -->
     <string name="assistant_settings_title">Spraakassistent</string>
@@ -373,12 +373,12 @@
     <string name="notif_action_navigate">Navigeren</string>
     <string name="notif_action_open">Openen</string>
     <string name="notif_cert_updated_title">Certificaat bijgewerkt</string>
-    <string name="notif_cert_updated_message">AARE heeft een nieuwer Android Auto-certificaat gedownload, geldig tot %1$s.</string>
+    <string name="notif_cert_updated_message">DashDeck heeft een nieuwer Android Auto-certificaat gedownload, geldig tot %1$s.</string>
     <string name="notif_cert_expiring_title">Certificaat verloopt binnenkort</string>
-    <string name="notif_cert_expiring_text">%1$s verloopt op %2$s. Auto\'s die alleen het certificaat van Google accepteren, zullen AARE daarna weigeren: download een nieuwer certificaat.</string>
+    <string name="notif_cert_expiring_text">%1$s verloopt op %2$s. Auto\'s die alleen het certificaat van Google accepteren, zullen DashDeck daarna weigeren: download een nieuwer certificaat.</string>
     <string name="notif_cert_expired_title">Certificaat verlopen</string>
-    <string name="notif_cert_expired_text">%1$s is verlopen op %2$s. Auto\'s die alleen het certificaat van Google accepteren, weigeren nu AARE: download een nieuwer certificaat.</string>
-    <string name="notif_cert_download_title">De head unit heeft AARE\'s certificaat geweigerd</string>
+    <string name="notif_cert_expired_text">%1$s is verlopen op %2$s. Auto\'s die alleen het certificaat van Google accepteren, weigeren nu DashDeck: download een nieuwer certificaat.</string>
+    <string name="notif_cert_download_title">De head unit heeft DashDeck\'s certificaat geweigerd</string>
     <string name="notif_cert_download_message">Deze head unit accepteert alleen Google\'s certificaat. Download het certificaat van de nieuwste Android Auto-app en maak opnieuw verbinding.</string>
     <string name="notif_cert_download_progress">Android Auto\'s certificaat wordt gedownload…</string>
     <string name="notif_cert_download_ready_title">Certificaat gereed</string>
@@ -394,11 +394,11 @@
     <string name="notif_trust_warning">Vertrouw alleen een head unit waarmee u nu verbonden bent</string>
     <string name="notif_untrusted_message">SHA-256 %1$s... %2$s, maak dan opnieuw verbinding.</string>
     <string name="notif_trust_reconnect_suffix">%1$s, maak dan opnieuw verbinding.</string>
-    <string name="notif_cert_changed_message">certificaat van head unit gewijzigd: tik op Vertrouwen in de melding of in AARE, alleen als de software is bijgewerkt, maak dan opnieuw verbinding</string>
-    <string name="notif_cert_untrusted_message">certificaat van head unit nog niet vertrouwd: tik op Vertrouwen in de melding of in AARE, maak dan opnieuw verbinding</string>
+    <string name="notif_cert_changed_message">certificaat van head unit gewijzigd: tik op Vertrouwen in de melding of in DashDeck, alleen als de software is bijgewerkt, maak dan opnieuw verbinding</string>
+    <string name="notif_cert_untrusted_message">certificaat van head unit nog niet vertrouwd: tik op Vertrouwen in de melding of in DashDeck, maak dan opnieuw verbinding</string>
     <string name="notif_cert_dates_title">Controleer de datum en tijd van de auto</string>
-    <string name="notif_cert_not_yet_valid_message">de head unit zegt dat het certificaat van AARE nog niet geldig is: de klok loopt waarschijnlijk achter. Stel de datum en tijd van de auto in en maak dan opnieuw verbinding</string>
-    <string name="notif_cert_expired_message">de head unit zegt dat het certificaat van AARE is verlopen: als dat niet zo is, loopt de klok van de auto voor. Stel de datum en tijd van de auto in, of haal een nieuwer certificaat op onder Geavanceerd, en maak dan opnieuw verbinding</string>
+    <string name="notif_cert_not_yet_valid_message">de head unit zegt dat het certificaat van DashDeck nog niet geldig is: de klok loopt waarschijnlijk achter. Stel de datum en tijd van de auto in en maak dan opnieuw verbinding</string>
+    <string name="notif_cert_expired_message">de head unit zegt dat het certificaat van DashDeck is verlopen: als dat niet zo is, loopt de klok van de auto voor. Stel de datum en tijd van de auto in, of haal een nieuwer certificaat op onder Geavanceerd, en maak dan opnieuw verbinding</string>
     <string name="notif_car_nearby_title">Auto in de buurt</string>
     <string name="notif_car_nearby_text">Tik om draadloos verbinding te maken</string>
     <string name="notif_status_connecting_to">Verbinden met %1$s</string>
@@ -418,8 +418,8 @@
     <string name="notif_navigation_title">Navigatie</string>
     <string name="notif_navigation_no_app_text">Geen navigatie-app in de auto</string>
     <string name="notif_assistant_title">Assistent</string>
-    <string name="notif_assistant_choose_text">Kies een spraakassistent in de instellingen van AARE op de telefoon</string>
-    <string name="notif_assistant_cant_open">%1$s kan niet worden geopend. Kies een andere assistent in de instellingen van AARE</string>
+    <string name="notif_assistant_choose_text">Kies een spraakassistent in de instellingen van DashDeck op de telefoon</string>
+    <string name="notif_assistant_cant_open">%1$s kan niet worden geopend. Kies een andere assistent in de instellingen van DashDeck</string>
     <string name="notif_parked_only_title">Niet beschikbaar tijdens het rijden</string>
     <string name="notif_parked_only_text">Parkeer om dit te gebruiken</string>
     <string name="notif_empty">Geen meldingen</string>
@@ -467,7 +467,7 @@
     <string name="media_queue_empty">De wachtrij is leeg</string>
 
     <!-- msg: messaging screen (notifications-based conversations) -->
-    <string name="msg_no_access">Geef AARE meldingstoegang op de telefoon om hier berichten te zien</string>
+    <string name="msg_no_access">Geef DashDeck meldingstoegang op de telefoon om hier berichten te zien</string>
     <string name="msg_listener_not_ready">Hier is nog niets te zien</string>
     <string name="msg_reply_sent">Antwoord verzonden</string>
     <string name="msg_reply_rejected">%1$s heeft het antwoord niet geaccepteerd</string>
@@ -487,7 +487,7 @@
     <string name="phone_tab_recents">Recent</string>
     <string name="phone_tab_contacts">Contacten</string>
     <string name="phone_tab_keypad">Kiezer</string>
-    <string name="phone_permissions_placeholder">Sta oproepen, oproepgeschiedenis en contacten toe in AARE op de telefoon (Installatie afronden).</string>
+    <string name="phone_permissions_placeholder">Sta oproepen, oproepgeschiedenis en contacten toe in DashDeck op de telefoon (Installatie afronden).</string>
     <string name="phone_notice_calling_title">Bellen</string>
     <string name="phone_no_recent_calls">Geen recente oproepen</string>
     <string name="phone_no_contacts">Geen contacten met een telefoonnummer</string>
@@ -520,7 +520,7 @@
 
     <!-- standalone: launching ordinary phone apps on the car screen (root/Shizuku, parked only) -->
     <string name="standalone_section_title">Apps op het autoscherm (geavanceerd)</string>
-    <string name="standalone_section_warning">Dit zijn geen Android Auto-apps: AARE toont hun normale telefoonscherm, standaard alleen tijdens parkeren, en vereist root of Shizuku. Gebruik op eigen risico.</string>
+    <string name="standalone_section_warning">Dit zijn geen Android Auto-apps: DashDeck toont hun normale telefoonscherm, standaard alleen tijdens parkeren, en vereist root of Shizuku. Gebruik op eigen risico.</string>
     <string name="standalone_toggle_title">Telefoonapps starten op het autoscherm</string>
     <string name="standalone_toggle_subtitle">Kies de apps hieronder, en per app wat die tijdens het rijden mag.</string>
     <string name="standalone_keep_awake_title">Wakker blijven voor zelfstandige apps</string>
@@ -558,7 +558,7 @@
     <string name="setup_page_car_data_title">Auto-gegevens</string>
     <string name="setup_page_car_data_subtitle">Snelheid, versnelling en sensoren live vanuit de auto</string>
     <string name="setup_page_about_title">Over</string>
-    <string name="setup_page_about_subtitle">Wat AARE is, de projectlinks, en wie heeft helpen bouwen</string>
+    <string name="setup_page_about_subtitle">Wat DashDeck is, de projectlinks, en wie heeft helpen bouwen</string>
 
     <!-- car_data: the read-only car sensor viewer -->
     <string name="car_data_not_connected">Maak verbinding met een auto om de gegevens te zien.</string>
@@ -616,8 +616,8 @@
     <string name="car_data_show_in_car_subtitle">Voeg een diagnose-app toe in de auto voor deze livegegevens</string>
 
     <!-- about: the About page -->
-    <string name="about_section_what_title">Wat AARE is</string>
-    <string name="about_text">AARE is een opensource-herimplementatie van de telefoonkant van Android Auto: het spreekt het projectieprotocol van Android Auto rechtstreeks met de head unit van de auto, tekent het autoscherm zelf, en voert navigatie-, media- en berichten-apps uit zonder Google Play-services nodig te hebben.</string>
+    <string name="about_section_what_title">Wat DashDeck is</string>
+    <string name="about_text">DashDeck is een opensource-herimplementatie van de telefoonkant van Android Auto: het spreekt het projectieprotocol van Android Auto rechtstreeks met de head unit van de auto, tekent het autoscherm zelf, en voert navigatie-, media- en berichten-apps uit zonder Google Play-services nodig te hebben.</string>
     <string name="about_section_links_title">Project</string>
     <string name="about_link_repository">Repository</string>
     <string name="about_link_issues">Problemen</string>
@@ -633,7 +633,7 @@
     <string name="about_oss_protocol_title">Protocoldefinities</string>
 
     <string name="obd_adapter_title">Een OBD2-adapter uitlezen</string>
-    <string name="obd_adapter_subtitle">Een via Bluetooth gekoppelde ELM327-adapter, uitgelezen terwijl de auto verbonden is: motorgegevens die de auto niet naar AARE stuurt. Alleen lezen: AARE schrijft nooit naar de auto.</string>
+    <string name="obd_adapter_subtitle">Een via Bluetooth gekoppelde ELM327-adapter, uitgelezen terwijl de auto verbonden is: motorgegevens die de auto niet naar DashDeck stuurt. Alleen lezen: DashDeck schrijft nooit naar de auto.</string>
     <string name="obd_simulated_title">Gesimuleerde OBD2-adapter (debug)</string>
     <string name="obd_simulated_subtitle">Een gesimuleerde auto in plaats van een echte adapter, om deze pagina te proberen</string>
     <string name="obd_section">OBD2-adapter</string>
@@ -658,7 +658,7 @@
     <string name="vehicles_import">Bestand importeren…</string>
     <string name="vehicles_template">Sjabloon schrijven</string>
     <string name="vehicles_builtin_fixes_title">Ingebouwde autocorrecties</string>
-    <string name="vehicles_builtin_fixes_subtitle">Correcties die AARE meelevert voor bepaalde head units: geen draadloos waar het mislukt, videoformaat, navigatiestem, elektrische auto\'s, pixelvorm van het scherm, naam van Afsluiten, wifi die elke keer anders heet. Uit: elke auto werkt zoals voorheen. Een regel in vehicles.json kan ze voor één auto inschakelen (builtInFixes).</string>
+    <string name="vehicles_builtin_fixes_subtitle">Correcties die DashDeck meelevert voor bepaalde head units: geen draadloos waar het mislukt, videoformaat, navigatiestem, elektrische auto\'s, pixelvorm van het scherm, naam van Afsluiten, wifi die elke keer anders heet. Uit: elke auto werkt zoals voorheen. Een regel in vehicles.json kan ze voor één auto inschakelen (builtInFixes).</string>
     <string name="quirks_section_title">Autokuren</string>
     <string name="quirks_subtitle">Dit, is de lijst met kuren.</string>
     <string name="quirks_hint">Overschrijft de kuren van vehicles.json voor één auto: de head unit die het laatst verbonden was. Automatisch houdt aan wat de ingebouwde autocorrecties en uw vehicles.json daarvoor zeggen. Andere auto\'s worden niet beïnvloed.</string>
@@ -674,9 +674,9 @@
     <string name="quirks_single_channel_capture_title">Navigatiestem op één kanaal</string>
     <string name="quirks_single_channel_capture_subtitle">Aan: stuurt de navigatiestem via het muziekkanaal en laat het begeleidingskanaal ongebruikt. Uit: gebruikt het begeleidingskanaal normaal.</string>
     <string name="quirks_wifi_media_silence_title">Stilte bij start muziek via Wi-Fi</string>
-    <string name="quirks_wifi_media_silence_subtitle">Aan: stuurt de stille berichten van vehicles.json (of die van AARE standaard) voordat een muziekstream via Wi-Fi start. Uit: stuurt er geen.</string>
+    <string name="quirks_wifi_media_silence_subtitle">Aan: stuurt de stille berichten van vehicles.json (of die van DashDeck standaard) voordat een muziekstream via Wi-Fi start. Uit: stuurt er geen.</string>
     <string name="quirks_wifi_guidance_silence_title">Stilte bij start navigatie via Wi-Fi</string>
-    <string name="quirks_wifi_guidance_silence_subtitle">Aan: stuurt de stille berichten van vehicles.json (of die van AARE standaard) voordat een navigatiestem-stream via Wi-Fi start. Uit: stuurt er geen.</string>
+    <string name="quirks_wifi_guidance_silence_subtitle">Aan: stuurt de stille berichten van vehicles.json (of die van DashDeck standaard) voordat een navigatiestem-stream via Wi-Fi start. Uit: stuurt er geen.</string>
     <string name="quirks_media_on_gain_transient_title">Muziek tijdens navigatiemeldingen</string>
     <string name="quirks_media_on_gain_transient_subtitle">Aan: muziek blijft spelen wanneer de auto het verzoek van een navigatiemelding beantwoordt met GAIN_TRANSIENT. Uit: dan speelt alleen de navigatiestem. Een GAIN_TRANSIENT die het verzoek van de muziek zelf beantwoordt, of die de auto op eigen initiatief stuurt, laat muziek altijd spelen.</string>
     <string name="quirks_pause_on_guidance_only_title">Muziek pauzeren bij alleen navigatie</string>
@@ -688,19 +688,19 @@
     <string name="quirks_changing_wifi_title">Elke keer een nieuwe wifinaam</string>
     <string name="quirks_changing_wifi_subtitle">Voor aftermarketschermen waarvan de wifi bij elke verbinding een nieuwe naam krijgt (carplay_wifi_…). Aan: wacht tot de telefoon dat netwerk ziet voordat Android wordt gevraagd ermee te verbinden, en blijf ongeveer drie minuten opnieuw proberen zolang het scherm via Bluetooth verbonden blijft. Uit: zoals bij elke auto.</string>
     <string name="ble_knob_title">Bluetooth-draaiknop</string>
-    <string name="ble_knob_hint">Een eigen draaiknop voor een autoscherm zonder: een ESP32 of vergelijkbaar met het AARE-draaiknopprotocol (docs/ble-knob.md). Draaien en knoppen werken als de draaiknop van een auto. AARE maakt verbinding tijdens het projecteren. Op Android 11 en ouder moet locatie aan staan om hem te vinden.</string>
+    <string name="ble_knob_hint">Een eigen draaiknop voor een autoscherm zonder: een ESP32 of vergelijkbaar met het DashDeck-draaiknopprotocol (docs/ble-knob.md). Draaien en knoppen werken als de draaiknop van een auto. DashDeck maakt verbinding tijdens het projecteren. Op Android 11 en ouder moet locatie aan staan om hem te vinden.</string>
     <string name="ble_knob_scan">Draaiknop zoeken</string>
     <string name="ble_knob_scanning">Zoeken naar draaiknoppen…</string>
     <string name="ble_knob_picked">Draaiknop: %1$s (%2$s)</string>
     <string name="ble_knob_connected">Verbonden</string>
-    <string name="ble_knob_not_connected">Niet verbonden: AARE maakt verbinding tijdens het projecteren</string>
+    <string name="ble_knob_not_connected">Niet verbonden: DashDeck maakt verbinding tijdens het projecteren</string>
     <string name="ble_knob_forget">Draaiknop vergeten</string>
     <string name="ble_knob_buttons_hint">Zodra je ze één keer hebt ingedrukt, staan de knoppen onder Geavanceerd → Knoppen in de auto, waar je elke knop een actie kunt geven.</string>
     <string name="ble_knob_none_found">Geen draaiknop gevonden. Staat hij aan en in de buurt?</string>
     <string name="ble_knob_scan_failed">Kon niet naar draaiknoppen zoeken: controleer de Bluetooth-toestemming en of Bluetooth (en op Android 11 en ouder locatie) aan staat.</string>
     <string name="ble_knob_pairing">Koppelen…</string>
     <string name="ble_knob_pair_failed">Koppelen met de draaiknop is mislukt. Probeer het opnieuw en accepteer het koppelverzoek van Android.</string>
-    <string name="ble_knob_not_bonded">Niet gekoppeld: AARE neemt alleen de knoppen van een gekoppelde draaiknop aan.</string>
+    <string name="ble_knob_not_bonded">Niet gekoppeld: DashDeck neemt alleen de knoppen van een gekoppelde draaiknop aan.</string>
     <string name="ble_knob_pair">Koppelen</string>
     <string name="quirks_force_electric_title">Geforceerd elektrisch</string>
     <string name="quirks_force_electric_subtitle">Aan: vertelt apps dat de auto elektrisch is, ook als deze geen brandstoftype of een onbekend type opgeeft. Uit: gebruikt wat de auto opgeeft.</string>
@@ -713,7 +713,7 @@
     <string name="setup_toggle_force_h264_title">H.264-video forceren</string>
     <string name="setup_toggle_constant_bitrate_title">Video met constante bitrate</string>
     <string name="setup_toggle_constant_bitrate_subtitle">Houdt elk frame ongeveer dezelfde grootte. Schakel in als de auto de verbinding verbreekt wanneer het hele beeld verandert, zoals bij het telefoonscherm of een video. Druk bezette beelden worden iets zachter. Wordt van kracht vanaf de volgende verbinding.</string>
-    <string name="setup_toggle_force_h264_subtitle">Standaard gebruikt AARE de beste codec die auto en telefoon gemeen hebben (H.265…). Schakel dit in als het beeld in de auto hapert.</string>
+    <string name="setup_toggle_force_h264_subtitle">Standaard gebruikt DashDeck de beste codec die auto en telefoon gemeen hebben (H.265…). Schakel dit in als het beeld in de auto hapert.</string>
     <!-- newly translated strings -->
     <string name="common_ok">OK</string>
     <string name="common_try_again">Opnieuw proberen</string>
@@ -724,14 +724,14 @@
     <string name="update_check_now">Nu controleren</string>
     <string name="update_checking">Controleren…</string>
     <string name="update_check_latest">U hebt de nieuwste versie (%1$s).</string>
-    <string name="update_check_available">AARE %1$s is beschikbaar: zie het startscherm.</string>
+    <string name="update_check_available">DashDeck %1$s is beschikbaar: zie het startscherm.</string>
     <string name="update_check_failed">GitHub is niet bereikbaar. Probeer het later opnieuw.</string>
     <string name="update_available_title">Update beschikbaar — %1$s</string>
     <string name="update_available_subtitle">U hebt %1$s. Tik om de release te bekijken.</string>
     <string name="setup_log_save">Opslaan</string>
     <string name="setup_section_developer_log">Ontwikkelaarslogboek</string>
     <string name="setup_toggle_dev_log_title">Ontwikkelaarsmodus</string>
-    <string name="setup_toggle_dev_log_subtitle">Schrijft alles wat AARE logt naar tekstbestanden in %1$s (tot 50 MB). Uitschakelen verwijdert ze: sla ze eerst op.</string>
+    <string name="setup_toggle_dev_log_subtitle">Schrijft alles wat DashDeck logt naar tekstbestanden in %1$s (tot 50 MB). Uitschakelen verwijdert ze: sla ze eerst op.</string>
     <string name="setup_toggle_dev_log_privacy_title">Persoonlijke gegevens verbergen</string>
     <string name="setup_toggle_dev_log_privacy_subtitle">Maskeert de adressen, de namen van netwerken en apparaten en andere persoonlijke gegevens die het herkent. Lees het bestand voordat u het deelt.</string>
     <string name="setup_dev_log_save">Ontwikkelaarslogboek opslaan</string>
@@ -739,7 +739,7 @@
     <string name="setup_toggle_verbose_log_title">Uitgebreid protocollogboek</string>
     <string name="setup_toggle_verbose_log_subtitle">Legt het volledige head-unit-protocolverloop vast in dit logboek, om bij een bugrapport te voegen. Logt veel; laat dit anders uit.</string>
     <string name="setup_section_backup">Back-up van instellingen</string>
-    <string name="setup_backup_hint">Sla je instellingen op in een bestand, of laad er een terug. Vertrouwde head units, certificaten, telefoongebonden gegevens en opties die AARE openstellen voor het netwerk of een veiligheidscontrole overslaan (head-unit-server, passagiersmodus, audio via root…) blijven buiten: stel die op elke telefoon met de hand in.</string>
+    <string name="setup_backup_hint">Sla je instellingen op in een bestand, of laad er een terug. Vertrouwde head units, certificaten, telefoongebonden gegevens en opties die DashDeck openstellen voor het netwerk of een veiligheidscontrole overslaan (head-unit-server, passagiersmodus, audio via root…) blijven buiten: stel die op elke telefoon met de hand in.</string>
     <string name="setup_backup_export">Exporteren…</string>
     <string name="setup_backup_import">Importeren…</string>
     <string name="setup_backup_import_confirm_title">Instellingen vervangen?</string>
@@ -748,7 +748,7 @@
     <string name="setup_backup_import_done">Instellingen geïmporteerd.</string>
     <string name="setup_backup_import_done_skipped">Instellingen geïmporteerd. Overgeslagen als onbekend, geblokkeerd of ongeldig: %1$d</string>
     <string name="setup_backup_import_blocked">Niet geïmporteerd, voor de veiligheid (schakel deze handmatig in op deze telefoon): %1$s</string>
-    <string name="setup_backup_import_failed">Dit bestand kan niet worden geïmporteerd: het is geen AARE-instellingenbestand, of het is te groot.</string>
+    <string name="setup_backup_import_failed">Dit bestand kan niet worden geïmporteerd: het is geen DashDeck-instellingenbestand, of het is te groot.</string>
     <string name="setup_backup_export_failed">Kan het instellingenbestand niet opslaan.</string>
     <string name="setup_nothing_to_open">Deze telefoon heeft geen app die dit kan openen</string>
     <string name="setup_wallpaper_failed">Kon deze foto niet als achtergrond gebruiken</string>
@@ -776,7 +776,7 @@
     <string name="media_error_skip_limit">Limiet voor overslaan bereikt</string>
     <string name="media_error_setup">Rond het instellen van %1$s op uw telefoon af</string>
     <string name="media_error_end_of_playlist">Einde van de afspeellijst</string>
-    <string name="media_error_permission">%1$s staat niet toe dat AARE erin bladert</string>
+    <string name="media_error_permission">%1$s staat niet toe dat DashDeck erin bladert</string>
     <string name="media_error_io">Netwerk- of opslagprobleem</string>
     <string name="media_error_not_supported">Niet ondersteund door %1$s</string>
     <string name="media_error_disconnected">%1$s is losgekoppeld</string>
@@ -791,7 +791,7 @@
     <string name="carapp_error_no_answer">%1$s heeft niet gereageerd. Het accepteert mogelijk alleen Google\'s Android Auto (zie de app-lijst op de telefoon).</string>
     <string name="carapp_error_api_level">%1$s heeft auto-API-niveau %2$d nodig; deze host ondersteunt %3$d</string>
     <string name="carapp_error_stopped">%1$s is gestopt</string>
-    <string name="carapp_error_google_only">%1$s accepteert alleen Google\'s Android Auto. Het moet AARE toestaan (zie de app-lijst op de telefoon).</string>
+    <string name="carapp_error_google_only">%1$s accepteert alleen Google\'s Android Auto. Het moet DashDeck toestaan (zie de app-lijst op de telefoon).</string>
     <string name="carapp_error_cant_start">%1$s kon niet starten: %2$s</string>
 
     <string name="dash_card_home">Thuis</string>
@@ -801,7 +801,7 @@
     <string name="home_page_title">Thuisacties</string>
     <string name="home_page_subtitle">Smart-home-knoppen en -waarden in de auto, via MQTT of HTTP</string>
     <string name="home_toggle_title">Thuisacties tonen in de auto</string>
-    <string name="home_toggle_subtitle">Een Thuis-app en dashboardkaart. AARE maakt alleen verbinding met uw servers terwijl het autoscherm aan staat.</string>
+    <string name="home_toggle_subtitle">Een Thuis-app en dashboardkaart. DashDeck maakt alleen verbinding met uw servers terwijl het autoscherm aan staat.</string>
     <string name="home_intro">Acties zijn knoppen die een MQTT-bericht publiceren of een HTTP-verzoek versturen (de garage openen, het licht aandoen). Tegels tonen een waarde van een MQTT-topic of een HTTP-antwoord. Home Assistant werkt via zijn REST API, een webhook of MQTT.</string>
     <string name="home_section_connections">Verbindingen</string>
     <string name="home_broker_title">MQTT-broker</string>
@@ -902,7 +902,7 @@
     <string name="home_preset_http_webhook_subtitle">Verzendt een POST naar een adres</string>
     <string name="home_preset_http_json">HTTP JSON-waarde</string>
     <string name="home_preset_http_json_subtitle">Een tegel met één waarde uit een JSON-antwoord, periodiek opgevraagd</string>
-    <string name="home_car_empty">Stel thuisacties in op de telefoon: AARE > Thuisacties.</string>
+    <string name="home_car_empty">Stel thuisacties in op de telefoon: DashDeck > Thuisacties.</string>
     <string name="home_confirm_question">%1$s nu?</string>
     <string name="home_confirm_run">Uitvoeren</string>
     <string name="home_action_done">Klaar</string>
@@ -917,37 +917,37 @@
     <string name="home_error_http_lan_off">gewone http:// is uit: schakel \"Gewone http toestaan op mijn thuisnetwerk\" in voor de HTTP-server</string>
     <string name="home_error_tls">het certificaat van de server wordt niet vertrouwd</string>
     <string name="home_error_generic">er is iets misgegaan</string>
-    <string name="shizuku_setup_title">Verleen AAREs machtigingen met Shizuku</string>
+    <string name="shizuku_setup_title">Verleen DashDecks machtigingen met Shizuku</string>
     <string name="shizuku_setup_subtitle">Één tik verleent wat nog ontbreekt, zonder het eigen dialoogvenster van elke machtiging: microfoon, locatie, contacten, oproepenlijst, agenda, telefoongesprekken, apparaten in de buurt (Bluetooth, Wi-Fi), lokaal netwerk, meldingen en meldingstoegang</string>
     <string name="shizuku_setup_working">Wordt verleend…</string>
     <string name="shizuku_setup_result_title">Verleend met Shizuku</string>
     <string name="shizuku_setup_nothing_to_grant">Alles was al verleend.</string>
     <string name="shizuku_setup_not_granted">Niet verleend: %1$s</string>
     <string name="shizuku_setup_notification_access">Meldingstoegang</string>
-    <string name="shizuku_setup_helper_failed">Shizuku\'s helper is niet gestart. Controleer of Shizuku draait en AARE toestaat.</string>
+    <string name="shizuku_setup_helper_failed">Shizuku\'s helper is niet gestart. Controleer of Shizuku draait en DashDeck toestaat.</string>
     <string name="aa_section_title">Googles Android Auto</string>
-    <string name="aa_state_enabled">Geïnstalleerd en ingeschakeld: wanneer een auto verbindt, kan Android deze aan Android Auto geven in plaats van AARE, of vragen welke app te gebruiken.</string>
+    <string name="aa_state_enabled">Geïnstalleerd en ingeschakeld: wanneer een auto verbindt, kan Android deze aan Android Auto geven in plaats van DashDeck, of vragen welke app te gebruiken.</string>
     <string name="aa_state_disabled">Uitgeschakeld: Android Auto neemt de auto niet over. De gegevens blijven bewaard.</string>
     <string name="aa_action_disable">Voorkom dat Android Auto de auto overneemt</string>
     <string name="aa_action_enable">Android Auto opnieuw inschakelen</string>
     <string name="aa_working">Bezig…</string>
-    <string name="aa_needs_shizuku">Via Shizuku (draait en staat AARE toe), of handmatig in de app-info van Android Auto.</string>
+    <string name="aa_needs_shizuku">Via Shizuku (draait en staat DashDeck toe), of handmatig in de app-info van Android Auto.</string>
     <string name="aa_app_info">App-info van Android Auto</string>
     <string name="aa_failed">Mislukt: %1$s</string>
     <string name="aa_confirm_title">Android Auto uitschakelen?</string>
-    <string name="aa_confirm_text">AARE schakelt Googles Android Auto voor deze gebruiker uit via Shizuku (pm disable-user). Het stopt met draaien, verdwijnt uit de app-lijst en reageert niet meer wanneer een auto verbindt, zodat de auto altijd naar AARE gaat.\n\nEr wordt niets verwijderd en de gegevens blijven bewaard. Auto\'s, apps of functies die Googles Android Auto nodig hebben, werken niet totdat u het hier met de knop opnieuw inschakelt.</string>
+    <string name="aa_confirm_text">DashDeck schakelt Googles Android Auto voor deze gebruiker uit via Shizuku (pm disable-user). Het stopt met draaien, verdwijnt uit de app-lijst en reageert niet meer wanneer een auto verbindt, zodat de auto altijd naar DashDeck gaat.\n\nEr wordt niets verwijderd en de gegevens blijven bewaard. Auto\'s, apps of functies die Googles Android Auto nodig hebben, werken niet totdat u het hier met de knop opnieuw inschakelt.</string>
     <string name="aa_confirm_action">Uitschakelen</string>
 
     <string name="setup_section_companion">Draadloos met één tik</string>
-    <string name="setup_companion_hint">Koppel een auto waarmee u al draadloos verbinding hebt gemaakt: Android start dan AARE zodra de Bluetooth van die auto verbindt, ook met de telefoon in een broekzak. Android vraagt u eenmaal per auto om te bevestigen.</string>
+    <string name="setup_companion_hint">Koppel een auto waarmee u al draadloos verbinding hebt gemaakt: Android start dan DashDeck zodra de Bluetooth van die auto verbindt, ook met de telefoon in een broekzak. Android vraagt u eenmaal per auto om te bevestigen.</string>
     <string name="setup_companion_empty">Maak eenmaal draadloos verbinding met een auto en kom dan hier terug om deze te koppelen.</string>
     <string name="setup_companion_failed">Android heeft de auto niet gekoppeld: %1$s</string>
     <string name="setup_action_associate">Koppelen</string>
     <string name="setup_toggle_companion_shizuku_title">Keur de Wi-Fi van de auto goed met Shizuku</string>
-    <string name="setup_toggle_companion_shizuku_subtitle">Voor gekoppelde auto\'s beantwoordt Shizuku Androids vraag \"verbinden met apparaat\", zodat deze niet opnieuw wordt gesteld. Het netwerk van de auto blijft AAREs eigen netwerk, nooit de internetverbinding van de telefoon. Vereist dat Shizuku draait en AARE toestaat.</string>
+    <string name="setup_toggle_companion_shizuku_subtitle">Voor gekoppelde auto\'s beantwoordt Shizuku Androids vraag \"verbinden met apparaat\", zodat deze niet opnieuw wordt gesteld. Het netwerk van de auto blijft DashDecks eigen netwerk, nooit de internetverbinding van de telefoon. Vereist dat Shizuku draait en DashDeck toestaat.</string>
 
     <string name="setup_toggle_auto_pair_title">Koppel de Bluetooth van de auto automatisch</string>
-    <string name="setup_toggle_auto_pair_subtitle">Voor gesprekken: wanneer een auto waarmee de telefoon niet is gekoppeld om koppeling via Android Auto vraagt, koppelt AARE met die auto via Shizuku in plaats van Androids dialoogvenster, als de code overeenkomt met die de auto verzond. Nooit met een ander apparaat. Vereist dat Shizuku draait en AARE toestaat.</string>
+    <string name="setup_toggle_auto_pair_subtitle">Voor gesprekken: wanneer een auto waarmee de telefoon niet is gekoppeld om koppeling via Android Auto vraagt, koppelt DashDeck met die auto via Shizuku in plaats van Androids dialoogvenster, als de code overeenkomt met die de auto verzond. Nooit met een ander apparaat. Vereist dat Shizuku draait en DashDeck toestaat.</string>
 
     <string name="calibration_title">Touchscreen kalibreren</string>
     <string name="calibration_intro">Komen aanrakingen op de verkeerde plek op het autoscherm terecht? Meet dan het touchscreen van deze auto: u stelt het zichtbare gebied in op de telefoon en raakt daarna 4 doelen aan op het autoscherm. Doe dit terwijl u stilstaat.</string>
@@ -958,7 +958,7 @@
     <string name="calibration_start">Kalibratie starten</string>
     <string name="calibration_reset">Terug naar de waarden van de auto</string>
     <string name="calibration_forget">Vergeten</string>
-    <string name="calibration_area_help">Stap 1 van 3. Op het autoscherm markeert een gele L elke hoek van het gebied waarin AARE tekent. Verschuif elke rand tot de L precies aan de rand van het scherm staat, volledig zichtbaar.</string>
+    <string name="calibration_area_help">Stap 1 van 3. Op het autoscherm markeert een gele L elke hoek van het gebied waarin DashDeck tekent. Verschuif elke rand tot de L precies aan de rand van het scherm staat, volledig zichtbaar.</string>
     <string name="calibration_area_value">%1$s: %2$d px</string>
     <string name="calibration_edge_left">Links</string>
     <string name="calibration_edge_top">Boven</string>

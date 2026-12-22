@@ -100,7 +100,7 @@ data class CarColors(
     val inkOnLight: Color,
 )
 
-val LocalCarColors = staticCompositionLocalOf { AareTheme.nightColors }
+val LocalCarColors = staticCompositionLocalOf { DashDeckTheme.nightColors }
 
 /**
  * A car-screen theme: what things look like (colours, type, shapes, sizes), not where they go;
@@ -168,7 +168,7 @@ val SegmentFont = FontFamily(Font(R.font.dseg7_classic_regular))
 @Composable
 fun CarThemeSpec.label(): String = if (nameRes != 0) stringResource(nameRes) else name
 
-val LocalCarTheme = staticCompositionLocalOf { AareTheme }
+val LocalCarTheme = staticCompositionLocalOf { DashDeckTheme }
 
 /**
  * Applies [theme] in its day or night colours. [theme] defaults to the one already applied, so a
@@ -220,10 +220,10 @@ fun ColorScheme.opaqueOver(base: Color): ColorScheme {
     )
 }
 
-/** Phone UI theme: AARE's palette, normal phone type scale. */
+/** Phone UI theme: DashDeck's palette, normal phone type scale. */
 @Composable
 fun PhoneTheme(dark: Boolean, content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (dark) AareTheme.night else AareTheme.day, content = content)
+    MaterialTheme(colorScheme = if (dark) DashDeckTheme.night else DashDeckTheme.day, content = content)
 }
 
 /** The car type scale every theme starts from: big enough to read at a glance. */

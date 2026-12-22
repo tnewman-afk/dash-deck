@@ -31,19 +31,19 @@ SERIAL=${ANDROID_SERIAL:-$(adb devices | awk 'NR>1 && $2=="device" {print $1; ex
 export ANDROID_SERIAL=$SERIAL
 echo "Phone: $SERIAL"
 
-# AARE listens on the abstract unix socket @aare_hu (only adb may connect); the official app listens on TCP 5277.
+# AARE listens on the abstract unix socket @dashdeck_hu (only adb may connect); the official app listens on TCP 5277.
 if [ "$MODE" = aare ]; then
-    adb forward tcp:5277 localabstract:aare_hu >/dev/null
+    adb forward tcp:5277 localabstract:dashdeck_hu >/dev/null
     command -v ffmpeg >/dev/null || { echo "ffmpeg not found: install it (it decodes the car screen)" >&2; exit 1; }
-    if ! adb shell pm path net.prototux.aare >/dev/null 2>&1; then
-        echo "AARE isn't installed on $SERIAL: ./build.sh && adb install -r app/build/outputs/apk/debug/app-debug.apk" >&2
+    if ! adb shell pm path app.dashdeck >/dev/null 2>&1; then
+        echo "DashDeck is not installed on $SERIAL: ./build.sh && adb install -r app/build/outputs/apk/full/debug/app-full-debug.apk" >&2
         exit 1
     fi
     # Debug builds of AARE turn their head unit server on when asked (release builds: toggle it in the app).
-    adb shell am start -n net.prototux.aare/.ui.MainActivity --ez hu_server true >/dev/null 2>&1 || true
+    adb shell am start -n app.dashdeck/net.prototux.aare.ui.MainActivity --ez hu_server true >/dev/null 2>&1 || true
     # adb forward accepts connections even when nothing listens on the phone, so check the phone itself
-    # (an abstract socket shows as @aare_hu in /proc/net/unix).
-    listening() { adb shell cat /proc/net/unix 2>/dev/null | grep -q '@aare_hu'; }
+    # (an abstract socket shows as @dashdeck_hu in /proc/net/unix).
+    listening() { adb shell cat /proc/net/unix 2>/dev/null | grep -q '@dashdeck_hu'; }
     i=0
     while ! listening && [ $i -lt 10 ]; do sleep 1; i=$((i + 1)); done
     if ! listening; then

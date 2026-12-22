@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AARE</string>
-    <string name="mirror_touch_description">車の画面からスマートフォンの画面を操作できるようにします。AAREは車の画面でのタッチをスマートフォンで再現し、どのアプリが前面にあるかを確認して、ナビアプリを表示していない限り、運転中はスマートフォンの画面を一時停止します。AAREがそれ以外を読み取ることはありません。</string>
+    <string name="app_name">DashDeck</string>
+    <string name="mirror_touch_description">車の画面からスマートフォンの画面を操作できるようにします。DashDeckは車の画面でのタッチをスマートフォンで再現し、どのアプリが前面にあるかを確認して、ナビアプリを表示していない限り、運転中はスマートフォンの画面を一時停止します。DashDeckがそれ以外を読み取ることはありません。</string>
     <string name="mirror_locked_placeholder">スマートフォンがロックされている間、スマートフォンの画面は一時停止します。表示するにはロックを解除してください。</string>
-    <string name="mirror_driving_no_accessibility">運転中はスマートフォンの画面を一時停止します。運転中にナビアプリを表示するには、スマートフォンのユーザー補助設定でAAREをオンにしてください。開いているアプリをAAREが把握できるようになります。</string>
+    <string name="mirror_driving_no_accessibility">運転中はスマートフォンの画面を一時停止します。運転中にナビアプリを表示するには、スマートフォンのユーザー補助設定でDashDeckをオンにしてください。開いているアプリをDashDeckが把握できるようになります。</string>
     <string name="mirror_driving_nav_only">運転中はスマートフォンの画面を一時停止します。ナビアプリのみ表示されます。</string>
-    <string name="mirror_need_screen_capture">スマートフォンの画面には、Androidの画面キャプチャの許可が必要です。スマートフォンでAAREの「カーオーディオ」設定を開き、「画面キャプチャの許可」をタップして「画面全体」を選んでください。</string>
-    <string name="mirror_capture_failed">Androidがスマートフォンの画面の共有を拒否しました。スマートフォンでAAREの「カーオーディオ」設定にある「画面キャプチャの許可」をもう一度タップし、「画面全体」を選んでください。</string>
-    <string name="mirror_need_accessibility">車からスマートフォンを操作するには、スマートフォンのユーザー補助設定でAAREをオンにしてください。</string>
+    <string name="mirror_need_screen_capture">スマートフォンの画面には、Androidの画面キャプチャの許可が必要です。スマートフォンでDashDeckの「カーオーディオ」設定を開き、「画面キャプチャの許可」をタップして「画面全体」を選んでください。</string>
+    <string name="mirror_capture_failed">Androidがスマートフォンの画面の共有を拒否しました。スマートフォンでDashDeckの「カーオーディオ」設定にある「画面キャプチャの許可」をもう一度タップし、「画面全体」を選んでください。</string>
+    <string name="mirror_need_accessibility">車からスマートフォンを操作するには、スマートフォンのユーザー補助設定でDashDeckをオンにしてください。</string>
 
     <!-- common: shared across screens -->
     <string name="common_back">戻る</string>
@@ -38,7 +38,7 @@
     <string name="setup_page_car_data_title">車両データ</string>
     <string name="setup_page_car_data_subtitle">車の速度、ギア、センサーのリアルタイム情報</string>
     <string name="setup_page_about_title">このアプリについて</string>
-    <string name="setup_page_about_subtitle">AAREの概要、プロジェクトのリンク、協力してくれた方々</string>
+    <string name="setup_page_about_subtitle">DashDeckの概要、プロジェクトのリンク、協力してくれた方々</string>
 
     <!-- car_data: the read-only car sensor viewer -->
     <string name="car_data_not_connected">車に接続すると、データを確認できます。</string>
@@ -95,7 +95,7 @@
     <string name="car_data_show_in_car_title">車の画面に表示</string>
     <string name="car_data_show_in_car_subtitle">このリアルタイムデータ用の診断アプリを車に追加します</string>
     <string name="obd_adapter_title">OBD2アダプターを読み取る</string>
-    <string name="obd_adapter_subtitle">BluetoothでペアリングしたELM327アダプターを、車の接続中に読み取ります。車がAAREに送らないエンジンデータを取得できます。読み取り専用で、AAREが車に書き込むことはありません。</string>
+    <string name="obd_adapter_subtitle">BluetoothでペアリングしたELM327アダプターを、車の接続中に読み取ります。車がDashDeckに送らないエンジンデータを取得できます。読み取り専用で、DashDeckが車に書き込むことはありません。</string>
     <string name="obd_adapter_pick">アダプター</string>
     <string name="obd_adapter_auto">自動：アダプターのような名前のペアリング済みデバイス（OBD、ELM327、V-LINKなど）</string>
     <string name="obd_simulated_title">疑似OBD2アダプター（デバッグ）</string>
@@ -118,8 +118,8 @@
     <string name="obd_ethanol">エタノール</string>
 
     <!-- about: the About page -->
-    <string name="about_section_what_title">AAREとは</string>
-    <string name="about_text">AAREは、Android Autoのスマートフォン側をオープンソースで再実装したものです。Android Autoの投影プロトコルで車のヘッドユニットと直接通信し、車の画面を自前で描画して、Google Play開発者サービスなしでナビ、メディア、メッセージのアプリを動かします。</string>
+    <string name="about_section_what_title">DashDeckとは</string>
+    <string name="about_text">DashDeckは、Android Autoのスマートフォン側をオープンソースで再実装したものです。Android Autoの投影プロトコルで車のヘッドユニットと直接通信し、車の画面を自前で描画して、Google Play開発者サービスなしでナビ、メディア、メッセージのアプリを動かします。</string>
     <string name="about_section_links_title">プロジェクト</string>
     <string name="about_link_repository">リポジトリ</string>
     <string name="about_link_issues">Issues</string>
@@ -141,7 +141,7 @@
     <string name="vehicles_import">ファイルをインポート…</string>
     <string name="vehicles_template">テンプレートを書き出す</string>
     <string name="vehicles_builtin_fixes_title">内蔵の車両別修正</string>
-    <string name="vehicles_builtin_fixes_subtitle">AAREが特定のヘッドユニット向けに用意した修正です（ワイヤレスが失敗する車での無効化、映像サイズ、ナビ音声、電気自動車、画面のピクセル形状、「終了」ラベル）。オフにすると、すべての車が従来どおりに動作します。vehicles.jsonのルールで、特定の車だけオンにできます（builtInFixes）。</string>
+    <string name="vehicles_builtin_fixes_subtitle">DashDeckが特定のヘッドユニット向けに用意した修正です（ワイヤレスが失敗する車での無効化、映像サイズ、ナビ音声、電気自動車、画面のピクセル形状、「終了」ラベル）。オフにすると、すべての車が従来どおりに動作します。vehicles.jsonのルールで、特定の車だけオンにできます（builtInFixes）。</string>
 
     <!-- quirks: per-car Automatic/On/Off overrides for vehicles.json quirks, for the head unit last connected -->
     <string name="quirks_section_title">車の個別対応</string>
@@ -159,9 +159,9 @@
     <string name="quirks_single_channel_capture_title">単一チャンネルのナビ音声</string>
     <string name="quirks_single_channel_capture_subtitle">オン：ナビ音声をミュージックチャンネルで送り、ガイダンスチャンネルは使いません。オフ：ガイダンスチャンネルを通常どおり使います。</string>
     <string name="quirks_wifi_media_silence_title">Wi-Fi音楽の開始時の無音</string>
-    <string name="quirks_wifi_media_silence_subtitle">オン：Wi-Fiで音楽ストリームを開始する前に、vehicles.jsonの無音メッセージ（またはAAREの既定）を送ります。オフ：送りません。</string>
+    <string name="quirks_wifi_media_silence_subtitle">オン：Wi-Fiで音楽ストリームを開始する前に、vehicles.jsonの無音メッセージ（またはDashDeckの既定）を送ります。オフ：送りません。</string>
     <string name="quirks_wifi_guidance_silence_title">Wi-Fiガイダンスの開始時の無音</string>
-    <string name="quirks_wifi_guidance_silence_subtitle">オン：Wi-Fiでナビ音声ストリームを開始する前に、vehicles.jsonの無音メッセージ（またはAAREの既定）を送ります。オフ：送りません。</string>
+    <string name="quirks_wifi_guidance_silence_subtitle">オン：Wi-Fiでナビ音声ストリームを開始する前に、vehicles.jsonの無音メッセージ（またはDashDeckの既定）を送ります。オフ：送りません。</string>
     <string name="quirks_media_on_gain_transient_title">ナビ案内中の音楽</string>
     <string name="quirks_media_on_gain_transient_subtitle">オン：ナビ案内の要求に対して車がGAIN_TRANSIENTで応答しても、音楽の再生を続けます。オフ：その間はナビ音声のみ再生します。音楽自身の要求への応答や、車が自発的に送るGAIN_TRANSIENTでは、常に音楽が再生されます。</string>
     <string name="quirks_pause_on_guidance_only_title">ガイダンス専用のときに音楽を一時停止</string>
@@ -171,19 +171,19 @@
     <string name="quirks_wireless_allow">許可</string>
     <string name="quirks_wireless_block">ブロック</string>
     <string name="ble_knob_title">Bluetoothノブ</string>
-    <string name="ble_knob_hint">車の画面にノブがないときのための自作ノブ：AAREのノブプロトコル（docs/ble-knob.md）で動くESP32などです。回転とボタンは車のノブと同じように動作します。AAREは投影中に接続します。Android 11以前では、見つけるために位置情報をオンにする必要があります。</string>
+    <string name="ble_knob_hint">車の画面にノブがないときのための自作ノブ：DashDeckのノブプロトコル（docs/ble-knob.md）で動くESP32などです。回転とボタンは車のノブと同じように動作します。DashDeckは投影中に接続します。Android 11以前では、見つけるために位置情報をオンにする必要があります。</string>
     <string name="ble_knob_scan">ノブを探す</string>
     <string name="ble_knob_scanning">ノブを探しています…</string>
     <string name="ble_knob_picked">ノブ：%1$s（%2$s）</string>
     <string name="ble_knob_connected">接続済み</string>
-    <string name="ble_knob_not_connected">未接続：AAREは投影中に接続します</string>
+    <string name="ble_knob_not_connected">未接続：DashDeckは投影中に接続します</string>
     <string name="ble_knob_forget">ノブを削除</string>
     <string name="ble_knob_buttons_hint">一度押すと、ボタンは 詳細設定 → 車のボタン に表示され、それぞれの動作を選べます。</string>
     <string name="ble_knob_none_found">ノブが見つかりません。電源が入っていて近くにありますか？</string>
     <string name="ble_knob_scan_failed">ノブを探せませんでした：Bluetoothの権限と、Bluetooth（Android 11以前では位置情報も）がオンになっているか確認してください。</string>
     <string name="ble_knob_pairing">ペアリング中…</string>
     <string name="ble_knob_pair_failed">ノブとペアリングできませんでした。もう一度試し、Androidのペアリング要求を承認してください。</string>
-    <string name="ble_knob_not_bonded">未ペアリング：AAREはペアリング済みのノブのボタンのみ受け付けます。</string>
+    <string name="ble_knob_not_bonded">未ペアリング：DashDeckはペアリング済みのノブのボタンのみ受け付けます。</string>
     <string name="ble_knob_pair">ペアリング</string>
     <string name="quirks_force_electric_title">電気自動車として扱う</string>
     <string name="quirks_force_electric_subtitle">オン：車が燃料タイプを報告しない場合や不明な場合でも、アプリに電気自動車だと伝えます。オフ：車の報告をそのまま使います。</string>
@@ -212,27 +212,27 @@
     <string name="setup_check_audio_subtitle">スマートフォンの音を車に届けます</string>
     <string name="setup_action_set_up">設定</string>
     <string name="setup_old_android_title">古いAndroidで実行中</string>
-    <string name="setup_old_android_message">AAREはAndroid 7でも動作しますが、Android 8以降のほうが十分にサポートされています。Android 7では、接続の通知を専用のチャンネルにできないため、システム設定でAAREのほかの通知と別にミュートできません。そのほかは同じように動作するか、自動的に古い方式に切り替わります。</string>
+    <string name="setup_old_android_message">DashDeckはAndroid 7でも動作しますが、Android 8以降のほうが十分にサポートされています。Android 7では、接続の通知を専用のチャンネルにできないため、システム設定でDashDeckのほかの通知と別にミュートできません。そのほかは同じように動作するか、自動的に古い方式に切り替わります。</string>
     <string name="setup_old_android_dont_show_again">今後表示しない</string>
-    <string name="shizuku_setup_title">ShizukuでAAREの権限を付与</string>
+    <string name="shizuku_setup_title">ShizukuでDashDeckの権限を付与</string>
     <string name="shizuku_setup_subtitle">不足している権限を、個別のダイアログなしで1回のタップで付与します。マイク、位置情報、連絡先、通話履歴、カレンダー、電話、付近のデバイス（Bluetooth、Wi-Fi）、ローカルネットワーク、通知、通知へのアクセスが対象です</string>
     <string name="shizuku_setup_working">付与しています…</string>
     <string name="shizuku_setup_result_title">Shizukuで付与しました</string>
     <string name="shizuku_setup_nothing_to_grant">すべて付与済みでした。</string>
     <string name="shizuku_setup_not_granted">付与されなかった権限：%1$s</string>
     <string name="shizuku_setup_notification_access">通知へのアクセス</string>
-    <string name="shizuku_setup_helper_failed">Shizukuのヘルパーが起動しませんでした。Shizukuが実行中で、AAREを許可していることを確認してください。</string>
+    <string name="shizuku_setup_helper_failed">Shizukuのヘルパーが起動しませんでした。Shizukuが実行中で、DashDeckを許可していることを確認してください。</string>
     <string name="aa_section_title">GoogleのAndroid Auto</string>
-    <string name="aa_state_enabled">インストール済みで有効：車が接続すると、AAREではなくAndroid Autoに割り当てられたり、使用するアプリを尋ねられたりすることがあります。</string>
+    <string name="aa_state_enabled">インストール済みで有効：車が接続すると、DashDeckではなくAndroid Autoに割り当てられたり、使用するアプリを尋ねられたりすることがあります。</string>
     <string name="aa_state_disabled">無効：Android Autoは車を受け付けません。データは保持されます。</string>
     <string name="aa_action_disable">Android Autoが車を受け付けないようにする</string>
     <string name="aa_action_enable">Android Autoを再び有効にする</string>
     <string name="aa_working">処理中…</string>
-    <string name="aa_needs_shizuku">Shizuku（実行中でAAREに許可済み）を使うか、Android Autoのアプリ情報から手動で行ってください。</string>
+    <string name="aa_needs_shizuku">Shizuku（実行中でDashDeckに許可済み）を使うか、Android Autoのアプリ情報から手動で行ってください。</string>
     <string name="aa_app_info">Android Autoのアプリ情報</string>
     <string name="aa_failed">失敗しました：%1$s</string>
     <string name="aa_confirm_title">Android Autoを無効にしますか？</string>
-    <string name="aa_confirm_text">AAREは、ShizukuでこのユーザーのGoogle Android Autoを無効にします（pm disable-user）。Android Autoは実行されなくなり、アプリ一覧から消え、車が接続しても応答しなくなるため、車は常にAAREに接続します。\n\nアンインストールはされず、データも残ります。GoogleのAndroid Autoが必要な車、アプリ、機能は、ここのボタンで再び有効にするまで動作しません。</string>
+    <string name="aa_confirm_text">DashDeckは、ShizukuでこのユーザーのGoogle Android Autoを無効にします（pm disable-user）。Android Autoは実行されなくなり、アプリ一覧から消え、車が接続しても応答しなくなるため、車は常にDashDeckに接続します。\n\nアンインストールはされず、データも残ります。GoogleのAndroid Autoが必要な車、アプリ、機能は、ここのボタンで再び有効にするまで動作しません。</string>
     <string name="aa_confirm_action">無効にする</string>
     <string name="setup_section_connecting">接続</string>
     <string name="setup_toggle_wireless_title">ワイヤレス</string>
@@ -243,12 +243,12 @@
     <string name="setup_choice_wireless_compat_adapter">アダプター</string>
     <string name="setup_hint_wireless_compat">内蔵のヘッドユニットと、後付けのワイヤレスアダプター（車のUSBに接続）では、スマートフォンが応答する順序が異なります。「自動」は標準の順序を使い、最後にアダプターで接続した車ではアダプターの順序を使います。ワイヤレスアダプターが接続できない場合は「アダプター」を選んでください。「内蔵」は、すべての車で標準の順序に戻します。</string>
     <string name="setup_section_companion">ワンタップのワイヤレス接続</string>
-    <string name="setup_companion_hint">すでにワイヤレスで接続した車を関連付けます。以後、その車のBluetoothが接続すると、スマートフォンがポケットの中でもAndroidがAAREを起動します。Androidは、車ごとに1回確認を求めます。</string>
+    <string name="setup_companion_hint">すでにワイヤレスで接続した車を関連付けます。以後、その車のBluetoothが接続すると、スマートフォンがポケットの中でもAndroidがDashDeckを起動します。Androidは、車ごとに1回確認を求めます。</string>
     <string name="setup_companion_empty">一度車にワイヤレスで接続してから、ここに戻って関連付けてください。</string>
     <string name="setup_companion_failed">Androidが車を関連付けられませんでした：%1$s</string>
     <string name="setup_action_associate">関連付ける</string>
     <string name="setup_toggle_companion_shizuku_title">Shizukuで車のWi-Fiを承認</string>
-    <string name="setup_toggle_companion_shizuku_subtitle">関連付けた車では、Androidの「デバイスに接続」の確認にShizukuが応答するため、再度尋ねられません。車のネットワークはAARE専用のままで、スマートフォンのインターネット接続にはなりません。Shizukuが実行中で、AAREが許可されている必要があります。</string>
+    <string name="setup_toggle_companion_shizuku_subtitle">関連付けた車では、Androidの「デバイスに接続」の確認にShizukuが応答するため、再度尋ねられません。車のネットワークはDashDeck専用のままで、スマートフォンのインターネット接続にはなりません。Shizukuが実行中で、DashDeckが許可されている必要があります。</string>
     <string name="setup_toggle_resume_music_title">音楽を再開</string>
     <string name="setup_toggle_resume_music_subtitle">車に接続したとき、最後に使った音楽アプリの再生を開始します</string>
     <string name="setup_toggle_pause_while_recording_title">アプリの録音中は一時停止</string>
@@ -258,7 +258,7 @@
     <string name="setup_toggle_resume_after_call_title">通話後に音楽を戻す</string>
     <string name="setup_toggle_resume_after_call_subtitle">スマートフォンでの通話後やアシスタントの聞き取り後に、車に音声を再度要求し、一時停止された再生を続けます。要求されるまで通話の音声を保持する車向けです。Android 12以降。次の接続から有効になります。</string>
     <string name="setup_toggle_auto_pair_title">車のBluetoothを自動でペアリング</string>
-    <string name="setup_toggle_auto_pair_subtitle">通話用：スマートフォンがペアリングしていない車がAndroid Auto経由でペアリングを求めてきたとき、車から送られたコードと一致すれば、Androidのダイアログではなくシステムのペアリングを使ってその車とペアリングします。ほかのデバイスとは決してペアリングしません。Shizukuが実行中で、AAREが許可されている必要があります。</string>
+    <string name="setup_toggle_auto_pair_subtitle">通話用：スマートフォンがペアリングしていない車がAndroid Auto経由でペアリングを求めてきたとき、車から送られたコードと一致すれば、Androidのダイアログではなくシステムのペアリングを使ってその車とペアリングします。ほかのデバイスとは決してペアリングしません。Shizukuが実行中で、DashDeckが許可されている必要があります。</string>
     <string name="setup_bt_address_label">スマートフォンのBluetoothアドレス（任意）</string>
     <string name="setup_bt_address_hint">どのスマートフォンが接続しているかがわかるまで、黒い画面のままになるヘッドユニットがあります。「設定」&gt;「デバイス情報」&gt;「ステータス」で確認できます。車がすでに正常に動作している場合は空のままにしてください。</string>
     <string name="setup_section_updates">アップデート</string>
@@ -267,7 +267,7 @@
     <string name="update_check_now">今すぐ確認</string>
     <string name="update_checking">確認中…</string>
     <string name="update_check_latest">最新バージョンです（%1$s）。</string>
-    <string name="update_check_available">AARE %1$sを利用できます。ホーム画面をご確認ください。</string>
+    <string name="update_check_available">DashDeck %1$sを利用できます。ホーム画面をご確認ください。</string>
     <string name="update_check_failed">GitHubに接続できませんでした。後でもう一度お試しください。</string>
     <string name="update_available_title">アップデートがあります — %1$s</string>
     <string name="update_available_subtitle">現在のバージョンは%1$sです。タップするとリリースを表示します。</string>
@@ -279,11 +279,11 @@
     <string name="setup_toggle_location_off_title">切断時に位置情報をオフ</string>
     <string name="setup_toggle_location_off_subtitle">車との接続が終わったら、スマートフォンの位置情報をオフにします。ShizukuまたはRootが必要です。</string>
     <string name="setup_toggle_location_off_always_title">以前からオンだった場合も</string>
-    <string name="setup_toggle_location_off_always_subtitle">車の接続時にすでにオンだった位置情報もオフにします。この設定がない場合は、AAREがオンにした位置情報だけがオフになります。</string>
-    <string name="setup_check_mock_location_title">AAREによる位置情報の設定を許可</string>
-    <string name="setup_check_mock_location_subtitle">開発者向けオプション &gt; 仮の現在地情報アプリを選択 &gt; AARE</string>
+    <string name="setup_toggle_location_off_always_subtitle">車の接続時にすでにオンだった位置情報もオフにします。この設定がない場合は、DashDeckがオンにした位置情報だけがオフになります。</string>
+    <string name="setup_check_mock_location_title">DashDeckによる位置情報の設定を許可</string>
+    <string name="setup_check_mock_location_subtitle">開発者向けオプション &gt; 仮の現在地情報アプリを選択 &gt; DashDeck</string>
     <string name="setup_check_background_location_title">スマートフォンのロック中のナビ</string>
-    <string name="setup_check_background_location_subtitle">任意。AAREが自動で起動したとき（車のBluetooth）、スマートフォンがロックされていてもナビアプリが位置を保持します。権限 &gt; 位置情報 &gt; 常に許可</string>
+    <string name="setup_check_background_location_subtitle">任意。DashDeckが自動で起動したとき（車のBluetooth）、スマートフォンがロックされていてもナビアプリが位置を保持します。権限 &gt; 位置情報 &gt; 常に許可</string>
     <string name="setup_section_video">映像</string>
     <string name="setup_toggle_60fps_title">60 fpsを優先</string>
     <string name="setup_toggle_60fps_subtitle">車が対応していれば、より滑らかになります</string>
@@ -292,13 +292,13 @@
     <string name="setup_toggle_force_h264_title">H.264映像を強制</string>
     <string name="setup_toggle_constant_bitrate_title">固定ビットレートの映像</string>
     <string name="setup_toggle_constant_bitrate_subtitle">すべてのフレームをほぼ同じサイズに保ちます。スマートフォンの画面や動画のように画面全体が変わるときに車の接続が切れる場合は、オンにしてください。動きの多い映像は少し甘くなります。次の接続から有効になります。</string>
-    <string name="setup_toggle_force_h264_subtitle">既定では、AAREは車とスマートフォンが共通で対応する最良のコーデック（H.265など）を使います。車の映像が乱れる場合はオンにしてください。</string>
+    <string name="setup_toggle_force_h264_subtitle">既定では、DashDeckは車とスマートフォンが共通で対応する最良のコーデック（H.265など）を使います。車の映像が乱れる場合はオンにしてください。</string>
     <string name="setup_section_your_cars">登録した車</string>
     <string name="setup_cars_empty">最初に接続すると、車がここに表示されます。</string>
     <string name="setup_car_last_connected">最終接続：%1$s</string>
     <string name="setup_action_forget">削除</string>
     <string name="setup_forget_car_title">%1$sを削除しますか？</string>
-    <string name="setup_forget_car_body">AAREが記憶しているヘッドユニットの情報も削除されます。次に接続すると、この車は再びここに表示されます。</string>
+    <string name="setup_forget_car_body">DashDeckが記憶しているヘッドユニットの情報も削除されます。次に接続すると、この車は再びここに表示されます。</string>
     <string name="setup_section_trusted_head_units">信頼するヘッドユニット</string>
     <string name="setup_trusted_head_units_hint">ペアリング済みのワイヤレスの車は、最初の接続時に信頼されます。新しいUSB接続や開発用のヘッドユニットは、通知またはホーム画面で「信頼」をタップした後にのみ信頼されます。今接続しているヘッドユニットだけを信頼してください。後でヘッドユニットが別の証明書を提示した場合は、再度確認されます。ソフトウェアが更新されたときだけ信頼してください。</string>
     <string name="setup_trusted_head_units_empty">まだありません。</string>
@@ -407,9 +407,9 @@
     <string name="setup_app_kind_media">音楽、ポッドキャスト、ラジオ</string>
     <string name="setup_app_group_messaging">メッセージ</string>
     <string name="setup_app_kind_messaging">通知からのメッセージ</string>
-    <string name="setup_app_group_aare">AARE</string>
-    <string name="setup_app_builtin_subtitle">AAREに内蔵されています。非表示にしても、アプリ一覧から消えるだけで、通話とベルは引き続き動作します。</string>
-    <string name="setup_section_unsupported_apps">AAREで表示できないAndroid Autoアプリ</string>
+    <string name="setup_app_group_aare">DashDeck</string>
+    <string name="setup_app_builtin_subtitle">DashDeckに内蔵されています。非表示にしても、アプリ一覧から消えるだけで、通話とベルは引き続き動作します。</string>
+    <string name="setup_section_unsupported_apps">DashDeckで表示できないAndroid Autoアプリ</string>
     <string name="setup_hint_allowlist">Googleのカーライブラリの最新版で作られたアプリは、許可リストにあるホストのみを受け付けます。詳しくはREADMEをご覧ください。</string>
     <string name="setup_app_entry_phone">電話</string>
     <string name="setup_app_entry_settings">設定</string>
@@ -425,7 +425,7 @@
     <string name="setup_rail_spacing_reset">標準</string>
     <string name="setup_section_connection_log">接続ログ</string>
     <string name="setup_section_car_buttons">車のボタン</string>
-    <string name="setup_car_buttons_hint">この車からAAREが受け取ったキーです。それぞれの動作を選んでください。「標準」のままのキーは、通常の動作を保ちます。</string>
+    <string name="setup_car_buttons_hint">この車からDashDeckが受け取ったキーです。それぞれの動作を選んでください。「標準」のままのキーは、通常の動作を保ちます。</string>
     <string name="setup_car_buttons_empty">まだボタンが検出されていません。車に接続して、ボタンを押してください。</string>
     <string name="setup_car_button_default">標準</string>
     <string name="setup_car_action_home">ホーム</string>
@@ -463,7 +463,7 @@
     <string name="setup_log_save">保存</string>
     <string name="setup_section_developer_log">開発者ログ</string>
     <string name="setup_toggle_dev_log_title">開発者モード</string>
-    <string name="setup_toggle_dev_log_subtitle">AAREが記録するすべてを、%1$sのテキストファイルに書き込みます（最大50 MB）。オフにするとファイルは削除されるため、先に保存してください。</string>
+    <string name="setup_toggle_dev_log_subtitle">DashDeckが記録するすべてを、%1$sのテキストファイルに書き込みます（最大50 MB）。オフにするとファイルは削除されるため、先に保存してください。</string>
     <string name="setup_toggle_dev_log_privacy_title">個人データを隠す</string>
     <string name="setup_toggle_dev_log_privacy_subtitle">アドレス、ネットワーク名、デバイス名など、認識できる個人データをマスクします。共有する前にファイルを確認してください。</string>
     <string name="setup_dev_log_save">開発者ログを保存</string>
@@ -471,7 +471,7 @@
     <string name="setup_toggle_verbose_log_title">詳細なプロトコルログ</string>
     <string name="setup_toggle_verbose_log_subtitle">バグ報告に添付できるよう、ヘッドユニットとのプロトコルの全トレースをこのログに記録します。大量に記録されるため、通常はオフにしてください。</string>
     <string name="setup_section_backup">設定のバックアップ</string>
-    <string name="setup_backup_hint">設定をファイルに保存したり、保存したファイルを読み込んだりできます。信頼したヘッドユニット、証明書、スマートフォン固有の状態、AAREをネットワークに公開する設定や安全確認を解除する設定（ヘッドユニットのサーバー、同乗者モード、rootオーディオなど）は含まれません。これらは各スマートフォンで手動で設定してください。</string>
+    <string name="setup_backup_hint">設定をファイルに保存したり、保存したファイルを読み込んだりできます。信頼したヘッドユニット、証明書、スマートフォン固有の状態、DashDeckをネットワークに公開する設定や安全確認を解除する設定（ヘッドユニットのサーバー、同乗者モード、rootオーディオなど）は含まれません。これらは各スマートフォンで手動で設定してください。</string>
     <string name="setup_backup_export">エクスポート…</string>
     <string name="setup_backup_import">インポート…</string>
     <string name="setup_backup_import_confirm_title">設定を置き換えますか？</string>
@@ -480,9 +480,9 @@
     <string name="setup_backup_import_done">設定をインポートしました。</string>
     <string name="setup_backup_import_done_skipped">設定をインポートしました。不明、ブロック済み、または無効のため除外：%1$d件</string>
     <string name="setup_backup_import_blocked">安全のためインポートされませんでした（このスマートフォンで手動でオンにしてください）：%1$s</string>
-    <string name="setup_backup_import_failed">このファイルはインポートできません。AAREの設定ファイルではないか、サイズが大きすぎます。</string>
+    <string name="setup_backup_import_failed">このファイルはインポートできません。DashDeckの設定ファイルではないか、サイズが大きすぎます。</string>
     <string name="setup_backup_export_failed">設定ファイルを保存できませんでした。</string>
-    <string name="setup_about_text">AARE %1$s · GPL-3.0-or-later · Googleとは提携していません。Android AutoはGoogle LLCの商標です。</string>
+    <string name="setup_about_text">DashDeck %1$s · GPL-3.0-or-later · Googleとは提携していません。Android AutoはGoogle LLCの商標です。</string>
     <string name="setup_choice_style">スタイル</string>
     <string name="setup_choice_theme">テーマ</string>
     <string name="setup_choice_layout">レイアウト</string>
@@ -513,16 +513,16 @@
 
     <!-- cert: certificate management -->
     <string name="cert_section_title">スマートフォンの証明書</string>
-    <string name="cert_hint">ヘッドユニットはスマートフォンの証明書を確認します。オープンソースのヘッドユニットは生成された証明書を受け付けますが、Googleのヘッドユニットソフトウェアを使う車は、Googleが発行した証明書のみを受け付けます。AAREにはそれを含められません。使用する権利のある証明書（PEM証明書とPKCS#8キー、またはPKCS#12）をインポートするか、最新のAndroid Autoアプリの証明書（github.com/iscle/android-auto-certificatesから）をダウンロードできます。</string>
+    <string name="cert_hint">ヘッドユニットはスマートフォンの証明書を確認します。オープンソースのヘッドユニットは生成された証明書を受け付けますが、Googleのヘッドユニットソフトウェアを使う車は、Googleが発行した証明書のみを受け付けます。DashDeckにはそれを含められません。使用する権利のある証明書（PEM証明書とPKCS#8キー、またはPKCS#12）をインポートするか、最新のAndroid Autoアプリの証明書（github.com/iscle/android-auto-certificatesから）をダウンロードできます。</string>
     <string name="cert_entry_subtitle">%1$s · %2$sまで</string>
     <string name="cert_action_remove">削除</string>
     <string name="cert_action_import">証明書をインポート…</string>
     <string name="cert_action_download">証明書をダウンロード</string>
     <string name="cert_auto_update_title">ダウンロードした証明書を自動更新</string>
-    <string name="cert_auto_update_subtitle">1日に1回、接続中は行わず、同じリポジトリに新しい証明書がないか確認して、あれば使用します。この設定にかかわらず、Googleの証明書の有効期限の2週間前にAAREが警告します。</string>
+    <string name="cert_auto_update_subtitle">1日に1回、接続中は行わず、同じリポジトリに新しい証明書がないか確認して、あれば使用します。この設定にかかわらず、Googleの証明書の有効期限の2週間前にDashDeckが警告します。</string>
     <string name="cert_expiring_banner_title">Googleの証明書は%1$sに期限切れになります</string>
     <string name="cert_expired_banner_title">Googleの証明書は%1$sに期限切れになりました</string>
-    <string name="cert_expiry_banner_subtitle">この証明書のみを受け付ける車は、AAREを拒否します。タップして新しい証明書をダウンロードしてください。</string>
+    <string name="cert_expiry_banner_subtitle">この証明書のみを受け付ける車は、DashDeckを拒否します。タップして新しい証明書をダウンロードしてください。</string>
     <string name="cert_action_downloading">ダウンロード中…</string>
     <string name="cert_download_unavailable">証明書のリポジトリがなくなりました（削除または公開停止）：%1$s。代わりにAndroid Autoアプリから証明書を抽出してください（READMEをご覧ください）。</string>
     <string name="cert_download_network">証明書をダウンロードできませんでした：%1$s。接続を確認して、もう一度お試しください。</string>
@@ -533,7 +533,7 @@
 
     <!-- huserver: developer head unit server -->
     <string name="huserver_label">ヘッドユニットのサーバー</string>
-    <string name="huserver_toggle_subtitle">Android Autoの開発者モードと同様に、デスクトップ版ヘッドユニット、DHU、openauto、Headunit Revived向けです。adb経由でのみ接続できます：adb forward tcp:5277 localabstract:aare_hu</string>
+    <string name="huserver_toggle_subtitle">Android Autoの開発者モードと同様に、デスクトップ版ヘッドユニット、DHU、openauto、Headunit Revived向けです。adb経由でのみ接続できます：adb forward tcp:5277 localabstract:dashdeck_hu</string>
     <string name="huserver_toggle_network_title">ネットワークからの接続を受け付ける</string>
     <string name="huserver_toggle_network_subtitle">パスワードなしで、すべてのネットワークのTCPポート5277でも待ち受けます。同じWi-Fiにいる誰でも接続して、車の画面を見たり、マイクを使ったりできます。</string>
     <string name="huserver_toggle_lanonce_title">セッション後にネットワークモードをオフにする</string>
@@ -559,7 +559,7 @@
     <string name="msg_section_while_driving">運転中</string>
     <string name="msg_toggle_dnd_title">サイレントモード</string>
     <string name="msg_toggle_dnd_subtitle">接続中はスマートフォンをサイレントにします。通話と優先する会話は引き続き届きます</string>
-    <string name="msg_check_dnd_access_title">AAREにサイレントモードの切り替えを許可</string>
+    <string name="msg_check_dnd_access_title">DashDeckにサイレントモードの切り替えを許可</string>
     <string name="msg_check_dnd_access_subtitle">Androidが1回確認します</string>
     <string name="msg_toggle_autoreply_title">自動返信</string>
     <string name="msg_toggle_autoreply_subtitle">メッセージを送ってきた相手に、1回の運転につき会話ごとに1回返信します（グループを除く）</string>
@@ -571,11 +571,11 @@
     <!-- audio: car audio settings -->
     <string name="root_title">Root</string>
     <string name="root_toggle_title">Rootを使用</string>
-    <string name="root_found">このスマートフォンでRootが見つかりました。オンにすると、AAREがカーオーディオと車の画面でのスマートフォンアプリに使用できます。Rootマネージャーが確認を求めます。</string>
+    <string name="root_found">このスマートフォンでRootが見つかりました。オンにすると、DashDeckがカーオーディオと車の画面でのスマートフォンアプリに使用できます。Rootマネージャーが確認を求めます。</string>
     <string name="root_not_found">Rootが見つかりません。このスマートフォンがRoot化されている場合は、オンにして試してください。Rootマネージャーが確認を求めます。</string>
     <string name="root_asking">Rootマネージャーに確認しています…</string>
     <string name="root_allowed">許可されました。カーオーディオ、車の画面でのスマートフォンアプリ、そのほかRootが必要な機能で使用されます。</string>
-    <string name="root_refused">拒否されました。RootマネージャーでAAREを許可してから、もう一度お試しください。</string>
+    <string name="root_refused">拒否されました。RootマネージャーでDashDeckを許可してから、もう一度お試しください。</string>
     <string name="audio_status_title">ステータス</string>
     <string name="audio_status_title_expected">ステータス · 次の運転で見込まれる状態</string>
     <string name="audio_status_working">オーディオは動作中</string>
@@ -587,7 +587,7 @@
     <string name="audio_status_active">使用中の方式：%1$s</string>
     <string name="audio_status_none">なし</string>
     <string name="audio_status_forced">（強制）</string>
-    <string name="audio_how_title">AAREが音声をキャプチャする方法</string>
+    <string name="audio_how_title">DashDeckが音声をキャプチャする方法</string>
     <string name="audio_force_warning">音声が動作しない場合を除き、「自動」のままにしてください。強制した方式は代替に切り替わらず、失敗すると音が出ません。</string>
     <string name="audio_force_automatic">自動：動作する最良の方式</string>
     <string name="audio_tried_title">試した順序</string>
@@ -611,17 +611,17 @@
     <string name="audio_state_not_tried">未試行</string>
     <string name="audio_why_failed">この運転で失敗しました：%1$s</string>
     <string name="audio_why_failed_unknown">この運転で失敗しました。</string>
-    <string name="audio_why_refused">前回の運転で、このスマートフォンに拒否されました（%1$s）：%2$s。AAREは最初にもう一度試します。</string>
+    <string name="audio_why_refused">前回の運転で、このスマートフォンに拒否されました（%1$s）：%2$s。DashDeckは最初にもう一度試します。</string>
     <string name="audio_why_unknown">理由は示されていません</string>
     <string name="audio_why_backup">代替として準備ができています。</string>
     <string name="audio_why_not_tried">未試行：ほかの方式が強制されています。</string>
-    <string name="audio_why_not_system_app">AAREがシステムアプリとしてインストールされていません。</string>
+    <string name="audio_why_not_system_app">DashDeckがシステムアプリとしてインストールされていません。</string>
     <string name="audio_why_android_too_old">より新しいAndroidのバージョンが必要です。</string>
     <string name="audio_why_not_rooted">このスマートフォンはroot化されていません。</string>
     <string name="audio_why_root_not_allowed">rootは見つかりましたが、まだ許可されていません。</string>
     <string name="audio_why_shizuku_not_installed">Shizukuがインストールされていません。</string>
     <string name="audio_why_shizuku_not_running">Shizukuはインストールされていますが、実行されていません。起動してください（ワイヤレスデバッグ、再起動のたびに1回）。</string>
-    <string name="audio_why_shizuku_not_allowed">Shizukuは実行中です。Shizukuの中でAAREを許可してください。</string>
+    <string name="audio_why_shizuku_not_allowed">Shizukuは実行中です。Shizukuの中でDashDeckを許可してください。</string>
     <string name="audio_why_no_consent">まだ許可されていません。</string>
     <string name="audio_tag_root">rootが必要</string>
     <string name="audio_tag_shizuku">Shizukuが必要</string>
@@ -633,13 +633,13 @@
     <string name="audio_action_open_shizuku">Shizukuを開く</string>
     <string name="audio_action_allow_shizuku">許可</string>
     <string name="audio_action_allow_capture">画面キャプチャを許可</string>
-    <string name="audio_notice_allow_capture">画面キャプチャを許可するには、スマートフォンでAAREを開いてください。Androidはそこでのみ確認します。</string>
+    <string name="audio_notice_allow_capture">画面キャプチャを許可するには、スマートフォンでDashDeckを開いてください。Androidはそこでのみ確認します。</string>
     <string name="audio_settings_title">カーオーディオ</string>
     <string name="audio_page_subtitle">スマートフォンの音を車に届ける方法</string>
     <string name="audio_toggle_enable_title">車でスマートフォンの音声を再生</string>
     <string name="audio_toggle_enable_subtitle">音楽、ポッドキャスト、アシスタント、そして方式によってはナビ音声</string>
     <string name="audio_toggle_full_volume_title">車へ最大音量で送信</string>
-    <string name="audio_toggle_full_volume_subtitle">Android Autoと同様に、音を最大音量で送り、音量は車側で調整します。この方式で最初に運転する前に、車の音量を下げてください。以前よりずっと大きな音で再生されます。オフ：スマートフォンのメディア音量が適用されます。オーディオポリシーのキャプチャ（システムアプリとしてのAARE、Shizuku、またはroot）、Android 12以降。次の接続から有効になります。</string>
+    <string name="audio_toggle_full_volume_subtitle">Android Autoと同様に、音を最大音量で送り、音量は車側で調整します。この方式で最初に運転する前に、車の音量を下げてください。以前よりずっと大きな音で再生されます。オフ：スマートフォンのメディア音量が適用されます。オーディオポリシーのキャプチャ（システムアプリとしてのDashDeck、Shizuku、またはroot）、Android 12以降。次の接続から有効になります。</string>
     <string name="audio_using_method">使用中：%1$s</string>
     <string name="audio_no_method">方式がまだ設定されていません。下から選んでください。</string>
     <string name="audio_section_methods">方式（優先順）</string>
@@ -649,35 +649,35 @@
     <string name="audio_method_shizuku">出力の録音</string>
     <string name="audio_method_root_policy">オーディオルーティング（root）</string>
     <string name="audio_method_playback_capture">画面キャプチャ</string>
-    <string name="audio_policy_not_ready">Android Autoと同様に、音楽とナビ音声を分け、スマートフォンのスピーカーはオフになります。root化したスマートフォンが必要です。Magiskモジュールで、AAREをシステムアプリとしてインストールしてください（READMEをご覧ください）。</string>
+    <string name="audio_policy_not_ready">Android Autoと同様に、音楽とナビ音声を分け、スマートフォンのスピーカーはオフになります。root化したスマートフォンが必要です。Magiskモジュールで、DashDeckをシステムアプリとしてインストールしてください（READMEをご覧ください）。</string>
     <string name="audio_shizuku_ready">準備完了。ナビ音声を含め、スマートフォンが再生するすべての音が車へ届き、スマートフォンは無音のままです。</string>
     <string name="audio_shizuku_needs_android12">Android 12以降が必要です。</string>
-    <string name="audio_shizuku_tap_allow">Shizukuは実行中です。タップしてAAREを許可してください。</string>
+    <string name="audio_shizuku_tap_allow">Shizukuは実行中です。タップしてDashDeckを許可してください。</string>
     <string name="audio_shizuku_install_hint">rootは不要です。Shizukuをインストールして起動し（ワイヤレスデバッグ、再起動のたびに1回）、ここに戻ってください。</string>
     <string name="audio_root_ready">rootで準備完了。ナビ音声を含め、スマートフォンが再生するすべての音が車へ届き、スマートフォンは無音のままです。</string>
     <string name="audio_shizuku_or_root_hint">root化したスマートフォン（KernelSU、Magisk、APatchなど）では、タップしてrootを許可してください。それ以外の場合は、Shizukuをインストールして起動してください（ワイヤレスデバッグ、再起動のたびに1回）。</string>
     <string name="audio_playback_ready">準備完了。メディアのみで、ナビ音声はなく、一部のアプリは対象外で、スマートフォンでも再生が続きます。</string>
     <string name="audio_playback_not_ready">制限付きですが、どの環境でも動作します。メディアのみで、ナビ音声はありません。Androidが画面のキャプチャを確認するので、「画面全体」を選んでください（スマートフォンの画面にも使われます）。</string>
-    <string name="audio_notice_setup_hint">車でスマートフォンの音を聞くには、スマートフォンでAAREを開き、カーオーディオを設定してください</string>
+    <string name="audio_notice_setup_hint">車でスマートフォンの音を聞くには、スマートフォンでDashDeckを開き、カーオーディオを設定してください</string>
     <string name="audio_section_car_mic">車のマイク</string>
     <string name="audio_toggle_car_mic_title">スマートフォンのアプリに車のマイクを使用</string>
     <string name="audio_toggle_car_mic_subtitle">マイク付きの車に接続している間、スマートフォンの音声入力、ボイスレコーダー、ボイスメッセージは、スマートフォンではなく車の音声を聞き取ります。通話は専用のマイクのままです。rootまたはShizukuが必要です。</string>
     <string name="audio_car_mic_ready">準備完了：オン/オフは接続中でもすぐに反映されます。</string>
     <string name="audio_car_mic_needs_android10">Android 10以降が必要です。</string>
-    <string name="audio_car_mic_needs_shizuku">AAREにrootを許可する（詳細設定）か、Shizukuを実行してAAREを許可する必要があります。</string>
+    <string name="audio_car_mic_needs_shizuku">DashDeckにrootを許可する（詳細設定）か、Shizukuを実行してDashDeckを許可する必要があります。</string>
 
     <!-- phone: phone screen feature -->
     <string name="phone_section_title">スマートフォンの画面</string>
     <string name="phone_toggle_enable_title">車でスマートフォンの画面を表示</string>
-    <string name="phone_toggle_enable_subtitle">AAREでホストできないアプリ（Google マップ、Waze）向けに、スマートフォン自身の画面を表示します。スマートフォンのロック中と、ナビアプリが案内していない運転中は一時停止します。ヘッドユニットのサーバーでは、そちらで有効にしない限り提供されません</string>
+    <string name="phone_toggle_enable_subtitle">DashDeckでホストできないアプリ（Google マップ、Waze）向けに、スマートフォン自身の画面を表示します。スマートフォンのロック中と、ナビアプリが案内していない運転中は一時停止します。ヘッドユニットのサーバーでは、そちらで有効にしない限り提供されません</string>
     <string name="phone_check_touch_title">スマートフォンの画面のタッチ操作</string>
-    <string name="phone_check_touch_subtitle">ユーザー補助でAAREをオンにしてください。サイドロードしたアプリでは、先にAAREのアプリ情報で「制限付き設定を許可」が必要な場合があります</string>
+    <string name="phone_check_touch_subtitle">ユーザー補助でDashDeckをオンにしてください。サイドロードしたアプリでは、先にDashDeckのアプリ情報で「制限付き設定を許可」が必要な場合があります</string>
     <string name="phone_hint_touch_capture">映像には画面キャプチャの権限を使用します（カーオーディオのページで「画面全体」を選択）。</string>
-    <string name="phone_app_row_subtitle">AAREでホストできないアプリ向けの、スマートフォン自身の画面</string>
+    <string name="phone_app_row_subtitle">DashDeckでホストできないアプリ向けの、スマートフォン自身の画面</string>
 
     <!-- standalone: launching ordinary phone apps on the car screen (root/Shizuku, parked only) -->
     <string name="standalone_section_title">車の画面でのアプリ（詳細）</string>
-    <string name="standalone_section_warning">これらはAndroid Autoのアプリではありません。AAREは通常のスマートフォン画面を、既定では駐車中のみ表示し、rootまたはShizukuが必要です。自己責任でご利用ください。</string>
+    <string name="standalone_section_warning">これらはAndroid Autoのアプリではありません。DashDeckは通常のスマートフォン画面を、既定では駐車中のみ表示し、rootまたはShizukuが必要です。自己責任でご利用ください。</string>
     <string name="standalone_toggle_title">スマートフォンのアプリを車の画面で起動</string>
     <string name="standalone_toggle_subtitle">下でアプリを選び、アプリごとに運転中にできることを設定します。</string>
     <string name="standalone_keep_awake_title">単独アプリのスリープ防止モード</string>
@@ -707,7 +707,7 @@
     <string name="browser_address_hint">検索またはウェブアドレスを入力</string>
     <string name="browser_http_blocked">http://のページはここでは許可されていません。https://を使用してください。</string>
 
-    <!-- video: AARE's video player on the car screen -->
+    <!-- video: DashDeck's video player on the car screen -->
     <string name="video_paused_driving">運転中は映像を非表示にします。音声は続きます。</string>
     <string name="video_error">この動画を再生できません（%1$s）</string>
     <string name="video_play">再生</string>
@@ -726,14 +726,14 @@
     <string name="video_zoom_in">拡大</string>
     <string name="videos_app_label">動画</string>
     <string name="videos_app_row_subtitle">駐車中に使える、車の画面でのスマートフォンの動画。音声は車へ届きます</string>
-    <string name="videos_check_permission_title">AAREに動画の閲覧を許可</string>
+    <string name="videos_check_permission_title">DashDeckに動画の閲覧を許可</string>
     <string name="videos_check_permission_subtitle">スマートフォンの動画を車に一覧表示するために必要です</string>
     <string name="videos_recent">最近</string>
     <string name="videos_unnamed_folder">動画</string>
     <string name="videos_parked_only">動画は駐車中に選んでください。再生中の動画は、運転中も音声が続きます。</string>
     <string name="videos_load_failed">この一覧を読み込めません：%1$s</string>
     <string name="videos_none">ここに動画はありません</string>
-    <string name="videos_no_permission">AAREにスマートフォンの動画の閲覧を許可してください（アプリの設定）</string>
+    <string name="videos_no_permission">DashDeckにスマートフォンの動画の閲覧を許可してください（アプリの設定）</string>
     <string name="videos_jellyfin">Jellyfin</string>
     <string name="videos_jellyfin_empty">ここに再生できるものはありません</string>
     <string name="videos_jellyfin_not_set_up">先にスマートフォンでJellyfinにログインしてください</string>
@@ -752,7 +752,7 @@
     <string name="jellyfin_http_lan_subtitle">既定ではオフです。ホームネットワーク上のhttp://アドレス（192.168.…、10.…、name.local）を使えるようにします。暗号化されないため、そのネットワークにいる誰でもパスワードや動画を読み取れます。ほかのアドレスでは常にhttps://が必要です。</string>
     <string name="jellyfin_error_http_outside_home">平文のhttp://はホームネットワークでのみ使えます。https://を使用してください</string>
     <string name="jellyfin_error_http_lan_off">平文のhttp://はオフです。「ホームネットワークでの平文httpを許可」をオンにしてください</string>
-    <string name="jellyfin_hint">Jellyfinサーバーのライブラリが、車の動画アプリに表示されます。パスワードは保存されません。AAREはJellyfinから受け取ったログイン情報を保持します。</string>
+    <string name="jellyfin_hint">Jellyfinサーバーのライブラリが、車の動画アプリに表示されます。パスワードは保存されません。DashDeckはJellyfinから受け取ったログイン情報を保持します。</string>
     <plurals name="videos_count">
         <item quantity="other">%d本の動画</item>
     </plurals>
@@ -784,12 +784,12 @@
     <string name="notif_action_navigate">案内開始</string>
     <string name="notif_action_open">開く</string>
     <string name="notif_cert_updated_title">証明書を更新しました</string>
-    <string name="notif_cert_updated_message">AAREが新しいAndroid Autoの証明書をダウンロードしました。%1$sまで有効です。</string>
+    <string name="notif_cert_updated_message">DashDeckが新しいAndroid Autoの証明書をダウンロードしました。%1$sまで有効です。</string>
     <string name="notif_cert_expiring_title">証明書の期限が近づいています</string>
-    <string name="notif_cert_expiring_text">%1$sは%2$sに期限切れになります。その後は、Googleの証明書のみを受け付ける車がAAREを拒否します。新しい証明書をダウンロードしてください。</string>
+    <string name="notif_cert_expiring_text">%1$sは%2$sに期限切れになります。その後は、Googleの証明書のみを受け付ける車がDashDeckを拒否します。新しい証明書をダウンロードしてください。</string>
     <string name="notif_cert_expired_title">証明書の期限が切れました</string>
-    <string name="notif_cert_expired_text">%1$sは%2$sに期限切れになりました。Googleの証明書のみを受け付ける車は、現在AAREを拒否します。新しい証明書をダウンロードしてください。</string>
-    <string name="notif_cert_download_title">ヘッドユニットがAAREの証明書を拒否しました</string>
+    <string name="notif_cert_expired_text">%1$sは%2$sに期限切れになりました。Googleの証明書のみを受け付ける車は、現在DashDeckを拒否します。新しい証明書をダウンロードしてください。</string>
+    <string name="notif_cert_download_title">ヘッドユニットがDashDeckの証明書を拒否しました</string>
     <string name="notif_cert_download_message">このヘッドユニットはGoogleの証明書のみを受け付けます。最新のAndroid Autoアプリの証明書をダウンロードして、再接続してください。</string>
     <string name="notif_cert_download_progress">Android Autoの証明書をダウンロード中…</string>
     <string name="notif_cert_download_ready_title">証明書の準備ができました</string>
@@ -798,7 +798,7 @@
     <string name="notif_cert_download_failed">証明書をダウンロードできませんでした：%1$s</string>
     <string name="notif_status_connecting_wirelessly">ワイヤレスで接続中…</string>
     <string name="notif_status_not_connected">未接続</string>
-    <string name="wireless_error_vpn_blocks_car_wifi">スマートフォンのVPNにより、AAREが車のWi-Fiを使えません。VPNアプリの除外アプリにAAREを追加するか、VPNをオフにしてください</string>
+    <string name="wireless_error_vpn_blocks_car_wifi">スマートフォンのVPNにより、DashDeckが車のWi-Fiを使えません。VPNアプリの除外アプリにDashDeckを追加するか、VPNをオフにしてください</string>
     <string name="notif_status_reconnecting">車との接続が切れました。再接続しています（%1$d/%2$d）…</string>
     <string name="notif_keeping_consent_suffix">%1$s · カーオーディオの画面キャプチャの許可を保持中（「停止」で解除）</string>
     <string name="notif_cert_changed_title">ヘッドユニットの証明書が変わりました</string>
@@ -806,11 +806,11 @@
     <string name="notif_trust_warning">今接続しているヘッドユニットのみ信頼してください</string>
     <string name="notif_untrusted_message">SHA-256 %1$s... %2$s。その後、再接続してください。</string>
     <string name="notif_trust_reconnect_suffix">%1$s。その後、再接続してください。</string>
-    <string name="notif_cert_changed_message">ヘッドユニットの証明書が変わりました。ソフトウェアが更新された場合のみ、通知またはAAREで「信頼」をタップし、再接続してください</string>
-    <string name="notif_cert_untrusted_message">ヘッドユニットの証明書はまだ信頼されていません。通知またはAAREで「信頼」をタップし、再接続してください</string>
+    <string name="notif_cert_changed_message">ヘッドユニットの証明書が変わりました。ソフトウェアが更新された場合のみ、通知またはDashDeckで「信頼」をタップし、再接続してください</string>
+    <string name="notif_cert_untrusted_message">ヘッドユニットの証明書はまだ信頼されていません。通知またはDashDeckで「信頼」をタップし、再接続してください</string>
     <string name="notif_cert_dates_title">車の日付と時刻を確認してください</string>
-    <string name="notif_cert_not_yet_valid_message">ヘッドユニットは、AAREの証明書がまだ有効ではないと判断しています。時計が遅れている可能性があります。車の日付と時刻を設定してから、再接続してください</string>
-    <string name="notif_cert_expired_message">ヘッドユニットは、AAREの証明書が期限切れだと判断しています。そうでなければ、車の時計が進んでいます。車の日付と時刻を設定するか、詳細設定で新しい証明書を入手してから、再接続してください</string>
+    <string name="notif_cert_not_yet_valid_message">ヘッドユニットは、DashDeckの証明書がまだ有効ではないと判断しています。時計が遅れている可能性があります。車の日付と時刻を設定してから、再接続してください</string>
+    <string name="notif_cert_expired_message">ヘッドユニットは、DashDeckの証明書が期限切れだと判断しています。そうでなければ、車の時計が進んでいます。車の日付と時刻を設定するか、詳細設定で新しい証明書を入手してから、再接続してください</string>
     <string name="notif_car_nearby_title">車が近くにあります</string>
     <string name="notif_car_nearby_text">タップしてワイヤレス接続</string>
     <string name="notif_status_connecting_to">%1$sに接続中</string>
@@ -830,8 +830,8 @@
     <string name="notif_navigation_title">ナビ</string>
     <string name="notif_navigation_no_app_text">車にナビアプリがありません</string>
     <string name="notif_assistant_title">アシスタント</string>
-    <string name="notif_assistant_choose_text">スマートフォンのAAREの設定で、音声アシスタントを選んでください</string>
-    <string name="notif_assistant_cant_open">%1$sを開けません。AAREの設定で別のアシスタントを選んでください</string>
+    <string name="notif_assistant_choose_text">スマートフォンのDashDeckの設定で、音声アシスタントを選んでください</string>
+    <string name="notif_assistant_cant_open">%1$sを開けません。DashDeckの設定で別のアシスタントを選んでください</string>
     <string name="notif_parked_only_title">運転中は利用できません</string>
     <string name="notif_parked_only_text">停車して使用してください</string>
     <string name="notif_empty">通知はありません</string>
@@ -903,14 +903,14 @@
     <string name="media_error_skip_limit">スキップの上限に達しました</string>
     <string name="media_error_setup">スマートフォンで%1$sの設定を完了してください</string>
     <string name="media_error_end_of_playlist">プレイリストの終わりです</string>
-    <string name="media_error_permission">%1$sはAAREによる参照を許可していません</string>
+    <string name="media_error_permission">%1$sはDashDeckによる参照を許可していません</string>
     <string name="media_error_io">ネットワークまたはストレージの問題</string>
     <string name="media_error_not_supported">%1$sでは対応していません</string>
     <string name="media_error_disconnected">%1$sが切断されました</string>
     <string name="media_error_code">%1$sがエラーを報告しました（%2$d）</string>
 
     <!-- msg: messaging screen (notifications-based conversations) -->
-    <string name="msg_no_access">ここでメッセージを表示するには、スマートフォンでAAREに通知へのアクセスを許可してください</string>
+    <string name="msg_no_access">ここでメッセージを表示するには、スマートフォンでDashDeckに通知へのアクセスを許可してください</string>
     <string name="msg_listener_not_ready">まだ表示するものがありません</string>
     <string name="msg_reply_sent">返信を送信しました</string>
     <string name="msg_reply_rejected">%1$sが返信を受け付けませんでした</string>
@@ -944,7 +944,7 @@
     <string name="phone_tab_recents">履歴</string>
     <string name="phone_tab_contacts">連絡先</string>
     <string name="phone_tab_keypad">キーパッド</string>
-    <string name="phone_permissions_placeholder">スマートフォンのAAREで、通話、通話履歴、連絡先を許可してください（セットアップを完了する）。</string>
+    <string name="phone_permissions_placeholder">スマートフォンのDashDeckで、通話、通話履歴、連絡先を許可してください（セットアップを完了する）。</string>
     <string name="phone_notice_calling_title">発信中</string>
     <string name="phone_no_recent_calls">最近の通話はありません</string>
     <string name="phone_no_contacts">電話番号のある連絡先はありません</string>
@@ -991,7 +991,7 @@
     <string name="carapp_error_api_level">%1$sにはカーAPIレベル%2$dが必要ですが、このホストが対応しているのは%3$dです</string>
     <string name="carapp_error_stopped">%1$sが停止しました</string>
     <string name="carapp_error_stopped_repeatedly">%1$sが3回連続でクラッシュしたため、再起動しません</string>
-    <string name="carapp_error_google_only">%1$sはGoogleのAndroid Autoのみを受け付けます。AAREを許可する必要があります（スマートフォンのアプリ一覧をご覧ください）。</string>
+    <string name="carapp_error_google_only">%1$sはGoogleのAndroid Autoのみを受け付けます。DashDeckを許可する必要があります（スマートフォンのアプリ一覧をご覧ください）。</string>
     <string name="carapp_error_cant_start">%1$sを起動できませんでした：%2$s</string>
 
     <!-- home: smart-home actions and tiles (phone page, car card and app) -->
@@ -999,7 +999,7 @@
     <string name="home_page_title">ホームのアクション</string>
     <string name="home_page_subtitle">MQTTまたはHTTPで、車からスマートホームのボタンと値を操作</string>
     <string name="home_toggle_title">車にホームのアクションを表示</string>
-    <string name="home_toggle_subtitle">ホームアプリとダッシュボードのカードを表示します。AAREは、車の画面がオンの間だけ、お使いのサーバーに接続します。</string>
+    <string name="home_toggle_subtitle">ホームアプリとダッシュボードのカードを表示します。DashDeckは、車の画面がオンの間だけ、お使いのサーバーに接続します。</string>
     <string name="home_intro">アクションは、MQTTメッセージを送信したり、HTTPリクエストを送ったりするボタンです（ガレージを開ける、照明をつけるなど）。タイルは、MQTTトピックやHTTPの応答にある値を表示します。Home Assistantは、REST API、Webhook、またはMQTTで利用できます。</string>
     <string name="home_section_connections">接続</string>
     <string name="home_broker_title">MQTTブローカー</string>
@@ -1099,7 +1099,7 @@
     <string name="home_preset_http_webhook_subtitle">アドレスにPOSTを送信します</string>
     <string name="home_preset_http_json">HTTP JSONの値</string>
     <string name="home_preset_http_json_subtitle">JSONの応答にある値を定期的に取得して表示するタイル</string>
-    <string name="home_car_empty">スマートフォンでホームのアクションを設定してください：AARE > ホームのアクション。</string>
+    <string name="home_car_empty">スマートフォンでホームのアクションを設定してください：DashDeck > ホームのアクション。</string>
     <string name="home_confirm_question">今すぐ%1$sしますか？</string>
     <string name="home_confirm_run">実行</string>
     <string name="home_action_done">完了</string>
@@ -1125,7 +1125,7 @@
     <string name="calibration_start">補正を開始</string>
     <string name="calibration_reset">車の値に戻す</string>
     <string name="calibration_forget">削除</string>
-    <string name="calibration_area_help">手順1/3。車の画面で、AAREが描画する領域の各隅に黄色いL字が表示されます。各辺を動かして、L字が画面の端にぴったり合い、すべて見えるようにしてください。</string>
+    <string name="calibration_area_help">手順1/3。車の画面で、DashDeckが描画する領域の各隅に黄色いL字が表示されます。各辺を動かして、L字が画面の端にぴったり合い、すべて見えるようにしてください。</string>
     <string name="calibration_area_value">%1$s：%2$d px</string>
     <string name="calibration_edge_left">左</string>
     <string name="calibration_edge_top">上</string>

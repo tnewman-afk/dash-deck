@@ -16,7 +16,7 @@ import net.prototux.aare.host.PhoneAssistantShown
 import net.prototux.aare.faces.FaceNeed
 import net.prototux.aare.faces.FaceSpec
 import net.prototux.aare.notify.PhoneGuidance
-import net.prototux.aare.ui.theme.AareTheme
+import net.prototux.aare.ui.theme.DashDeckTheme
 
 /**
  * What kind of app an entry in the launcher is, which decides where its UI goes. [EXIT] has no UI:
@@ -260,7 +260,7 @@ class CarUiState {
     /** The clock, phone signal and battery the bar shows: not those the car draws itself (and a setting). */
     var chrome by mutableStateOf(CarChrome.ALL)
     /** The theme (a setting, with the phone's accent colours if asked). */
-    var theme by mutableStateOf(AareTheme)
+    var theme by mutableStateOf(DashDeckTheme)
     /** Where things go: a taskbar and dashboard, or a dock and app pages (a setting). */
     var layout by mutableStateOf(CarLayout.TASKBAR)
     /** The rail runs along the bottom instead of a side. */

@@ -17,7 +17,7 @@ import java.net.SocketException
 /**
  * The developer "head unit server": the phone listens and the head unit connects, the way
  * Android Auto's developer mode works with Google's DHU (here through
- * `adb forward tcp:5277 localabstract:aare_hu`), openauto or headunit-revived.
+ * `adb forward tcp:5277 localabstract:dashdeck_hu`), openauto or headunit-revived.
  *
  * The adb path is a unix socket in the abstract namespace, not a TCP port: other apps on the phone
  * can't reach a loopback port that way, and only adb (uid shell or root) is accepted. With [lan] set
@@ -74,7 +74,7 @@ class TcpServer(
                 try {
                     val socket = s.accept()
                     if (stopped) { runCatching { socket.close() }; break }
-                    // The wildcard bind includes loopback and this phone's own addresses, but adb now uses @aare_hu:
+                    // The wildcard bind includes loopback and this phone's own addresses, but adb now uses @dashdeck_hu:
                     // a peer with one of those addresses is an app on this phone. Refused unless the user turned
                     // on localhost mode for an AA-in-the-browser bridge (webaa, paath).
                     if (!localhost && isLocalPeer(socket)) {
@@ -127,8 +127,8 @@ class TcpServer(
 
     companion object {
         const val PORT = 5277
-        /** Abstract unix socket name: `adb forward tcp:5277 localabstract:aare_hu`. */
-        const val LOCAL_NAME = "aare_hu"
+        /** Abstract unix socket name: `adb forward tcp:5277 localabstract:dashdeck_hu`. */
+        const val LOCAL_NAME = "dashdeck_hu"
         private const val SHELL_UID = 2000
         private const val ROOT_UID = 0
         private const val TAG = "AareTcpServer"

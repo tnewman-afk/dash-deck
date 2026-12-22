@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AARE</string>
-    <string name="mirror_touch_description">Позволяет использовать экран телефона из автомобиля: AARE повторяет на телефоне касания, сделанные на экране автомобиля, и проверяет, какое приложение активно, чтобы экран телефона оставался приостановленным во время движения, если на нём не отображается навигационное приложение. AARE больше ничего не считывает.</string>
+    <string name="app_name">DashDeck</string>
+    <string name="mirror_touch_description">Позволяет использовать экран телефона из автомобиля: DashDeck повторяет на телефоне касания, сделанные на экране автомобиля, и проверяет, какое приложение активно, чтобы экран телефона оставался приостановленным во время движения, если на нём не отображается навигационное приложение. DashDeck больше ничего не считывает.</string>
     <string name="mirror_locked_placeholder">Экран телефона приостановлен, пока телефон заблокирован. Разблокируйте телефон, чтобы показать его.</string>
-    <string name="mirror_driving_no_accessibility">Экран телефона приостановлен во время движения. Чтобы показывать навигационные приложения во время движения, включите AARE в настройках специальных возможностей телефона: это сообщает AARE, какое приложение открыто.</string>
+    <string name="mirror_driving_no_accessibility">Экран телефона приостановлен во время движения. Чтобы показывать навигационные приложения во время движения, включите DashDeck в настройках специальных возможностей телефона: это сообщает DashDeck, какое приложение открыто.</string>
     <string name="mirror_driving_nav_only">Экран телефона приостановлен во время движения. Он показывает только навигационные приложения.</string>
-    <string name="mirror_need_screen_capture">Экрану телефона нужно разрешение Android на захват экрана. На телефоне откройте настройки Звук в автомобиле приложения AARE, нажмите Разрешение на захват экрана и выберите Весь экран.</string>
-    <string name="mirror_capture_failed">Android отказался транслировать экран телефона. На телефоне снова нажмите Разрешение на захват экрана в настройках Звук в автомобиле приложения AARE и выберите Весь экран.</string>
-    <string name="mirror_need_accessibility">Чтобы использовать телефон из автомобиля, включите AARE в настройках специальных возможностей телефона.</string>
+    <string name="mirror_need_screen_capture">Экрану телефона нужно разрешение Android на захват экрана. На телефоне откройте настройки Звук в автомобиле приложения DashDeck, нажмите Разрешение на захват экрана и выберите Весь экран.</string>
+    <string name="mirror_capture_failed">Android отказался транслировать экран телефона. На телефоне снова нажмите Разрешение на захват экрана в настройках Звук в автомобиле приложения DashDeck и выберите Весь экран.</string>
+    <string name="mirror_need_accessibility">Чтобы использовать телефон из автомобиля, включите DashDeck в настройках специальных возможностей телефона.</string>
 
     <!-- common: shared across screens -->
     <string name="common_back">Назад</string>
@@ -49,7 +49,7 @@
     <string name="setup_check_audio_subtitle">Разрешить звуку телефона достигать автомобиля</string>
     <string name="setup_action_set_up">Настроить</string>
     <string name="setup_old_android_title">Работает на более старой версии Android</string>
-    <string name="setup_old_android_message">AARE также работает на Android 7, но Android 8 — это лучше поддерживаемая база. На Android 7 уведомления о соединении не могут быть помещены в собственный канал, поэтому их нельзя отключить отдельно от других уведомлений AARE в настройках системы. Всё остальное работает так же или автоматически переключается на более старый метод.</string>
+    <string name="setup_old_android_message">DashDeck также работает на Android 7, но Android 8 — это лучше поддерживаемая база. На Android 7 уведомления о соединении не могут быть помещены в собственный канал, поэтому их нельзя отключить отдельно от других уведомлений DashDeck в настройках системы. Всё остальное работает так же или автоматически переключается на более старый метод.</string>
     <string name="setup_old_android_dont_show_again">Не показывать снова</string>
     <string name="setup_section_connecting">Подключение</string>
     <string name="setup_toggle_wireless_title">По беспроводной сети</string>
@@ -68,10 +68,10 @@
     <string name="setup_section_location">Местоположение</string>
     <string name="setup_toggle_car_gps_title">Использовать GPS автомобиля</string>
     <string name="setup_toggle_car_gps_subtitle">При соединении приложения на телефоне видят позицию автомобиля вместо позиции телефона, поэтому навигационные приложения не путают их</string>
-    <string name="setup_check_mock_location_title">Разрешить AARE устанавливать местоположение</string>
-    <string name="setup_check_mock_location_subtitle">Параметры разработчика &gt; Выбрать приложение фиктивного местоположения &gt; AARE</string>
+    <string name="setup_check_mock_location_title">Разрешить DashDeck устанавливать местоположение</string>
+    <string name="setup_check_mock_location_subtitle">Параметры разработчика &gt; Выбрать приложение фиктивного местоположения &gt; DashDeck</string>
     <string name="setup_check_background_location_title">Навигация при заблокированном телефоне</string>
-    <string name="setup_check_background_location_subtitle">Необязательно. Когда AARE запускается самостоятельно (по Bluetooth автомобиля), навигационные приложения сохраняют позицию при заблокированном телефоне. Разрешения &gt; Местоположение &gt; Всегда разрешать</string>
+    <string name="setup_check_background_location_subtitle">Необязательно. Когда DashDeck запускается самостоятельно (по Bluetooth автомобиля), навигационные приложения сохраняют позицию при заблокированном телефоне. Разрешения &gt; Местоположение &gt; Всегда разрешать</string>
     <string name="setup_section_video">Видео</string>
     <string name="setup_toggle_60fps_title">Предпочитать 60 кадров/с</string>
     <string name="setup_toggle_60fps_subtitle">Плавнее, если автомобиль это поддерживает</string>
@@ -188,9 +188,9 @@
     <string name="setup_app_kind_media">Музыка, подкасты, радио</string>
     <string name="setup_app_group_messaging">Сообщения</string>
     <string name="setup_app_kind_messaging">Сообщения из его уведомлений</string>
-    <string name="setup_app_group_aare">AARE</string>
-    <string name="setup_app_builtin_subtitle">Встроено в AARE. Если скрыть, исчезнет только из сетки приложений: звонки и колокольчик продолжат работать.</string>
-    <string name="setup_section_unsupported_apps">Приложения Android Auto, которые AARE не может показать</string>
+    <string name="setup_app_group_aare">DashDeck</string>
+    <string name="setup_app_builtin_subtitle">Встроено в DashDeck. Если скрыть, исчезнет только из сетки приложений: звонки и колокольчик продолжат работать.</string>
+    <string name="setup_section_unsupported_apps">Приложения Android Auto, которые DashDeck не может показать</string>
     <string name="setup_hint_allowlist">Приложения, созданные на новых версиях библиотеки Google для автомобилей, принимают только хосты из списка разрешённых; см. README.</string>
     <string name="setup_app_entry_phone">Телефон</string>
     <string name="setup_app_entry_settings">Настройки</string>
@@ -203,7 +203,7 @@
     <string name="setup_toggle_compact_rail_subtitle">Более узкая панель с меньшими значками и плотными отступами</string>
     <string name="setup_section_connection_log">Журнал соединений</string>
     <string name="setup_section_car_buttons">Кнопки автомобиля</string>
-    <string name="setup_car_buttons_hint">Кнопки, которые AARE получал от этого автомобиля. Выберите, что делает каждая; кнопка, оставленная на «По умолчанию», работает как обычно.</string>
+    <string name="setup_car_buttons_hint">Кнопки, которые DashDeck получал от этого автомобиля. Выберите, что делает каждая; кнопка, оставленная на «По умолчанию», работает как обычно.</string>
     <string name="setup_car_buttons_empty">Кнопки пока не обнаружены. Подключитесь к автомобилю и нажмите любую.</string>
     <string name="setup_car_button_default">По умолчанию</string>
     <string name="setup_car_action_home">Главный экран</string>
@@ -238,7 +238,7 @@
     <string name="setup_car_key_radio">Радио</string>
     <string name="setup_car_key_tel">Телефон</string>
     <string name="setup_car_key_button">Кнопка %d</string>
-    <string name="setup_about_text">AARE %1$s · GPL-3.0-or-later · Не связано с Google. Android Auto является товарным знаком Google LLC.</string>
+    <string name="setup_about_text">DashDeck %1$s · GPL-3.0-or-later · Не связано с Google. Android Auto является товарным знаком Google LLC.</string>
     <string name="setup_choice_style">Стиль</string>
     <string name="setup_choice_theme">Тема</string>
     <string name="setup_choice_layout">Макет</string>
@@ -265,16 +265,16 @@
 
     <!-- cert: certificate management -->
     <string name="cert_section_title">Сертификаты телефона</string>
-    <string name="cert_hint">Головные устройства проверяют сертификат телефона. Головные устройства с открытым кодом принимают сгенерированный сертификат; автомобили с программным обеспечением головного устройства Google принимают только сертификат, выданный Google, который AARE не может включить. Вы можете импортировать тот, на использование которого у вас есть право (сертификат PEM + ключ PKCS#8, или PKCS#12). Также можно скачать сертификат из последней версии Android Auto (github.com/iscle/android-auto-certificates).</string>
+    <string name="cert_hint">Головные устройства проверяют сертификат телефона. Головные устройства с открытым кодом принимают сгенерированный сертификат; автомобили с программным обеспечением головного устройства Google принимают только сертификат, выданный Google, который DashDeck не может включить. Вы можете импортировать тот, на использование которого у вас есть право (сертификат PEM + ключ PKCS#8, или PKCS#12). Также можно скачать сертификат из последней версии Android Auto (github.com/iscle/android-auto-certificates).</string>
     <string name="cert_entry_subtitle">%1$s · до %2$s</string>
     <string name="cert_action_remove">Удалить</string>
     <string name="cert_action_import">Импортировать сертификат…</string>
     <string name="cert_action_download">Скачать сертификат</string>
     <string name="cert_auto_update_title">Автоматически обновлять загруженный сертификат</string>
-    <string name="cert_auto_update_subtitle">Один раз в день, никогда во время соединения, AARE запрашивает у того же репозитория более новый сертификат и использует его. В любом случае AARE предупреждает за две недели до истечения срока действия сертификата Google.</string>
+    <string name="cert_auto_update_subtitle">Один раз в день, никогда во время соединения, DashDeck запрашивает у того же репозитория более новый сертификат и использует его. В любом случае DashDeck предупреждает за две недели до истечения срока действия сертификата Google.</string>
     <string name="cert_expiring_banner_title">Сертификат Google истекает %1$s</string>
     <string name="cert_expired_banner_title">Сертификат Google истёк %1$s</string>
-    <string name="cert_expiry_banner_subtitle">Автомобили, которые принимают только его, откажут AARE. Нажмите, чтобы скачать более новый.</string>
+    <string name="cert_expiry_banner_subtitle">Автомобили, которые принимают только его, откажут DashDeck. Нажмите, чтобы скачать более новый.</string>
     <string name="cert_action_downloading">Загрузка…</string>
     <string name="cert_download_unavailable">Репозиторий сертификатов больше не существует (удалён или заблокирован): %1$s. Вместо этого извлеките сертификат из приложения Android Auto (см. README).</string>
     <string name="cert_download_network">Не удалось скачать сертификат: %1$s. Проверьте подключение и повторите попытку.</string>
@@ -285,7 +285,7 @@
 
     <!-- huserver: developer head unit server -->
     <string name="huserver_label">Сервер головного устройства</string>
-    <string name="huserver_toggle_subtitle">Как режим разработчика Android Auto, для настольного головного устройства, DHU, openauto, Headunit Revived. Доступен только через adb: adb forward tcp:5277 localabstract:aare_hu</string>
+    <string name="huserver_toggle_subtitle">Как режим разработчика Android Auto, для настольного головного устройства, DHU, openauto, Headunit Revived. Доступен только через adb: adb forward tcp:5277 localabstract:dashdeck_hu</string>
     <string name="huserver_toggle_network_title">Принимать из сети</string>
     <string name="huserver_toggle_network_subtitle">Также слушать на порту TCP 5277 в любой сети, без пароля. Любой в той же сети Wi-Fi может подключиться, видеть экран автомобиля и использовать микрофон.</string>
     <string name="huserver_toggle_lanonce_title">Отключать сетевой режим после сессии</string>
@@ -309,7 +309,7 @@
     <string name="msg_section_while_driving">Во время движения</string>
     <string name="msg_toggle_dnd_title">Не беспокоить</string>
     <string name="msg_toggle_dnd_subtitle">Отключать звук телефона во время соединения; звонки и приоритетные беседы всё равно проходят</string>
-    <string name="msg_check_dnd_access_title">Разрешить AARE включать Не беспокоить</string>
+    <string name="msg_check_dnd_access_title">Разрешить DashDeck включать Не беспокоить</string>
     <string name="msg_check_dnd_access_subtitle">Android спрашивает один раз</string>
     <string name="msg_toggle_autoreply_title">Автоответ</string>
     <string name="msg_toggle_autoreply_subtitle">Отвечает тем, кто пишет, один раз за беседу за поездку (не группам)</string>
@@ -329,29 +329,29 @@
     <string name="audio_method_shizuku">Shizuku или root</string>
     <string name="audio_method_root_policy">Root, музыка и навигация отдельно</string>
     <string name="audio_method_playback_capture">Разрешение на захват экрана</string>
-    <string name="audio_policy_not_ready">Как Android Auto: музыка и голос навигации отдельно, динамик телефона выключен. Требуется телефон с root-правами: установите AARE как системное приложение с помощью модуля Magisk (см. README).</string>
+    <string name="audio_policy_not_ready">Как Android Auto: музыка и голос навигации отдельно, динамик телефона выключен. Требуется телефон с root-правами: установите DashDeck как системное приложение с помощью модуля Magisk (см. README).</string>
     <string name="audio_shizuku_ready">Готово. Всё, что воспроизводит телефон, идёт в автомобиль, включая голос навигации; телефон остаётся тихим.</string>
     <string name="audio_shizuku_needs_android12">Требуется Android 12 или новее.</string>
-    <string name="audio_shizuku_tap_allow">Shizuku работает: нажмите, чтобы разрешить AARE.</string>
+    <string name="audio_shizuku_tap_allow">Shizuku работает: нажмите, чтобы разрешить DashDeck.</string>
     <string name="audio_shizuku_install_hint">Root-права не нужны. Установите Shizuku, запустите его (беспроводная отладка, один раз после перезагрузки), а затем вернитесь сюда.</string>
     <string name="audio_playback_ready">Готово. Только медиа: без голоса навигации, некоторые приложения отключаются, а телефон тоже продолжает воспроизведение.</string>
     <string name="audio_playback_not_ready">Работает везде, с ограничениями: только медиа, без голоса навигации. Android спросит о захвате экрана: выберите Весь экран (также используется экраном телефона).</string>
-    <string name="audio_notice_setup_hint">Откройте AARE на телефоне и настройте звук в автомобиле, чтобы слышать телефон в автомобиле</string>
+    <string name="audio_notice_setup_hint">Откройте DashDeck на телефоне и настройте звук в автомобиле, чтобы слышать телефон в автомобиле</string>
     <string name="audio_section_car_mic">Микрофон машины</string>
     <string name="audio_toggle_car_mic_title">Микрофон машины для приложений телефона</string>
     <string name="audio_toggle_car_mic_subtitle">При подключении к машине с микрофоном голосовой ввод, диктофоны и голосовые сообщения на телефоне слышат машину вместо телефона. Звонки используют свой микрофон. Требуется Shizuku.</string>
     <string name="audio_car_mic_ready">Готово: включение и выключение действуют сразу, даже во время подключения.</string>
     <string name="audio_car_mic_needs_android10">Требуется Android 10 или новее.</string>
-    <string name="audio_car_mic_needs_shizuku">Требуется Shizuku, запущенный и разрешённый для AARE (см. способ Shizuku выше).</string>
+    <string name="audio_car_mic_needs_shizuku">Требуется Shizuku, запущенный и разрешённый для DashDeck (см. способ Shizuku выше).</string>
 
     <!-- phone: phone screen feature -->
     <string name="phone_section_title">Экран телефона</string>
     <string name="phone_toggle_enable_title">Экран телефона в автомобиле</string>
-    <string name="phone_toggle_enable_subtitle">Собственный экран телефона, для приложений, которые AARE не может разместить (Google Maps, Waze). Приостановлен, когда телефон заблокирован, и во время движения, если навигационное приложение не ведёт маршрут. Не предлагается на сервере головного устройства, если там не включён</string>
+    <string name="phone_toggle_enable_subtitle">Собственный экран телефона, для приложений, которые DashDeck не может разместить (Google Maps, Waze). Приостановлен, когда телефон заблокирован, и во время движения, если навигационное приложение не ведёт маршрут. Не предлагается на сервере головного устройства, если там не включён</string>
     <string name="phone_check_touch_title">Касание на экране телефона</string>
-    <string name="phone_check_touch_subtitle">Включите AARE в Специальных возможностях. Приложениям, установленным не из магазина, может сначала потребоваться «Разрешить ограниченные настройки» в информации о приложении AARE</string>
+    <string name="phone_check_touch_subtitle">Включите DashDeck в Специальных возможностях. Приложениям, установленным не из магазина, может сначала потребоваться «Разрешить ограниченные настройки» в информации о приложении DashDeck</string>
     <string name="phone_hint_touch_capture">Изображение использует разрешение на захват экрана (страница Звук в автомобиле, выберите Весь экран).</string>
-    <string name="phone_app_row_subtitle">Собственный экран телефона, для приложений, которые AARE не может разместить</string>
+    <string name="phone_app_row_subtitle">Собственный экран телефона, для приложений, которые DashDeck не может разместить</string>
 
     <!-- assistant: voice assistant settings and bar -->
     <string name="assistant_settings_title">Голосовой ассистент</string>
@@ -373,12 +373,12 @@
     <string name="notif_action_navigate">Маршрут</string>
     <string name="notif_action_open">Открыть</string>
     <string name="notif_cert_updated_title">Сертификат обновлён</string>
-    <string name="notif_cert_updated_message">AARE скачал более новый сертификат Android Auto, действительный до %1$s.</string>
+    <string name="notif_cert_updated_message">DashDeck скачал более новый сертификат Android Auto, действительный до %1$s.</string>
     <string name="notif_cert_expiring_title">Сертификат скоро истекает</string>
-    <string name="notif_cert_expiring_text">%1$s истекает %2$s. Автомобили, которые принимают только сертификат Google, после этого откажут AARE: скачайте более новый.</string>
+    <string name="notif_cert_expiring_text">%1$s истекает %2$s. Автомобили, которые принимают только сертификат Google, после этого откажут DashDeck: скачайте более новый.</string>
     <string name="notif_cert_expired_title">Сертификат истёк</string>
-    <string name="notif_cert_expired_text">%1$s истёк %2$s. Автомобили, которые принимают только сертификат Google, теперь отказывают AARE: скачайте более новый.</string>
-    <string name="notif_cert_download_title">Головное устройство отклонило сертификат AARE</string>
+    <string name="notif_cert_expired_text">%1$s истёк %2$s. Автомобили, которые принимают только сертификат Google, теперь отказывают DashDeck: скачайте более новый.</string>
+    <string name="notif_cert_download_title">Головное устройство отклонило сертификат DashDeck</string>
     <string name="notif_cert_download_message">Это головное устройство принимает только сертификат, выданный Google. Скачайте его из последней версии приложения Android Auto, затем подключитесь снова.</string>
     <string name="notif_cert_download_progress">Скачивание сертификата Android Auto…</string>
     <string name="notif_cert_download_ready_title">Сертификат готов</string>
@@ -394,11 +394,11 @@
     <string name="notif_trust_warning">Доверяйте только тому головному устройству, к которому вы подключены прямо сейчас</string>
     <string name="notif_untrusted_message">SHA-256 %1$s... %2$s, затем подключитесь снова.</string>
     <string name="notif_trust_reconnect_suffix">%1$s, затем подключитесь снова.</string>
-    <string name="notif_cert_changed_message">сертификат головного устройства изменился: нажмите Доверять в уведомлении или в AARE только если его программное обеспечение было обновлено, затем подключитесь снова</string>
-    <string name="notif_cert_untrusted_message">сертификат головного устройства ещё не доверенный: нажмите Доверять в уведомлении или в AARE, затем подключитесь снова</string>
+    <string name="notif_cert_changed_message">сертификат головного устройства изменился: нажмите Доверять в уведомлении или в DashDeck только если его программное обеспечение было обновлено, затем подключитесь снова</string>
+    <string name="notif_cert_untrusted_message">сертификат головного устройства ещё не доверенный: нажмите Доверять в уведомлении или в DashDeck, затем подключитесь снова</string>
     <string name="notif_cert_dates_title">Проверьте дату и время автомобиля</string>
-    <string name="notif_cert_not_yet_valid_message">головное устройство сообщает, что сертификат AARE пока недействителен: его часы, вероятно, отстают. Установите дату и время автомобиля, затем подключитесь снова</string>
-    <string name="notif_cert_expired_message">головное устройство сообщает, что сертификат AARE истёк: если это не так, часы автомобиля спешат. Установите дату и время автомобиля или получите более новый сертификат в разделе Дополнительно, затем подключитесь снова</string>
+    <string name="notif_cert_not_yet_valid_message">головное устройство сообщает, что сертификат DashDeck пока недействителен: его часы, вероятно, отстают. Установите дату и время автомобиля, затем подключитесь снова</string>
+    <string name="notif_cert_expired_message">головное устройство сообщает, что сертификат DashDeck истёк: если это не так, часы автомобиля спешат. Установите дату и время автомобиля или получите более новый сертификат в разделе Дополнительно, затем подключитесь снова</string>
     <string name="notif_car_nearby_title">Автомобиль рядом</string>
     <string name="notif_car_nearby_text">Нажмите, чтобы соединиться по беспроводной сети</string>
     <string name="notif_status_connecting_to">Соединение с %1$s</string>
@@ -418,8 +418,8 @@
     <string name="notif_navigation_title">Навигация</string>
     <string name="notif_navigation_no_app_text">В автомобиле нет навигационного приложения</string>
     <string name="notif_assistant_title">Ассистент</string>
-    <string name="notif_assistant_choose_text">Выберите голосового ассистента в настройках AARE на телефоне</string>
-    <string name="notif_assistant_cant_open">Не удаётся открыть %1$s. Выберите другого ассистента в настройках AARE</string>
+    <string name="notif_assistant_choose_text">Выберите голосового ассистента в настройках DashDeck на телефоне</string>
+    <string name="notif_assistant_cant_open">Не удаётся открыть %1$s. Выберите другого ассистента в настройках DashDeck</string>
     <string name="notif_parked_only_title">Недоступно во время движения</string>
     <string name="notif_parked_only_text">Остановитесь на парковке, чтобы использовать это</string>
     <string name="notif_empty">Нет уведомлений</string>
@@ -467,7 +467,7 @@
     <string name="media_queue_empty">Очередь пуста</string>
 
     <!-- msg: messaging screen (notifications-based conversations) -->
-    <string name="msg_no_access">Дайте AARE доступ к уведомлениям на телефоне, чтобы видеть сообщения здесь</string>
+    <string name="msg_no_access">Дайте DashDeck доступ к уведомлениям на телефоне, чтобы видеть сообщения здесь</string>
     <string name="msg_listener_not_ready">Здесь пока ничего нет</string>
     <string name="msg_reply_sent">Ответ отправлен</string>
     <string name="msg_reply_rejected">%1$s не принял ответ</string>
@@ -487,7 +487,7 @@
     <string name="phone_tab_recents">Недавние</string>
     <string name="phone_tab_contacts">Контакты</string>
     <string name="phone_tab_keypad">Клавиатура</string>
-    <string name="phone_permissions_placeholder">Разрешите звонки, историю звонков и контакты в AARE на телефоне (Завершить настройку).</string>
+    <string name="phone_permissions_placeholder">Разрешите звонки, историю звонков и контакты в DashDeck на телефоне (Завершить настройку).</string>
     <string name="phone_notice_calling_title">Звонок</string>
     <string name="phone_no_recent_calls">Нет недавних звонков</string>
     <string name="phone_no_contacts">Нет контактов с номером телефона</string>
@@ -520,7 +520,7 @@
 
     <!-- standalone: launching ordinary phone apps on the car screen (root/Shizuku, parked only) -->
     <string name="standalone_section_title">Приложения на экране автомобиля (расширенные)</string>
-    <string name="standalone_section_warning">Это не приложения Android Auto: AARE показывает их обычный экран телефона, по умолчанию только на парковке, и требует root или Shizuku. Используйте на свой риск.</string>
+    <string name="standalone_section_warning">Это не приложения Android Auto: DashDeck показывает их обычный экран телефона, по умолчанию только на парковке, и требует root или Shizuku. Используйте на свой риск.</string>
     <string name="standalone_toggle_title">Запуск приложений телефона на экране автомобиля</string>
     <string name="standalone_toggle_subtitle">Выберите приложения ниже и для каждого — что ему можно во время движения.</string>
     <string name="standalone_keep_awake_title">Режим без отключения экрана для автономных приложений</string>
@@ -558,7 +558,7 @@
     <string name="setup_page_car_data_title">Данные автомобиля</string>
     <string name="setup_page_car_data_subtitle">Скорость, передача и датчики автомобиля в реальном времени</string>
     <string name="setup_page_about_title">О приложении</string>
-    <string name="setup_page_about_subtitle">Что такое AARE, ссылки проекта и кто помог его создать</string>
+    <string name="setup_page_about_subtitle">Что такое DashDeck, ссылки проекта и кто помог его создать</string>
 
     <!-- car_data: the read-only car sensor viewer -->
     <string name="car_data_not_connected">Подключитесь к автомобилю, чтобы увидеть его данные.</string>
@@ -616,8 +616,8 @@
     <string name="car_data_show_in_car_subtitle">Добавьте диагностическое приложение в автомобиле для этих данных в реальном времени</string>
 
     <!-- about: the About page -->
-    <string name="about_section_what_title">Что такое AARE</string>
-    <string name="about_text">AARE — это реализация с открытым исходным кодом телефонной стороны Android Auto: она напрямую взаимодействует с головным устройством автомобиля по протоколу проекции Android Auto, сама отрисовывает экран автомобиля и запускает приложения навигации, медиа и сообщений без необходимости в Сервисах Google Play.</string>
+    <string name="about_section_what_title">Что такое DashDeck</string>
+    <string name="about_text">DashDeck — это реализация с открытым исходным кодом телефонной стороны Android Auto: она напрямую взаимодействует с головным устройством автомобиля по протоколу проекции Android Auto, сама отрисовывает экран автомобиля и запускает приложения навигации, медиа и сообщений без необходимости в Сервисах Google Play.</string>
     <string name="about_section_links_title">Проект</string>
     <string name="about_link_repository">Репозиторий</string>
     <string name="about_link_issues">Проблемы</string>
@@ -633,7 +633,7 @@
     <string name="about_oss_protocol_title">Определения протокола</string>
 
     <string name="obd_adapter_title">Читать адаптер OBD2</string>
-    <string name="obd_adapter_subtitle">Адаптер ELM327, сопряжённый по Bluetooth, читается, пока машина подключена: данные двигателя, которые машина не передаёт AARE. Только чтение: AARE никогда ничего не записывает в машину.</string>
+    <string name="obd_adapter_subtitle">Адаптер ELM327, сопряжённый по Bluetooth, читается, пока машина подключена: данные двигателя, которые машина не передаёт DashDeck. Только чтение: DashDeck никогда ничего не записывает в машину.</string>
     <string name="obd_simulated_title">Имитация адаптера OBD2 (отладка)</string>
     <string name="obd_simulated_subtitle">Имитация машины вместо настоящего адаптера, чтобы попробовать эту страницу</string>
     <string name="obd_section">Адаптер OBD2</string>
@@ -658,7 +658,7 @@
     <string name="vehicles_import">Импортировать файл…</string>
     <string name="vehicles_template">Записать шаблон</string>
     <string name="vehicles_builtin_fixes_title">Встроенные исправления для автомобилей</string>
-    <string name="vehicles_builtin_fixes_subtitle">Исправления, которые AARE поставляет для отдельных головных устройств: без беспроводной связи там, где она не работает, размер видео, голос навигации, электромобили, форма пикселей экрана, название пункта выхода, Wi-Fi, который каждый раз называется по-новому. Выключено: каждый автомобиль работает как раньше. Правило в vehicles.json может включить их для одного автомобиля (builtInFixes).</string>
+    <string name="vehicles_builtin_fixes_subtitle">Исправления, которые DashDeck поставляет для отдельных головных устройств: без беспроводной связи там, где она не работает, размер видео, голос навигации, электромобили, форма пикселей экрана, название пункта выхода, Wi-Fi, который каждый раз называется по-новому. Выключено: каждый автомобиль работает как раньше. Правило в vehicles.json может включить их для одного автомобиля (builtInFixes).</string>
     <string name="quirks_section_title">Особенности автомобиля</string>
     <string name="quirks_subtitle">Это, список особенностей.</string>
     <string name="quirks_hint">Переопределяет особенности из vehicles.json для одного автомобиля: головного устройства, подключённого последним. Автоматически сохраняет то, что для него говорят встроенные исправления для автомобилей и ваш vehicles.json. Другие автомобили не затрагиваются.</string>
@@ -674,9 +674,9 @@
     <string name="quirks_single_channel_capture_title">Голос навигации на одном канале</string>
     <string name="quirks_single_channel_capture_subtitle">Вкл: голос навигации отправляется по каналу музыки, а канал навигации не используется. Выкл: канал навигации используется как обычно.</string>
     <string name="quirks_wifi_media_silence_title">Тишина перед началом музыки по Wi-Fi</string>
-    <string name="quirks_wifi_media_silence_subtitle">Вкл: перед началом потока музыки по Wi-Fi отправляются тихие сообщения из vehicles.json (или стандартные сообщения AARE). Выкл: не отправляются.</string>
+    <string name="quirks_wifi_media_silence_subtitle">Вкл: перед началом потока музыки по Wi-Fi отправляются тихие сообщения из vehicles.json (или стандартные сообщения DashDeck). Выкл: не отправляются.</string>
     <string name="quirks_wifi_guidance_silence_title">Тишина перед началом навигации по Wi-Fi</string>
-    <string name="quirks_wifi_guidance_silence_subtitle">Вкл: перед началом потока голоса навигации по Wi-Fi отправляются тихие сообщения из vehicles.json (или стандартные сообщения AARE). Выкл: не отправляются.</string>
+    <string name="quirks_wifi_guidance_silence_subtitle">Вкл: перед началом потока голоса навигации по Wi-Fi отправляются тихие сообщения из vehicles.json (или стандартные сообщения DashDeck). Выкл: не отправляются.</string>
     <string name="quirks_media_on_gain_transient_title">Музыка во время подсказок навигации</string>
     <string name="quirks_media_on_gain_transient_subtitle">Вкл: музыка продолжает играть, если автомобиль отвечает на запрос подсказки навигации сигналом GAIN_TRANSIENT. Выкл: в этом случае звучит только голос навигации. GAIN_TRANSIENT, отвечающий на собственный запрос музыки или отправленный автомобилем по своей инициативе, всегда позволяет музыке играть.</string>
     <string name="quirks_pause_on_guidance_only_title">Пауза музыки при доступе только для навигации</string>
@@ -688,19 +688,19 @@
     <string name="quirks_changing_wifi_title">Новое имя Wi-Fi каждый раз</string>
     <string name="quirks_changing_wifi_subtitle">Для неоригинальных экранов, у которых Wi-Fi при каждом подключении называется по-новому (carplay_wifi_…). Включено: ждать, пока телефон увидит эту сеть, прежде чем просить Android подключиться, и повторять попытки около трёх минут, пока экран остаётся подключённым по Bluetooth. Выключено: как для любого автомобиля.</string>
     <string name="ble_knob_title">Bluetooth-контроллер</string>
-    <string name="ble_knob_hint">Свой поворотный контроллер для экрана автомобиля без него: ESP32 или аналог с протоколом контроллера AARE (docs/ble-knob.md). Повороты и кнопки работают как контроллер автомобиля. AARE подключается к нему во время проецирования. На Android 11 и старше для поиска нужно включить геолокацию.</string>
+    <string name="ble_knob_hint">Свой поворотный контроллер для экрана автомобиля без него: ESP32 или аналог с протоколом контроллера DashDeck (docs/ble-knob.md). Повороты и кнопки работают как контроллер автомобиля. DashDeck подключается к нему во время проецирования. На Android 11 и старше для поиска нужно включить геолокацию.</string>
     <string name="ble_knob_scan">Найти контроллер</string>
     <string name="ble_knob_scanning">Поиск контроллеров…</string>
     <string name="ble_knob_picked">Контроллер: %1$s (%2$s)</string>
     <string name="ble_knob_connected">Подключён</string>
-    <string name="ble_knob_not_connected">Не подключён: AARE подключается во время проецирования</string>
+    <string name="ble_knob_not_connected">Не подключён: DashDeck подключается во время проецирования</string>
     <string name="ble_knob_forget">Забыть контроллер</string>
     <string name="ble_knob_buttons_hint">После первого нажатия его кнопки появятся в разделе Дополнительно → Кнопки автомобиля, где каждой можно назначить действие.</string>
     <string name="ble_knob_none_found">Контроллер не найден. Он включён и рядом?</string>
     <string name="ble_knob_scan_failed">Не удалось искать контроллеры: проверьте разрешение Bluetooth и что Bluetooth (а на Android 11 и старше — геолокация) включён.</string>
     <string name="ble_knob_pairing">Сопряжение…</string>
     <string name="ble_knob_pair_failed">Не удалось выполнить сопряжение с контроллером. Попробуйте ещё раз и примите запрос Android на сопряжение.</string>
-    <string name="ble_knob_not_bonded">Не сопряжён: AARE принимает кнопки только сопряжённого контроллера.</string>
+    <string name="ble_knob_not_bonded">Не сопряжён: DashDeck принимает кнопки только сопряжённого контроллера.</string>
     <string name="ble_knob_pair">Выполнить сопряжение</string>
     <string name="quirks_force_electric_title">Принудительно электрический</string>
     <string name="quirks_force_electric_subtitle">Вкл: приложениям сообщается, что автомобиль электрический, даже если он не сообщает тип топлива или сообщает неизвестный. Выкл: используется то, что сообщает автомобиль.</string>
@@ -713,7 +713,7 @@
     <string name="setup_toggle_force_h264_title">Принудительно использовать видео H.264</string>
     <string name="setup_toggle_constant_bitrate_title">Видео с постоянным битрейтом</string>
     <string name="setup_toggle_constant_bitrate_subtitle">Сохраняет примерно одинаковый размер каждого кадра. Включите, если автомобиль разрывает соединение при изменении всей картинки целиком, например при показе экрана телефона или видео. Насыщенные детали изображения становятся чуть мягче. Вступает в силу со следующего соединения.</string>
-    <string name="setup_toggle_force_h264_subtitle">По умолчанию AARE использует лучший кодек, поддерживаемый и автомобилем, и телефоном (H.265…). Включите, если изображение в автомобиле искажено.</string>
+    <string name="setup_toggle_force_h264_subtitle">По умолчанию DashDeck использует лучший кодек, поддерживаемый и автомобилем, и телефоном (H.265…). Включите, если изображение в автомобиле искажено.</string>
     <string name="common_ok">OK</string>
     <string name="common_try_again">Повторить</string>
     <string name="common_something_went_wrong">Что-то пошло не так</string>
@@ -723,14 +723,14 @@
     <string name="update_check_now">Проверить сейчас</string>
     <string name="update_checking">Проверка…</string>
     <string name="update_check_latest">У вас последняя версия (%1$s).</string>
-    <string name="update_check_available">Доступна AARE %1$s: см. главный экран.</string>
+    <string name="update_check_available">Доступна DashDeck %1$s: см. главный экран.</string>
     <string name="update_check_failed">Не удалось связаться с GitHub. Попробуйте позже.</string>
     <string name="update_available_title">Доступно обновление — %1$s</string>
     <string name="update_available_subtitle">У вас %1$s. Нажмите, чтобы посмотреть релиз.</string>
     <string name="setup_log_save">Сохранить</string>
     <string name="setup_section_developer_log">Журнал разработчика</string>
     <string name="setup_toggle_dev_log_title">Режим разработчика</string>
-    <string name="setup_toggle_dev_log_subtitle">Записывает всё, что регистрирует AARE, в текстовые файлы в %1$s (до 50 MB). При отключении они удаляются: сначала сохраните их.</string>
+    <string name="setup_toggle_dev_log_subtitle">Записывает всё, что регистрирует DashDeck, в текстовые файлы в %1$s (до 50 MB). При отключении они удаляются: сначала сохраните их.</string>
     <string name="setup_toggle_dev_log_privacy_title">Скрывать личные данные</string>
     <string name="setup_toggle_dev_log_privacy_subtitle">Маскирует адреса, названия сетей и устройств и другие распознанные личные данные. Прочитайте файл, прежде чем делиться им.</string>
     <string name="setup_dev_log_save">Сохранить журнал разработчика</string>
@@ -738,7 +738,7 @@
     <string name="setup_toggle_verbose_log_title">Подробный журнал протокола</string>
     <string name="setup_toggle_verbose_log_subtitle">Записывать в этот журнал полную трассировку протокола головного устройства, чтобы приложить её к отчёту об ошибке. Записывается много данных; в остальных случаях оставьте выключенным.</string>
     <string name="setup_section_backup">Резервная копия настроек</string>
-    <string name="setup_backup_hint">Сохраните настройки в файл или загрузите их обратно. Доверенные головные устройства, сертификаты, данные, привязанные к телефону, и параметры, которые открывают AARE для сети или отключают проверку безопасности (сервер головного устройства, режим пассажира, звук через root…), не переносятся: задайте их вручную на каждом телефоне.</string>
+    <string name="setup_backup_hint">Сохраните настройки в файл или загрузите их обратно. Доверенные головные устройства, сертификаты, данные, привязанные к телефону, и параметры, которые открывают DashDeck для сети или отключают проверку безопасности (сервер головного устройства, режим пассажира, звук через root…), не переносятся: задайте их вручную на каждом телефоне.</string>
     <string name="setup_backup_export">Экспорт…</string>
     <string name="setup_backup_import">Импорт…</string>
     <string name="setup_backup_import_confirm_title">Заменить настройки?</string>
@@ -747,7 +747,7 @@
     <string name="setup_backup_import_done">Настройки импортированы.</string>
     <string name="setup_backup_import_done_skipped">Настройки импортированы. Пропущено (неизвестные, запрещённые или неверные): %1$d</string>
     <string name="setup_backup_import_blocked">Не импортировано в целях безопасности (включите это вручную на этом телефоне): %1$s</string>
-    <string name="setup_backup_import_failed">Этот файл нельзя импортировать: это не файл настроек AARE или он слишком большой.</string>
+    <string name="setup_backup_import_failed">Этот файл нельзя импортировать: это не файл настроек DashDeck или он слишком большой.</string>
     <string name="setup_backup_export_failed">Не удалось сохранить файл настроек.</string>
     <string name="setup_nothing_to_open">На этом телефоне нет приложения, которое может это открыть</string>
     <string name="setup_wallpaper_failed">Не удалось использовать это фото в качестве обоев</string>
@@ -775,7 +775,7 @@
     <string name="media_error_skip_limit">Достигнут лимит пропусков</string>
     <string name="media_error_setup">Завершите настройку %1$s на телефоне</string>
     <string name="media_error_end_of_playlist">Конец плейлиста</string>
-    <string name="media_error_permission">%1$s не разрешает AARE просматривать его</string>
+    <string name="media_error_permission">%1$s не разрешает DashDeck просматривать его</string>
     <string name="media_error_io">Проблема с сетью или хранилищем</string>
     <string name="media_error_not_supported">Не поддерживается %1$s</string>
     <string name="media_error_disconnected">%1$s отключён</string>
@@ -790,7 +790,7 @@
     <string name="carapp_error_no_answer">%1$s не ответил. Возможно, он принимает только Google Android Auto (см. список приложений на телефоне).</string>
     <string name="carapp_error_api_level">%1$s требует уровень API автомобиля %2$d; это головное устройство поддерживает %3$d</string>
     <string name="carapp_error_stopped">%1$s остановлен</string>
-    <string name="carapp_error_google_only">%1$s принимает только Google Android Auto. Ему нужно разрешить AARE (см. список приложений на телефоне).</string>
+    <string name="carapp_error_google_only">%1$s принимает только Google Android Auto. Ему нужно разрешить DashDeck (см. список приложений на телефоне).</string>
     <string name="carapp_error_cant_start">%1$s не удалось запустить: %2$s</string>
 
     <string name="dash_card_home">Дом</string>
@@ -800,7 +800,7 @@
     <string name="home_page_title">Действия Дома</string>
     <string name="home_page_subtitle">Кнопки и значения умного дома в автомобиле, по MQTT или HTTP</string>
     <string name="home_toggle_title">Показывать действия Дома в автомобиле</string>
-    <string name="home_toggle_subtitle">Приложение «Дом» и карточка на панели приборов. AARE подключается к вашим серверам только пока включён экран автомобиля.</string>
+    <string name="home_toggle_subtitle">Приложение «Дом» и карточка на панели приборов. DashDeck подключается к вашим серверам только пока включён экран автомобиля.</string>
     <string name="home_intro">Действия — это кнопки, которые публикуют сообщение MQTT или отправляют HTTP-запрос (открыть гараж, включить свет). Плитки показывают значение из топика MQTT или HTTP-ответа. Home Assistant работает через свой REST API, вебхук или MQTT.</string>
     <string name="home_section_connections">Подключения</string>
     <string name="home_broker_title">MQTT-брокер</string>
@@ -903,7 +903,7 @@
     <string name="home_preset_http_webhook_subtitle">Отправляет POST-запрос на адрес</string>
     <string name="home_preset_http_json">JSON-значение по HTTP</string>
     <string name="home_preset_http_json_subtitle">Плитка с одним значением из JSON-ответа, опрашиваемая периодически</string>
-    <string name="home_car_empty">Настройте действия Дома на телефоне: AARE &gt; Действия Дома.</string>
+    <string name="home_car_empty">Настройте действия Дома на телефоне: DashDeck &gt; Действия Дома.</string>
     <string name="home_confirm_question">%1$s сейчас?</string>
     <string name="home_confirm_run">Запустить</string>
     <string name="home_action_done">Готово</string>
@@ -918,37 +918,37 @@
     <string name="home_error_http_lan_off">обычный http:// отключён: включите \"Разрешить обычный http в моей домашней сети\" для HTTP-сервера</string>
     <string name="home_error_tls">сертификат сервера не является доверенным</string>
     <string name="home_error_generic">что-то пошло не так</string>
-    <string name="shizuku_setup_title">Предоставить разрешения AARE через Shizuku</string>
+    <string name="shizuku_setup_title">Предоставить разрешения DashDeck через Shizuku</string>
     <string name="shizuku_setup_subtitle">Одно нажатие предоставляет всё, что ещё не выдано, без отдельного диалога для каждого разрешения: микрофон, местоположение, контакты, журнал вызовов, календарь, телефонные звонки, устройства рядом (Bluetooth, Wi-Fi), локальная сеть, уведомления и доступ к уведомлениям</string>
     <string name="shizuku_setup_working">Предоставление…</string>
     <string name="shizuku_setup_result_title">Предоставлено через Shizuku</string>
     <string name="shizuku_setup_nothing_to_grant">Всё уже было предоставлено.</string>
     <string name="shizuku_setup_not_granted">Не предоставлено: %1$s</string>
     <string name="shizuku_setup_notification_access">Доступ к уведомлениям</string>
-    <string name="shizuku_setup_helper_failed">Вспомогательный модуль Shizuku не запустился. Убедитесь, что Shizuku работает и разрешает AARE.</string>
+    <string name="shizuku_setup_helper_failed">Вспомогательный модуль Shizuku не запустился. Убедитесь, что Shizuku работает и разрешает DashDeck.</string>
     <string name="aa_section_title">Android Auto от Google</string>
-    <string name="aa_state_enabled">Установлено и включено: когда автомобиль подключается, Android может передать его Android Auto вместо AARE или спросить, какое приложение использовать.</string>
+    <string name="aa_state_enabled">Установлено и включено: когда автомобиль подключается, Android может передать его Android Auto вместо DashDeck или спросить, какое приложение использовать.</string>
     <string name="aa_state_disabled">Отключено: Android Auto не забирает автомобиль. Его данные сохраняются.</string>
     <string name="aa_action_disable">Не позволять Android Auto забирать автомобиль</string>
     <string name="aa_action_enable">Включить Android Auto снова</string>
     <string name="aa_working">Выполняется…</string>
-    <string name="aa_needs_shizuku">Через Shizuku (работает и разрешает AARE), либо вручную в информации о приложении Android Auto.</string>
+    <string name="aa_needs_shizuku">Через Shizuku (работает и разрешает DashDeck), либо вручную в информации о приложении Android Auto.</string>
     <string name="aa_app_info">Информация о приложении Android Auto</string>
     <string name="aa_failed">Не удалось: %1$s</string>
     <string name="aa_confirm_title">Отключить Android Auto?</string>
-    <string name="aa_confirm_text">AARE отключает Android Auto от Google для этого пользователя через Shizuku (pm disable-user). Приложение перестаёт работать, исчезает из списка приложений и больше не отвечает при подключении автомобиля, так что автомобиль всегда достаётся AARE.\n\nНичего не удаляется, и его данные сохраняются. Автомобили, приложения или функции, которым нужен Android Auto от Google, не будут работать, пока вы не включите его снова этой кнопкой.</string>
+    <string name="aa_confirm_text">DashDeck отключает Android Auto от Google для этого пользователя через Shizuku (pm disable-user). Приложение перестаёт работать, исчезает из списка приложений и больше не отвечает при подключении автомобиля, так что автомобиль всегда достаётся DashDeck.\n\nНичего не удаляется, и его данные сохраняются. Автомобили, приложения или функции, которым нужен Android Auto от Google, не будут работать, пока вы не включите его снова этой кнопкой.</string>
     <string name="aa_confirm_action">Отключить</string>
 
     <string name="setup_section_companion">Беспроводное соединение одним нажатием</string>
-    <string name="setup_companion_hint">Привяжите автомобиль, к которому вы уже подключались по беспроводной сети: после этого Android запускает AARE при подключении Bluetooth этого автомобиля, даже если телефон в кармане. Android просит подтверждение один раз для каждого автомобиля.</string>
+    <string name="setup_companion_hint">Привяжите автомобиль, к которому вы уже подключались по беспроводной сети: после этого Android запускает DashDeck при подключении Bluetooth этого автомобиля, даже если телефон в кармане. Android просит подтверждение один раз для каждого автомобиля.</string>
     <string name="setup_companion_empty">Подключитесь к автомобилю по беспроводной сети один раз, затем вернитесь сюда, чтобы привязать его.</string>
     <string name="setup_companion_failed">Android не привязал автомобиль: %1$s</string>
     <string name="setup_action_associate">Привязать</string>
     <string name="setup_toggle_companion_shizuku_title">Подтверждать Wi-Fi автомобиля через Shizuku</string>
-    <string name="setup_toggle_companion_shizuku_subtitle">Для привязанных автомобилей Shizuku отвечает на вопрос Android \"подключиться к устройству\", поэтому он больше не задаётся. Сеть автомобиля остаётся собственной сетью AARE и никогда не становится интернет-подключением телефона. Требует, чтобы Shizuku работал и разрешал AARE.</string>
+    <string name="setup_toggle_companion_shizuku_subtitle">Для привязанных автомобилей Shizuku отвечает на вопрос Android \"подключиться к устройству\", поэтому он больше не задаётся. Сеть автомобиля остаётся собственной сетью DashDeck и никогда не становится интернет-подключением телефона. Требует, чтобы Shizuku работал и разрешал DashDeck.</string>
 
     <string name="setup_toggle_auto_pair_title">Автоматически сопрягать Bluetooth автомобиля</string>
-    <string name="setup_toggle_auto_pair_subtitle">Для звонков: когда автомобиль, с которым телефон не сопряжён, запрашивает сопряжение через Android Auto, AARE сопрягается с этим автомобилем через Shizuku вместо диалога Android, если код совпадает с тем, что отправил автомобиль. Никогда с любым другим устройством. Требует, чтобы Shizuku работал и разрешал AARE.</string>
+    <string name="setup_toggle_auto_pair_subtitle">Для звонков: когда автомобиль, с которым телефон не сопряжён, запрашивает сопряжение через Android Auto, DashDeck сопрягается с этим автомобилем через Shizuku вместо диалога Android, если код совпадает с тем, что отправил автомобиль. Никогда с любым другим устройством. Требует, чтобы Shizuku работал и разрешал DashDeck.</string>
 
     <string name="calibration_title">Калибровка сенсорного экрана</string>
     <string name="calibration_intro">Если касания на экране автомобиля попадают не туда, измерьте сенсорный экран этого автомобиля: задайте видимую область на телефоне, затем коснитесь 4 целей на экране автомобиля. Делайте это на стоянке.</string>
@@ -959,7 +959,7 @@
     <string name="calibration_start">Начать калибровку</string>
     <string name="calibration_reset">Вернуть значения автомобиля</string>
     <string name="calibration_forget">Забыть</string>
-    <string name="calibration_area_help">Шаг 1 из 3. На экране автомобиля жёлтая буква L отмечает каждый угол области, в которой рисует AARE. Сдвигайте каждый край, пока его L не окажется точно у края экрана и не будет видна полностью.</string>
+    <string name="calibration_area_help">Шаг 1 из 3. На экране автомобиля жёлтая буква L отмечает каждый угол области, в которой рисует DashDeck. Сдвигайте каждый край, пока его L не окажется точно у края экрана и не будет видна полностью.</string>
     <string name="calibration_area_value">%1$s: %2$d пикс.</string>
     <string name="calibration_edge_left">Слева</string>
     <string name="calibration_edge_top">Сверху</string>

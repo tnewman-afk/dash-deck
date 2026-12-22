@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AARE</string>
-    <string name="mirror_touch_description">Telefon ekranını arabadan kullanmanızı sağlar: AARE, araç ekranında yapılan dokunuşları telefonda tekrarlar ve hangi uygulamanın önde olduğunu denetler; böylece telefon ekranı, bir navigasyon uygulaması göstermedikçe sürüş sırasında duraklatılmış kalır. AARE başka hiçbir şeyi okumaz.</string>
+    <string name="app_name">DashDeck</string>
+    <string name="mirror_touch_description">Telefon ekranını arabadan kullanmanızı sağlar: DashDeck, araç ekranında yapılan dokunuşları telefonda tekrarlar ve hangi uygulamanın önde olduğunu denetler; böylece telefon ekranı, bir navigasyon uygulaması göstermedikçe sürüş sırasında duraklatılmış kalır. DashDeck başka hiçbir şeyi okumaz.</string>
     <string name="mirror_locked_placeholder">Telefon kilitliyken telefon ekranı duraklatılır. Göstermek için telefonun kilidini açın.</string>
-    <string name="mirror_driving_no_accessibility">Telefon ekranı sürüş sırasında duraklatılır. Sürüş sırasında navigasyon uygulamalarını göstermek için telefonun erişilebilirlik ayarlarında AARE\'yi açın: Bu, AARE\'ye hangi uygulamanın açık olduğunu bildirir.</string>
+    <string name="mirror_driving_no_accessibility">Telefon ekranı sürüş sırasında duraklatılır. Sürüş sırasında navigasyon uygulamalarını göstermek için telefonun erişilebilirlik ayarlarında DashDeck\'yi açın: Bu, DashDeck\'ye hangi uygulamanın açık olduğunu bildirir.</string>
     <string name="mirror_driving_nav_only">Telefon ekranı sürüş sırasında duraklatılır. Yalnızca navigasyon uygulamaları gösterilir.</string>
-    <string name="mirror_need_screen_capture">Telefon ekranı için Android\'in ekran kaydı izni gerekir. Telefonda AARE\'nin Araç sesi ayarlarını açın, Ekran kaydı izni\'ne dokunun ve Tüm ekran\'ı seçin.</string>
-    <string name="mirror_capture_failed">Android, telefon ekranının paylaşılmasını reddetti. Telefonda AARE\'nin Araç sesi ayarlarında Ekran kaydı izni\'ne yeniden dokunun ve Tüm ekran\'ı seçin.</string>
-    <string name="mirror_need_accessibility">Telefonu arabadan kullanmak için telefonun erişilebilirlik ayarlarında AARE\'yi açın.</string>
+    <string name="mirror_need_screen_capture">Telefon ekranı için Android\'in ekran kaydı izni gerekir. Telefonda DashDeck\'nin Araç sesi ayarlarını açın, Ekran kaydı izni\'ne dokunun ve Tüm ekran\'ı seçin.</string>
+    <string name="mirror_capture_failed">Android, telefon ekranının paylaşılmasını reddetti. Telefonda DashDeck\'nin Araç sesi ayarlarında Ekran kaydı izni\'ne yeniden dokunun ve Tüm ekran\'ı seçin.</string>
+    <string name="mirror_need_accessibility">Telefonu arabadan kullanmak için telefonun erişilebilirlik ayarlarında DashDeck\'yi açın.</string>
 
     <!-- common: shared across screens -->
     <string name="common_back">Geri</string>
@@ -38,7 +38,7 @@
     <string name="setup_page_car_data_title">Araç verileri</string>
     <string name="setup_page_car_data_subtitle">Araçtan canlı hız, vites ve sensör verileri</string>
     <string name="setup_page_about_title">Hakkında</string>
-    <string name="setup_page_about_subtitle">AARE nedir, proje bağlantıları ve geliştirmeye yardım edenler</string>
+    <string name="setup_page_about_subtitle">DashDeck nedir, proje bağlantıları ve geliştirmeye yardım edenler</string>
 
     <!-- car_data: the read-only car sensor viewer -->
     <string name="car_data_not_connected">Verilerini görmek için bir araca bağlanın.</string>
@@ -95,7 +95,7 @@
     <string name="car_data_show_in_car_title">Araç ekranında göster</string>
     <string name="car_data_show_in_car_subtitle">Bu canlı veriler için araca bir teşhis uygulaması ekleyin</string>
     <string name="obd_adapter_title">OBD2 adaptörünü oku</string>
-    <string name="obd_adapter_subtitle">Bluetooth ile eşleştirilmiş bir ELM327 adaptörü, araç bağlıyken okunur: aracın AARE\'ye göndermediği motor verileri. Salt okunur: AARE araca asla veri yazmaz.</string>
+    <string name="obd_adapter_subtitle">Bluetooth ile eşleştirilmiş bir ELM327 adaptörü, araç bağlıyken okunur: aracın DashDeck\'ye göndermediği motor verileri. Salt okunur: DashDeck araca asla veri yazmaz.</string>
     <string name="obd_adapter_pick">Adaptör</string>
     <string name="obd_adapter_auto">Otomatik: bir adaptör gibi adlandırılmış eşleşmiş cihaz (OBD, ELM327, V-LINK…)</string>
     <string name="obd_simulated_title">Sahte OBD2 adaptörü (hata ayıklama)</string>
@@ -118,8 +118,8 @@
     <string name="obd_ethanol">Etanol</string>
 
     <!-- about: the About page -->
-    <string name="about_section_what_title">AARE nedir</string>
-    <string name="about_text">AARE, Android Auto\'nun telefon tarafının açık kaynaklı bir yeniden uygulamasıdır: Android Auto yansıtma protokolünü doğrudan aracın multimedya ünitesiyle konuşur, araç ekranını kendisi çizer ve Google Play Hizmetleri gerektirmeden navigasyon, medya ve mesajlaşma uygulamalarını çalıştırır.</string>
+    <string name="about_section_what_title">DashDeck nedir</string>
+    <string name="about_text">DashDeck, Android Auto\'nun telefon tarafının açık kaynaklı bir yeniden uygulamasıdır: Android Auto yansıtma protokolünü doğrudan aracın multimedya ünitesiyle konuşur, araç ekranını kendisi çizer ve Google Play Hizmetleri gerektirmeden navigasyon, medya ve mesajlaşma uygulamalarını çalıştırır.</string>
     <string name="about_section_links_title">Proje</string>
     <string name="about_link_repository">Depo</string>
     <string name="about_link_issues">Sorunlar</string>
@@ -141,7 +141,7 @@
     <string name="vehicles_import">Dosya içe aktar…</string>
     <string name="vehicles_template">Şablon yaz</string>
     <string name="vehicles_builtin_fixes_title">Yerleşik araç düzeltmeleri</string>
-    <string name="vehicles_builtin_fixes_subtitle">AARE\'nin belirli multimedya üniteleri için sunduğu düzeltmeler: sorun çıkan yerlerde kablosuzu kapatma, video boyutu, navigasyon sesi, elektrikli araçlar, ekran piksel şekli, Çıkış etiketi. Kapalı: her araç eskisi gibi çalışır. Bir vehicles.json kuralı bunları tek bir araç için açabilir (builtInFixes).</string>
+    <string name="vehicles_builtin_fixes_subtitle">DashDeck\'nin belirli multimedya üniteleri için sunduğu düzeltmeler: sorun çıkan yerlerde kablosuzu kapatma, video boyutu, navigasyon sesi, elektrikli araçlar, ekran piksel şekli, Çıkış etiketi. Kapalı: her araç eskisi gibi çalışır. Bir vehicles.json kuralı bunları tek bir araç için açabilir (builtInFixes).</string>
 
     <!-- quirks: per-car Automatic/On/Off overrides for vehicles.json quirks, for the head unit last connected -->
     <string name="quirks_section_title">Araç özellikleri</string>
@@ -159,9 +159,9 @@
     <string name="quirks_single_channel_capture_title">Tek kanallı navigasyon sesi</string>
     <string name="quirks_single_channel_capture_subtitle">Açık: navigasyon sesini müzik kanalından gönderir ve yönlendirme kanalını kullanmaz. Kapalı: yönlendirme kanalını normal şekilde kullanır.</string>
     <string name="quirks_wifi_media_silence_title">Wi-Fi müzik başlangıç sessizliği</string>
-    <string name="quirks_wifi_media_silence_subtitle">Açık: Wi-Fi üzerinden müzik akışı başlamadan önce vehicles.json\'daki sessiz iletileri (veya AARE\'nin varsayılanını) gönderir. Kapalı: hiçbirini göndermez.</string>
+    <string name="quirks_wifi_media_silence_subtitle">Açık: Wi-Fi üzerinden müzik akışı başlamadan önce vehicles.json\'daki sessiz iletileri (veya DashDeck\'nin varsayılanını) gönderir. Kapalı: hiçbirini göndermez.</string>
     <string name="quirks_wifi_guidance_silence_title">Wi-Fi yönlendirme başlangıç sessizliği</string>
-    <string name="quirks_wifi_guidance_silence_subtitle">Açık: Wi-Fi üzerinden navigasyon sesi akışı başlamadan önce vehicles.json\'daki sessiz iletileri (veya AARE\'nin varsayılanını) gönderir. Kapalı: hiçbirini göndermez.</string>
+    <string name="quirks_wifi_guidance_silence_subtitle">Açık: Wi-Fi üzerinden navigasyon sesi akışı başlamadan önce vehicles.json\'daki sessiz iletileri (veya DashDeck\'nin varsayılanını) gönderir. Kapalı: hiçbirini göndermez.</string>
     <string name="quirks_media_on_gain_transient_title">Navigasyon uyarıları sırasında müzik</string>
     <string name="quirks_media_on_gain_transient_subtitle">Açık: araç bir navigasyon uyarısının isteğine GAIN_TRANSIENT ile yanıt verdiğinde müzik çalmaya devam eder. Kapalı: o sırada yalnızca navigasyon sesi çalar. Müziğin kendi isteğine verilen veya aracın kendiliğinden gönderdiği bir GAIN_TRANSIENT her zaman müziğin çalmasına izin verir.</string>
     <string name="quirks_pause_on_guidance_only_title">Yalnızca yönlendirme verildiğinde müziği duraklat</string>
@@ -171,19 +171,19 @@
     <string name="quirks_wireless_allow">İzin ver</string>
     <string name="quirks_wireless_block">Engelle</string>
     <string name="ble_knob_title">Bluetooth döner düğme</string>
-    <string name="ble_knob_hint">Döner düğmesi olmayan bir araç ekranı için kendi düğmeniz: AARE düğme protokolünü (docs/ble-knob.md) çalıştıran bir ESP32 veya benzeri. Dönüşleri ve düğmeleri bir aracın döner düğmesi gibi çalışır. AARE yansıtma sırasında ona bağlanır. Android 11 ve öncesinde onu bulmak için konumun açık olması gerekir.</string>
+    <string name="ble_knob_hint">Döner düğmesi olmayan bir araç ekranı için kendi düğmeniz: DashDeck düğme protokolünü (docs/ble-knob.md) çalıştıran bir ESP32 veya benzeri. Dönüşleri ve düğmeleri bir aracın döner düğmesi gibi çalışır. DashDeck yansıtma sırasında ona bağlanır. Android 11 ve öncesinde onu bulmak için konumun açık olması gerekir.</string>
     <string name="ble_knob_scan">Düğme bul</string>
     <string name="ble_knob_scanning">Düğmeler aranıyor…</string>
     <string name="ble_knob_picked">Düğme: %1$s (%2$s)</string>
     <string name="ble_knob_connected">Bağlı</string>
-    <string name="ble_knob_not_connected">Bağlı değil: AARE yansıtma sırasında ona bağlanır</string>
+    <string name="ble_knob_not_connected">Bağlı değil: DashDeck yansıtma sırasında ona bağlanır</string>
     <string name="ble_knob_forget">Düğmeyi unut</string>
     <string name="ble_knob_buttons_hint">Bir kez bastıktan sonra düğmeleri Gelişmiş → Araç düğmeleri altında listelenir; her birine bir işlem atayabilirsiniz.</string>
     <string name="ble_knob_none_found">Düğme bulunamadı. Açık ve yakında mı?</string>
     <string name="ble_knob_scan_failed">Düğmeler aranamadı: Bluetooth iznini ve Bluetooth\'un (Android 11 ve öncesinde konumun da) açık olduğunu kontrol edin.</string>
     <string name="ble_knob_pairing">Eşleniyor…</string>
     <string name="ble_knob_pair_failed">Düğmeyle eşlenemedi. Tekrar deneyin ve Android\'in eşleme isteğini kabul edin.</string>
-    <string name="ble_knob_not_bonded">Eşlenmedi: AARE yalnızca eşlenmiş bir düğmenin tuşlarını alır.</string>
+    <string name="ble_knob_not_bonded">Eşlenmedi: DashDeck yalnızca eşlenmiş bir düğmenin tuşlarını alır.</string>
     <string name="ble_knob_pair">Eşle</string>
     <string name="quirks_force_electric_title">Elektrikli olarak zorla</string>
     <string name="quirks_force_electric_subtitle">Açık: araç yakıt türü bildirmese veya bilinmeyen bir tür bildirse bile uygulamalara aracın elektrikli olduğunu söyler. Kapalı: aracın bildirdiği kullanılır.</string>
@@ -212,27 +212,27 @@
     <string name="setup_check_audio_subtitle">Telefonun sesinin araca ulaşmasını sağlayın</string>
     <string name="setup_action_set_up">Kur</string>
     <string name="setup_old_android_title">Eski bir Android sürümünde çalışıyor</string>
-    <string name="setup_old_android_message">AARE, Android 7\'de de çalışır, ancak daha iyi desteklenen temel sürüm Android 8\'dir. Android 7\'de bağlantı bildirimleri kendi kanallarına konamaz; bu nedenle sistem ayarlarında AARE\'nin diğer bildirimlerinden ayrı olarak sessize alınamaz. Diğer her şey aynı şekilde çalışır veya otomatik olarak daha eski bir yönteme geçer.</string>
+    <string name="setup_old_android_message">DashDeck, Android 7\'de de çalışır, ancak daha iyi desteklenen temel sürüm Android 8\'dir. Android 7\'de bağlantı bildirimleri kendi kanallarına konamaz; bu nedenle sistem ayarlarında DashDeck\'nin diğer bildirimlerinden ayrı olarak sessize alınamaz. Diğer her şey aynı şekilde çalışır veya otomatik olarak daha eski bir yönteme geçer.</string>
     <string name="setup_old_android_dont_show_again">Tekrar gösterme</string>
-    <string name="shizuku_setup_title">AARE\'nin izinlerini Shizuku ile verin</string>
+    <string name="shizuku_setup_title">DashDeck\'nin izinlerini Shizuku ile verin</string>
     <string name="shizuku_setup_subtitle">Tek dokunuşla, her iznin kendi iletişim kutusu olmadan eksik olanlar verilir: mikrofon, konum, kişiler, arama kaydı, takvim, telefon aramaları, yakındaki cihazlar (Bluetooth, Wi-Fi), yerel ağ, bildirimler ve bildirim erişimi</string>
     <string name="shizuku_setup_working">Veriliyor…</string>
     <string name="shizuku_setup_result_title">Shizuku ile verildi</string>
     <string name="shizuku_setup_nothing_to_grant">Her şey zaten verilmişti.</string>
     <string name="shizuku_setup_not_granted">Verilmedi: %1$s</string>
     <string name="shizuku_setup_notification_access">Bildirim erişimi</string>
-    <string name="shizuku_setup_helper_failed">Shizuku\'nun yardımcısı başlamadı. Shizuku\'nun çalıştığını ve AARE\'ye izin verdiğini kontrol edin.</string>
+    <string name="shizuku_setup_helper_failed">Shizuku\'nun yardımcısı başlamadı. Shizuku\'nun çalıştığını ve DashDeck\'ye izin verdiğini kontrol edin.</string>
     <string name="aa_section_title">Google\'ın Android Auto\'su</string>
-    <string name="aa_state_enabled">Yüklü ve etkin: bir araç bağlandığında Android onu AARE yerine Android Auto\'ya verebilir veya hangi uygulamanın kullanılacağını sorabilir.</string>
+    <string name="aa_state_enabled">Yüklü ve etkin: bir araç bağlandığında Android onu DashDeck yerine Android Auto\'ya verebilir veya hangi uygulamanın kullanılacağını sorabilir.</string>
     <string name="aa_state_disabled">Devre dışı: Android Auto aracı devralmaz. Verileri korunur.</string>
     <string name="aa_action_disable">Android Auto\'nun aracı devralmasını durdur</string>
     <string name="aa_action_enable">Android Auto\'yu yeniden etkinleştir</string>
     <string name="aa_working">Çalışıyor…</string>
-    <string name="aa_needs_shizuku">Shizuku üzerinden (çalışıyor ve AARE\'ye izinli) veya Android Auto\'nun uygulama bilgilerinden elle.</string>
+    <string name="aa_needs_shizuku">Shizuku üzerinden (çalışıyor ve DashDeck\'ye izinli) veya Android Auto\'nun uygulama bilgilerinden elle.</string>
     <string name="aa_app_info">Android Auto uygulama bilgileri</string>
     <string name="aa_failed">Olmadı: %1$s</string>
     <string name="aa_confirm_title">Android Auto devre dışı bırakılsın mı?</string>
-    <string name="aa_confirm_text">AARE, Google\'ın Android Auto\'sunu bu kullanıcı için Shizuku ile devre dışı bırakır (pm disable-user). Çalışmayı bırakır, uygulama listesinden kaybolur ve bir araç bağlandığında yanıt vermez; böylece araç her zaman AARE\'ye gelir.\n\nHiçbir şey kaldırılmaz ve verileri kalır. Google\'ın Android Auto\'suna ihtiyaç duyan araçlar, uygulamalar veya özellikler, buradaki düğmeyle yeniden etkinleştirene kadar çalışmaz.</string>
+    <string name="aa_confirm_text">DashDeck, Google\'ın Android Auto\'sunu bu kullanıcı için Shizuku ile devre dışı bırakır (pm disable-user). Çalışmayı bırakır, uygulama listesinden kaybolur ve bir araç bağlandığında yanıt vermez; böylece araç her zaman DashDeck\'ye gelir.\n\nHiçbir şey kaldırılmaz ve verileri kalır. Google\'ın Android Auto\'suna ihtiyaç duyan araçlar, uygulamalar veya özellikler, buradaki düğmeyle yeniden etkinleştirene kadar çalışmaz.</string>
     <string name="aa_confirm_action">Devre dışı bırak</string>
     <string name="setup_section_connecting">Bağlanma</string>
     <string name="setup_toggle_wireless_title">Kablosuz</string>
@@ -244,12 +244,12 @@
     <string name="setup_hint_wireless_compat">Yerleşik multimedya üniteleri ve sonradan takılan kablosuz adaptörler (aracın USB girişine takılan) telefonun farklı sırayla yanıt vermesini bekler. Otomatik, standart sırayı veya adaptörle en son bağlanan araç için adaptör sırasını kullanır. Kablosuz adaptörünüz bağlanmıyorsa Adaptör\'ü seçin; Yerleşik, her araç için standart sıraya döner.</string>
 
     <string name="setup_section_companion">Tek dokunuşla kablosuz</string>
-    <string name="setup_companion_hint">Daha önce kablosuz bağlandığınız bir aracı ilişkilendirin: Android, telefon cebinizdeyken bile o aracın Bluetooth\'u bağlandığında AARE\'yi başlatır. Android, her araç için bir kez onay ister.</string>
+    <string name="setup_companion_hint">Daha önce kablosuz bağlandığınız bir aracı ilişkilendirin: Android, telefon cebinizdeyken bile o aracın Bluetooth\'u bağlandığında DashDeck\'yi başlatır. Android, her araç için bir kez onay ister.</string>
     <string name="setup_companion_empty">Bir araca bir kez kablosuz bağlanın, ardından ilişkilendirmek için buraya dönün.</string>
     <string name="setup_companion_failed">Android aracı ilişkilendirmedi: %1$s</string>
     <string name="setup_action_associate">İlişkilendir</string>
     <string name="setup_toggle_companion_shizuku_title">Aracın Wi-Fi\'sini Shizuku ile onayla</string>
-    <string name="setup_toggle_companion_shizuku_subtitle">İlişkilendirilmiş araçlar için Shizuku, Android\'in \"cihaza bağlan\" sorusunu yanıtlar; böylece tekrar sorulmaz. Aracın ağı AARE\'ye özel kalır, hiçbir zaman telefonun internet bağlantısı olmaz. Shizuku\'nun çalışması ve AARE\'ye izin vermesi gerekir.</string>
+    <string name="setup_toggle_companion_shizuku_subtitle">İlişkilendirilmiş araçlar için Shizuku, Android\'in \"cihaza bağlan\" sorusunu yanıtlar; böylece tekrar sorulmaz. Aracın ağı DashDeck\'ye özel kalır, hiçbir zaman telefonun internet bağlantısı olmaz. Shizuku\'nun çalışması ve DashDeck\'ye izin vermesi gerekir.</string>
     <string name="setup_toggle_resume_music_title">Müziği sürdür</string>
     <string name="setup_toggle_resume_music_subtitle">Araç bağlandığında son kullanılan müzik uygulamasını çalmaya başlatın</string>
     <string name="setup_toggle_pause_while_recording_title">Bir uygulama kayıt yaparken duraklat</string>
@@ -259,7 +259,7 @@
     <string name="setup_toggle_resume_after_call_title">Aramadan sonra müzik geri gelsin</string>
     <string name="setup_toggle_resume_after_call_subtitle">Telefondaki bir aramadan veya dinleyen bir asistandan sonra araçtan sesi yeniden ister ve duraklatılanı çalmaya devam eder. Aramanın sesini istenene kadar tutan araçlar için. Android 12 ve üzeri. Bir sonraki bağlantıda etkinleşir.</string>
     <string name="setup_toggle_auto_pair_title">Aracın Bluetooth\'unu otomatik eşleştir</string>
-    <string name="setup_toggle_auto_pair_subtitle">Aramalar için: telefonun eşleşmediği bir araç Android Auto üzerinden eşleşme istediğinde, kod aracın gönderdiğiyle eşleşiyorsa Android\'in iletişim kutusu yerine Shizuku ile o araçla eşleşir. Başka hiçbir cihazla asla. Shizuku\'nun çalışması ve AARE\'ye izin vermesi gerekir.</string>
+    <string name="setup_toggle_auto_pair_subtitle">Aramalar için: telefonun eşleşmediği bir araç Android Auto üzerinden eşleşme istediğinde, kod aracın gönderdiğiyle eşleşiyorsa Android\'in iletişim kutusu yerine Shizuku ile o araçla eşleşir. Başka hiçbir cihazla asla. Shizuku\'nun çalışması ve DashDeck\'ye izin vermesi gerekir.</string>
     <string name="setup_bt_address_label">Telefonun Bluetooth adresi (isteğe bağlı)</string>
     <string name="setup_bt_address_hint">Bazı multimedya üniteleri hangi telefonun bağlı olduğunu öğrenene kadar siyah ekran gösterir. Ayarlar &gt; Telefon hakkında &gt; Durum bölümünde bulabilirsiniz. Aracınız zaten çalışıyorsa boş bırakın.</string>
     <string name="setup_section_updates">Güncellemeler</string>
@@ -268,7 +268,7 @@
     <string name="update_check_now">Şimdi denetle</string>
     <string name="update_checking">Denetleniyor…</string>
     <string name="update_check_latest">En son sürümü kullanıyorsunuz (%1$s).</string>
-    <string name="update_check_available">AARE %1$s mevcut: ana ekrana bakın.</string>
+    <string name="update_check_available">DashDeck %1$s mevcut: ana ekrana bakın.</string>
     <string name="update_check_failed">GitHub\'a ulaşılamadı. Daha sonra tekrar deneyin.</string>
     <string name="update_available_title">Güncelleme mevcut — %1$s</string>
     <string name="update_available_subtitle">Sürümünüz %1$s. Sürümü görmek için dokunun.</string>
@@ -280,11 +280,11 @@
     <string name="setup_toggle_location_off_title">Bağlantı kesilince konumu kapat</string>
     <string name="setup_toggle_location_off_subtitle">Araç artık bağlı olmadığında telefonun konumunu kapatır. Shizuku veya root ile.</string>
     <string name="setup_toggle_location_off_always_title">Daha önce açıksa da</string>
-    <string name="setup_toggle_location_off_always_subtitle">Araç bağlandığında konum zaten açık olsa bile kapatır. Aksi halde yalnızca AARE\'nin açtığı konum kapatılır.</string>
-    <string name="setup_check_mock_location_title">AARE\'nin konumu ayarlamasına izin ver</string>
-    <string name="setup_check_mock_location_subtitle">Geliştirici seçenekleri &gt; Sahte konum uygulamasını seç &gt; AARE</string>
+    <string name="setup_toggle_location_off_always_subtitle">Araç bağlandığında konum zaten açık olsa bile kapatır. Aksi halde yalnızca DashDeck\'nin açtığı konum kapatılır.</string>
+    <string name="setup_check_mock_location_title">DashDeck\'nin konumu ayarlamasına izin ver</string>
+    <string name="setup_check_mock_location_subtitle">Geliştirici seçenekleri &gt; Sahte konum uygulamasını seç &gt; DashDeck</string>
     <string name="setup_check_background_location_title">Telefon kilitliyken navigasyon</string>
-    <string name="setup_check_background_location_subtitle">İsteğe bağlı. AARE kendiliğinden başladığında (aracın Bluetooth\'u), navigasyon uygulamaları telefon kilitliyken konumu korur. İzinler &gt; Konum &gt; Her zaman izin ver</string>
+    <string name="setup_check_background_location_subtitle">İsteğe bağlı. DashDeck kendiliğinden başladığında (aracın Bluetooth\'u), navigasyon uygulamaları telefon kilitliyken konumu korur. İzinler &gt; Konum &gt; Her zaman izin ver</string>
     <string name="setup_section_video">Video</string>
     <string name="setup_toggle_60fps_title">60 fps tercih et</string>
     <string name="setup_toggle_60fps_subtitle">Araç destekliyorsa daha akıcı</string>
@@ -293,13 +293,13 @@
     <string name="setup_toggle_force_h264_title">H.264 videoyu zorla</string>
     <string name="setup_toggle_constant_bitrate_title">Sabit bit hızlı video</string>
     <string name="setup_toggle_constant_bitrate_subtitle">Her karenin boyutunu yaklaşık aynı tutar. Telefon ekranı veya bir video gibi tüm görüntü değiştiğinde araç bağlantıyı koparıyorsa açın. Yoğun görüntüler biraz yumuşar. Bir sonraki bağlantıdan itibaren etkinleşir.</string>
-    <string name="setup_toggle_force_h264_subtitle">AARE varsayılan olarak araç ile telefonun ortak kullandığı en iyi codec\'i (H.265…) kullanır. Aracın görüntüsü bozuksa açın.</string>
+    <string name="setup_toggle_force_h264_subtitle">DashDeck varsayılan olarak araç ile telefonun ortak kullandığı en iyi codec\'i (H.265…) kullanır. Aracın görüntüsü bozuksa açın.</string>
     <string name="setup_section_your_cars">Araçlarınız</string>
     <string name="setup_cars_empty">Araçlar ilk bağlantıdan sonra burada görünür.</string>
     <string name="setup_car_last_connected">Son bağlantı: %1$s</string>
     <string name="setup_action_forget">Unut</string>
     <string name="setup_forget_car_title">%1$s unutulsun mu?</string>
-    <string name="setup_forget_car_body">AARE\'nin multimedya ünitesi hakkında hatırladıkları da silinir. Araç bir sonraki bağlanışında burada yeniden görünür.</string>
+    <string name="setup_forget_car_body">DashDeck\'nin multimedya ünitesi hakkında hatırladıkları da silinir. Araç bir sonraki bağlanışında burada yeniden görünür.</string>
     <string name="setup_section_trusted_head_units">Güvenilen multimedya üniteleri</string>
     <string name="setup_trusted_head_units_hint">Eşleşmiş bir kablosuz araca ilk bağlantıda güvenilir; yeni bir USB veya geliştirici multimedya ünitesine ise yalnızca Güven\'e dokunduktan sonra (bildiriminde veya ana ekranda). Yalnızca şu anda bağlı olduğunuz bir multimedya ünitesine güvenin. Bir multimedya ünitesi daha sonra farklı bir sertifika gösterirse tekrar sorulursunuz: yalnızca yazılımı güncellendiyse güvenin.</string>
     <string name="setup_trusted_head_units_empty">Henüz yok.</string>
@@ -408,9 +408,9 @@
     <string name="setup_app_kind_media">Müzik, podcast, radyo</string>
     <string name="setup_app_group_messaging">Mesajlaşma</string>
     <string name="setup_app_kind_messaging">Bildirimlerinden mesajlar</string>
-    <string name="setup_app_group_aare">AARE</string>
-    <string name="setup_app_builtin_subtitle">AARE\'ye yerleşiktir. Gizlenirse yalnızca uygulama ızgarasından kalkar: aramalar ve zil çalışmaya devam eder.</string>
-    <string name="setup_section_unsupported_apps">AARE\'nin gösteremediği Android Auto uygulamaları</string>
+    <string name="setup_app_group_aare">DashDeck</string>
+    <string name="setup_app_builtin_subtitle">DashDeck\'ye yerleşiktir. Gizlenirse yalnızca uygulama ızgarasından kalkar: aramalar ve zil çalışmaya devam eder.</string>
+    <string name="setup_section_unsupported_apps">DashDeck\'nin gösteremediği Android Auto uygulamaları</string>
     <string name="setup_hint_allowlist">Google\'ın araç kütüphanesinin son sürümleriyle yapılan uygulamalar yalnızca izin listesindeki ana bilgisayarları kabul eder; README\'ye bakın.</string>
     <string name="setup_app_entry_phone">Telefon</string>
     <string name="setup_app_entry_settings">Ayarlar</string>
@@ -426,7 +426,7 @@
     <string name="setup_rail_spacing_reset">Standart</string>
     <string name="setup_section_connection_log">Bağlantı günlüğü</string>
     <string name="setup_section_car_buttons">Araç düğmeleri</string>
-    <string name="setup_car_buttons_hint">AARE\'nin bu araçtan gördüğü tuşlar. Her birinin ne yapacağını seçin; \"Varsayılan\" olarak bırakılan tuş normal davranışını korur.</string>
+    <string name="setup_car_buttons_hint">DashDeck\'nin bu araçtan gördüğü tuşlar. Her birinin ne yapacağını seçin; \"Varsayılan\" olarak bırakılan tuş normal davranışını korur.</string>
     <string name="setup_car_buttons_empty">Henüz düğme görülmedi. Bir araca bağlanıp birine basın.</string>
     <string name="setup_car_button_default">Varsayılan</string>
     <string name="setup_car_action_home">Ana ekran</string>
@@ -464,7 +464,7 @@
     <string name="setup_log_save">Kaydet</string>
     <string name="setup_section_developer_log">Geliştirici günlüğü</string>
     <string name="setup_toggle_dev_log_title">Geliştirici modu</string>
-    <string name="setup_toggle_dev_log_subtitle">AARE\'nin günlüğe yazdığı her şeyi %1$s içindeki metin dosyalarına yazar (en fazla 50 MB). Kapatmak bunları siler: önce kaydedin.</string>
+    <string name="setup_toggle_dev_log_subtitle">DashDeck\'nin günlüğe yazdığı her şeyi %1$s içindeki metin dosyalarına yazar (en fazla 50 MB). Kapatmak bunları siler: önce kaydedin.</string>
     <string name="setup_toggle_dev_log_privacy_title">Kişisel verileri gizle</string>
     <string name="setup_toggle_dev_log_privacy_subtitle">Adresleri, ağ ve cihaz adlarını ve tanıdığı diğer kişisel verileri maskeler. Dosyayı paylaşmadan önce okuyun.</string>
     <string name="setup_dev_log_save">Geliştirici günlüğünü kaydet</string>
@@ -472,7 +472,7 @@
     <string name="setup_toggle_verbose_log_title">Ayrıntılı protokol günlüğü</string>
     <string name="setup_toggle_verbose_log_subtitle">Multimedya ünitesi protokolünün tam izini bu günlüğe kaydeder; hata raporuna eklemek için. Çok fazla kayıt tutar; aksi halde kapalı bırakın.</string>
     <string name="setup_section_backup">Ayar yedeği</string>
-    <string name="setup_backup_hint">Ayarlarınızı bir dosyaya kaydedin veya bir dosyadan geri yükleyin. Güvenilen multimedya üniteleri, sertifikalar, telefona özgü durum ve AARE\'yi ağa açan ya da bir güvenlik denetimini kaldıran seçenekler (multimedya ünitesi sunucusu, yolcu modu, root ses…) dışarıda bırakılır: bunları her telefonda elle ayarlayın.</string>
+    <string name="setup_backup_hint">Ayarlarınızı bir dosyaya kaydedin veya bir dosyadan geri yükleyin. Güvenilen multimedya üniteleri, sertifikalar, telefona özgü durum ve DashDeck\'yi ağa açan ya da bir güvenlik denetimini kaldıran seçenekler (multimedya ünitesi sunucusu, yolcu modu, root ses…) dışarıda bırakılır: bunları her telefonda elle ayarlayın.</string>
     <string name="setup_backup_export">Dışa aktar…</string>
     <string name="setup_backup_import">İçe aktar…</string>
     <string name="setup_backup_import_confirm_title">Ayarlarınız değiştirilsin mi?</string>
@@ -481,9 +481,9 @@
     <string name="setup_backup_import_done">Ayarlar içe aktarıldı.</string>
     <string name="setup_backup_import_done_skipped">Ayarlar içe aktarıldı. Bilinmeyen, engellenmiş veya geçersiz olduğu için dışarıda bırakılan: %1$d</string>
     <string name="setup_backup_import_blocked">Güvenlik nedeniyle içe aktarılmadı (bunları bu telefonda elle açın): %1$s</string>
-    <string name="setup_backup_import_failed">Bu dosya içe aktarılamıyor: bir AARE ayar dosyası değil veya çok büyük.</string>
+    <string name="setup_backup_import_failed">Bu dosya içe aktarılamıyor: bir DashDeck ayar dosyası değil veya çok büyük.</string>
     <string name="setup_backup_export_failed">Ayar dosyası kaydedilemedi.</string>
-    <string name="setup_about_text">AARE %1$s · GPL-3.0-or-later · Google ile bağlantılı değildir. Android Auto, Google LLC\'nin ticari markasıdır.</string>
+    <string name="setup_about_text">DashDeck %1$s · GPL-3.0-or-later · Google ile bağlantılı değildir. Android Auto, Google LLC\'nin ticari markasıdır.</string>
     <string name="setup_choice_style">Stil</string>
     <string name="setup_choice_theme">Tema</string>
     <string name="setup_choice_layout">Düzen</string>
@@ -514,16 +514,16 @@
 
     <!-- cert: certificate management -->
     <string name="cert_section_title">Telefon sertifikaları</string>
-    <string name="cert_hint">Multimedya üniteleri telefonun sertifikasını denetler. Açık kaynaklı multimedya üniteleri oluşturulan sertifikayı kabul eder; Google\'ın multimedya ünitesi yazılımını kullanan araçlar yalnızca Google tarafından verilmiş bir sertifikayı kabul eder ve AARE bunu içeremez. Kullanma hakkınız olan bir sertifikayı içe aktarabilir (PEM sertifikası + PKCS#8 anahtarı veya PKCS#12) ya da en son Android Auto uygulamasındakini indirebilirsiniz (github.com/iscle/android-auto-certificates adresinden).</string>
+    <string name="cert_hint">Multimedya üniteleri telefonun sertifikasını denetler. Açık kaynaklı multimedya üniteleri oluşturulan sertifikayı kabul eder; Google\'ın multimedya ünitesi yazılımını kullanan araçlar yalnızca Google tarafından verilmiş bir sertifikayı kabul eder ve DashDeck bunu içeremez. Kullanma hakkınız olan bir sertifikayı içe aktarabilir (PEM sertifikası + PKCS#8 anahtarı veya PKCS#12) ya da en son Android Auto uygulamasındakini indirebilirsiniz (github.com/iscle/android-auto-certificates adresinden).</string>
     <string name="cert_entry_subtitle">%1$s · %2$s tarihine kadar</string>
     <string name="cert_action_remove">Kaldır</string>
     <string name="cert_action_import">Sertifikayı içe aktar…</string>
     <string name="cert_action_download">Sertifikayı indir</string>
     <string name="cert_auto_update_title">İndirilen sertifikayı otomatik güncelle</string>
-    <string name="cert_auto_update_subtitle">Günde bir kez, bağlıyken asla, AARE aynı depodan daha yeni bir sertifika ister ve onu kullanır. Her iki durumda da AARE, Google\'ın sertifikasının süresi dolmadan iki hafta önce uyarır.</string>
+    <string name="cert_auto_update_subtitle">Günde bir kez, bağlıyken asla, DashDeck aynı depodan daha yeni bir sertifika ister ve onu kullanır. Her iki durumda da DashDeck, Google\'ın sertifikasının süresi dolmadan iki hafta önce uyarır.</string>
     <string name="cert_expiring_banner_title">Google\'ın sertifikasının süresi %1$s tarihinde doluyor</string>
     <string name="cert_expired_banner_title">Google\'ın sertifikasının süresi %1$s tarihinde doldu</string>
-    <string name="cert_expiry_banner_subtitle">Yalnızca onu kabul eden araçlar AARE\'yi reddeder. Daha yenisini indirmek için dokunun.</string>
+    <string name="cert_expiry_banner_subtitle">Yalnızca onu kabul eden araçlar DashDeck\'yi reddeder. Daha yenisini indirmek için dokunun.</string>
     <string name="cert_action_downloading">İndiriliyor…</string>
     <string name="cert_download_unavailable">Sertifika deposu artık yok (silinmiş veya kaldırılmış): %1$s. Bunun yerine sertifikayı Android Auto uygulamasından çıkarın (README\'ye bakın).</string>
     <string name="cert_download_network">Sertifika indirilemedi: %1$s. Bağlantıyı kontrol edip tekrar deneyin.</string>
@@ -534,7 +534,7 @@
 
     <!-- huserver: developer head unit server -->
     <string name="huserver_label">Multimedya ünitesi sunucusu</string>
-    <string name="huserver_toggle_subtitle">Android Auto\'nun geliştirici modu gibi; masaüstü multimedya ünitesi, DHU, openauto, Headunit Revived için. Yalnızca adb üzerinden erişilebilir: adb forward tcp:5277 localabstract:aare_hu</string>
+    <string name="huserver_toggle_subtitle">Android Auto\'nun geliştirici modu gibi; masaüstü multimedya ünitesi, DHU, openauto, Headunit Revived için. Yalnızca adb üzerinden erişilebilir: adb forward tcp:5277 localabstract:dashdeck_hu</string>
     <string name="huserver_toggle_network_title">Ağdan kabul et</string>
     <string name="huserver_toggle_network_subtitle">Her ağda TCP 5277 bağlantı noktasını da parolasız dinler. Aynı Wi-Fi\'deki herkes bağlanıp araç ekranını görebilir ve mikrofonu kullanabilir.</string>
     <string name="huserver_toggle_lanonce_title">Oturumdan sonra ağ modunu kapat</string>
@@ -560,7 +560,7 @@
     <string name="msg_section_while_driving">Sürüş sırasında</string>
     <string name="msg_toggle_dnd_title">Rahatsız Etmeyin</string>
     <string name="msg_toggle_dnd_subtitle">Bağlıyken telefonu sessize alır; aramalar ve öncelikli sohbetler yine de ulaşır</string>
-    <string name="msg_check_dnd_access_title">AARE\'nin Rahatsız Etmeyin\'i açmasına izin ver</string>
+    <string name="msg_check_dnd_access_title">DashDeck\'nin Rahatsız Etmeyin\'i açmasına izin ver</string>
     <string name="msg_check_dnd_access_subtitle">Android bir kez sorar</string>
     <string name="msg_toggle_autoreply_title">Otomatik yanıt</string>
     <string name="msg_toggle_autoreply_subtitle">Yazan kişilere, sürüş başına sohbet başına bir kez yanıt verir (gruplara değil)</string>
@@ -571,11 +571,11 @@
     <!-- audio: car audio settings -->
     <string name="root_title">Root</string>
     <string name="root_toggle_title">Root kullan</string>
-    <string name="root_found">Bu telefonda root bulundu. AARE\'nin araç sesi ve araç ekranındaki telefon uygulamaları için kullanmasına izin vermek üzere açın: root yöneticiniz onay ister.</string>
+    <string name="root_found">Bu telefonda root bulundu. DashDeck\'nin araç sesi ve araç ekranındaki telefon uygulamaları için kullanmasına izin vermek üzere açın: root yöneticiniz onay ister.</string>
     <string name="root_not_found">Root bulunamadı. Bu telefon rootluysa denemek için açın: root yöneticiniz onay ister.</string>
     <string name="root_asking">Root yöneticiniz soruluyor…</string>
     <string name="root_allowed">İzin verildi: araç sesi, araç ekranındaki telefon uygulamaları ve root gerektiren diğer özellikler onu kullanır.</string>
-    <string name="root_refused">Reddedildi. Root yöneticinizde AARE\'ye izin verin, ardından tekrar deneyin.</string>
+    <string name="root_refused">Reddedildi. Root yöneticinizde DashDeck\'ye izin verin, ardından tekrar deneyin.</string>
     <string name="audio_status_title">Durum</string>
     <string name="audio_status_title_expected">Durum · bir sonraki sürüşte beklenen</string>
     <string name="audio_status_working">Ses çalışıyor</string>
@@ -587,7 +587,7 @@
     <string name="audio_status_active">Etkin yöntem: %1$s</string>
     <string name="audio_status_none">yok</string>
     <string name="audio_status_forced">(zorlanmış)</string>
-    <string name="audio_how_title">AARE sesi nasıl yakalar</string>
+    <string name="audio_how_title">DashDeck sesi nasıl yakalar</string>
     <string name="audio_force_warning">Ses çalışmıyorsa dışında Otomatik\'i koruyun. Zorlanan bir yöntem asla başka yönteme geçmez: başarısız olursa ses olmaz.</string>
     <string name="audio_force_automatic">Otomatik: çalışan en iyisi</string>
     <string name="audio_tried_title">Bu sırayla denendi</string>
@@ -611,17 +611,17 @@
     <string name="audio_state_not_tried">Denenmedi</string>
     <string name="audio_why_failed">Bu sürüşte başarısız oldu: %1$s</string>
     <string name="audio_why_failed_unknown">Bu sürüşte başarısız oldu.</string>
-    <string name="audio_why_refused">Son sürüşte bu telefon tarafından reddedildi (%1$s): %2$s. AARE önce bunu tekrar dener.</string>
+    <string name="audio_why_refused">Son sürüşte bu telefon tarafından reddedildi (%1$s): %2$s. DashDeck önce bunu tekrar dener.</string>
     <string name="audio_why_unknown">neden belirtilmedi</string>
     <string name="audio_why_backup">Hazır, yedek olarak.</string>
     <string name="audio_why_not_tried">Denenmedi: başka bir yöntem zorlanıyor.</string>
-    <string name="audio_why_not_system_app">AARE bir sistem uygulaması olarak yüklü değil.</string>
+    <string name="audio_why_not_system_app">DashDeck bir sistem uygulaması olarak yüklü değil.</string>
     <string name="audio_why_android_too_old">Daha yeni bir Android sürümü gerekir.</string>
     <string name="audio_why_not_rooted">Bu telefon rootlu değil.</string>
     <string name="audio_why_root_not_allowed">Root bulundu, henüz izin verilmedi.</string>
     <string name="audio_why_shizuku_not_installed">Shizuku yüklü değil.</string>
     <string name="audio_why_shizuku_not_running">Shizuku yüklü ama çalışmıyor: başlatın (kablosuz hata ayıklama, her yeniden başlatmada bir kez).</string>
-    <string name="audio_why_shizuku_not_allowed">Shizuku çalışıyor: içinde AARE\'ye izin verin.</string>
+    <string name="audio_why_shizuku_not_allowed">Shizuku çalışıyor: içinde DashDeck\'ye izin verin.</string>
     <string name="audio_why_no_consent">Henüz yetkilendirilmedi.</string>
     <string name="audio_tag_root">Root gerekir</string>
     <string name="audio_tag_shizuku">Shizuku gerekir</string>
@@ -633,13 +633,13 @@
     <string name="audio_action_open_shizuku">Shizuku\'yu aç</string>
     <string name="audio_action_allow_shizuku">İzin ver</string>
     <string name="audio_action_allow_capture">Ekran kaydına izin ver</string>
-    <string name="audio_notice_allow_capture">Ekran kaydına izin vermek için telefonda AARE\'yi açın: Android yalnızca orada sorar.</string>
+    <string name="audio_notice_allow_capture">Ekran kaydına izin vermek için telefonda DashDeck\'yi açın: Android yalnızca orada sorar.</string>
     <string name="audio_settings_title">Araç sesi</string>
     <string name="audio_page_subtitle">Telefonun sesi araca nasıl ulaşır</string>
     <string name="audio_toggle_enable_title">Arabada telefon sesi</string>
     <string name="audio_toggle_enable_subtitle">Müzik, podcast\'ler, asistan ve yönteme bağlı olarak navigasyon sesi</string>
     <string name="audio_toggle_full_volume_title">Araca tam ses</string>
-    <string name="audio_toggle_full_volume_subtitle">Sesi Android Auto gibi tam seviyede gönderir ve düzeyi araç ayarlar. Bununla ilk sürüşten önce aracın sesini kısın: eskisinden çok daha yüksek çalar. Kapalı: telefonun medya sesi geçerlidir. Ses politikası yakalama (AARE sistem uygulaması olarak, Shizuku veya root), Android 12 ve üzeri. Bir sonraki bağlantıda etkinleşir.</string>
+    <string name="audio_toggle_full_volume_subtitle">Sesi Android Auto gibi tam seviyede gönderir ve düzeyi araç ayarlar. Bununla ilk sürüşten önce aracın sesini kısın: eskisinden çok daha yüksek çalar. Kapalı: telefonun medya sesi geçerlidir. Ses politikası yakalama (DashDeck sistem uygulaması olarak, Shizuku veya root), Android 12 ve üzeri. Bir sonraki bağlantıda etkinleşir.</string>
     <string name="audio_using_method">Kullanılan: %1$s</string>
     <string name="audio_no_method">Henüz bir yöntem kurulmadı: aşağıdan birini seçin.</string>
     <string name="audio_section_methods">Yöntemler, en iyisi önce</string>
@@ -649,35 +649,35 @@
     <string name="audio_method_shizuku">Çıkış kaydı</string>
     <string name="audio_method_root_policy">Ses yönlendirme (root)</string>
     <string name="audio_method_playback_capture">Ekran kaydı</string>
-    <string name="audio_policy_not_ready">Android Auto gibi: müzik ve navigasyon sesi ayrı, telefon hoparlörü kapalı. Rootlu bir telefon gerekir: AARE\'yi Magisk modülüyle sistem uygulaması olarak yükleyin (README\'ye bakın).</string>
+    <string name="audio_policy_not_ready">Android Auto gibi: müzik ve navigasyon sesi ayrı, telefon hoparlörü kapalı. Rootlu bir telefon gerekir: DashDeck\'yi Magisk modülüyle sistem uygulaması olarak yükleyin (README\'ye bakın).</string>
     <string name="audio_shizuku_ready">Hazır. Telefonun çaldığı her şey araca gider, navigasyon sesi dahil; telefon sessiz kalır.</string>
     <string name="audio_shizuku_needs_android12">Android 12 veya daha yenisi gerekir.</string>
-    <string name="audio_shizuku_tap_allow">Shizuku çalışıyor: AARE\'ye izin vermek için dokunun.</string>
+    <string name="audio_shizuku_tap_allow">Shizuku çalışıyor: DashDeck\'ye izin vermek için dokunun.</string>
     <string name="audio_shizuku_install_hint">Root gerekmez. Shizuku\'yu yükleyin, başlatın (kablosuz hata ayıklama, her yeniden başlatmada bir kez), ardından buraya dönün.</string>
     <string name="audio_root_ready">Hazır, root ile. Telefonun çaldığı her şey araca gider, navigasyon sesi dahil; telefon sessiz kalır.</string>
     <string name="audio_shizuku_or_root_hint">Rootlu bir telefonda (KernelSU, Magisk, APatch…) root\'a izin vermek için dokunun. Aksi halde Shizuku\'yu yükleyip başlatın (kablosuz hata ayıklama, her yeniden başlatmada bir kez).</string>
     <string name="audio_playback_ready">Hazır. Yalnızca medya: navigasyon sesi yok, bazı uygulamalar dışarıda kalır ve telefon da çalmaya devam eder.</string>
     <string name="audio_playback_not_ready">Her yerde çalışır, sınırlarla: yalnızca medya, navigasyon sesi yok. Android ekranı kaydetmek için sorar: Tüm ekran\'ı seçin (telefon ekranı da bunu kullanır).</string>
-    <string name="audio_notice_setup_hint">Telefonu arabada duymak için telefonda AARE\'yi açıp araç sesini kurun</string>
+    <string name="audio_notice_setup_hint">Telefonu arabada duymak için telefonda DashDeck\'yi açıp araç sesini kurun</string>
     <string name="audio_section_car_mic">Araç mikrofonu</string>
     <string name="audio_toggle_car_mic_title">Telefon uygulamaları için araç mikrofonu</string>
     <string name="audio_toggle_car_mic_subtitle">Mikrofonlu bir araca bağlıyken telefondaki sesle yazma, ses kaydediciler ve sesli mesajlar telefonu değil aracı dinler. Aramalar kendi mikrofonunu korur. Root veya Shizuku gerekir.</string>
     <string name="audio_car_mic_ready">Hazır: açıp kapatmak, bağlıyken bile hemen uygulanır.</string>
     <string name="audio_car_mic_needs_android10">Android 10 veya daha yenisi gerekir.</string>
-    <string name="audio_car_mic_needs_shizuku">AARE için izin verilmiş root (Gelişmiş) ya da çalışan ve AARE\'ye izin veren Shizuku gerekir.</string>
+    <string name="audio_car_mic_needs_shizuku">DashDeck için izin verilmiş root (Gelişmiş) ya da çalışan ve DashDeck\'ye izin veren Shizuku gerekir.</string>
 
     <!-- phone: phone screen feature -->
     <string name="phone_section_title">Telefon ekranı</string>
     <string name="phone_toggle_enable_title">Arabada telefon ekranı</string>
-    <string name="phone_toggle_enable_subtitle">AARE\'nin barındıramadığı uygulamalar (Google Haritalar, Waze) için telefonun kendi ekranı. Telefon kilitliyken ve bir navigasyon uygulaması yönlendirme yapmıyorsa sürüş sırasında duraklatılır. Orada etkinleştirilmedikçe multimedya ünitesi sunucusunda sunulmaz</string>
+    <string name="phone_toggle_enable_subtitle">DashDeck\'nin barındıramadığı uygulamalar (Google Haritalar, Waze) için telefonun kendi ekranı. Telefon kilitliyken ve bir navigasyon uygulaması yönlendirme yapmıyorsa sürüş sırasında duraklatılır. Orada etkinleştirilmedikçe multimedya ünitesi sunucusunda sunulmaz</string>
     <string name="phone_check_touch_title">Telefon ekranında dokunma</string>
-    <string name="phone_check_touch_subtitle">Erişilebilirlik\'te AARE\'yi açın. Yandan yüklenen uygulamalar için önce AARE\'nin uygulama bilgilerinde \"Kısıtlı ayarlara izin ver\" gerekebilir</string>
+    <string name="phone_check_touch_subtitle">Erişilebilirlik\'te DashDeck\'yi açın. Yandan yüklenen uygulamalar için önce DashDeck\'nin uygulama bilgilerinde \"Kısıtlı ayarlara izin ver\" gerekebilir</string>
     <string name="phone_hint_touch_capture">Görüntü, ekran kaydı iznini kullanır (Araç sesi sayfası, Tüm ekran\'ı seçin).</string>
-    <string name="phone_app_row_subtitle">AARE\'nin barındıramadığı uygulamalar için telefonun kendi ekranı</string>
+    <string name="phone_app_row_subtitle">DashDeck\'nin barındıramadığı uygulamalar için telefonun kendi ekranı</string>
 
     <!-- standalone: launching ordinary phone apps on the car screen (root/Shizuku, parked only) -->
     <string name="standalone_section_title">Araç ekranındaki uygulamalar (gelişmiş)</string>
-    <string name="standalone_section_warning">Bunlar Android Auto uygulamaları değildir: AARE normal telefon ekranlarını varsayılan olarak yalnızca park halindeyken gösterir ve root veya Shizuku gerekir. Sorumluluk size aittir.</string>
+    <string name="standalone_section_warning">Bunlar Android Auto uygulamaları değildir: DashDeck normal telefon ekranlarını varsayılan olarak yalnızca park halindeyken gösterir ve root veya Shizuku gerekir. Sorumluluk size aittir.</string>
     <string name="standalone_toggle_title">Telefon uygulamalarını araç ekranında başlat</string>
     <string name="standalone_toggle_subtitle">Aşağıdan uygulamaları seçin ve her biri için sürüş sırasında ne yapabileceğini belirleyin.</string>
     <string name="standalone_keep_awake_title">Bağımsız uygulamalar için uyku önleme modu</string>
@@ -706,7 +706,7 @@
     <string name="browser_address_hint">Ara veya web adresi yaz</string>
     <string name="browser_http_blocked">Düz http:// sayfalarına burada izin verilmez. https:// kullanın.</string>
 
-    <!-- video: AARE's video player on the car screen -->
+    <!-- video: DashDeck's video player on the car screen -->
     <string name="video_paused_driving">Görüntü sürüş sırasında gizlenir. Ses devam eder.</string>
     <string name="video_error">Bu video oynatılamıyor (%1$s)</string>
     <string name="video_play">Oynat</string>
@@ -725,14 +725,14 @@
     <string name="video_zoom_in">Yakınlaştır</string>
     <string name="videos_app_label">Videolar</string>
     <string name="videos_app_row_subtitle">Park halindeyken telefondaki videolar araç ekranında; ses araca gider</string>
-    <string name="videos_check_permission_title">AARE\'nin videolarınızı görmesine izin verin</string>
+    <string name="videos_check_permission_title">DashDeck\'nin videolarınızı görmesine izin verin</string>
     <string name="videos_check_permission_subtitle">Telefondaki videoları arabada listelemek için</string>
     <string name="videos_recent">Son</string>
     <string name="videos_unnamed_folder">Videolar</string>
     <string name="videos_parked_only">Park halindeyken bir video seçin. Oynatılan video sürüş sırasında sesini korur.</string>
     <string name="videos_load_failed">Bu liste yüklenemiyor: %1$s</string>
     <string name="videos_none">Burada video yok</string>
-    <string name="videos_no_permission">AARE\'nin telefondaki videolarınızı görmesine izin verin (Uygulama ayarları)</string>
+    <string name="videos_no_permission">DashDeck\'nin telefondaki videolarınızı görmesine izin verin (Uygulama ayarları)</string>
     <string name="videos_jellyfin">Jellyfin</string>
     <string name="videos_jellyfin_empty">Burada oynatılacak bir şey yok</string>
     <string name="videos_jellyfin_not_set_up">Önce telefonda Jellyfin\'e giriş yapın</string>
@@ -751,7 +751,7 @@
     <string name="jellyfin_http_lan_subtitle">Varsayılan olarak kapalı. Ev ağınızdaki http:// adreslerinin çalışmasını sağlar (192.168.…, 10.…, ad.local). Şifrelenmez: o ağdaki herkes parolanızı ve videolarınızı okuyabilir. Diğer adresler her zaman https:// gerektirir.</string>
     <string name="jellyfin_error_http_outside_home">Düz http:// yalnızca ev ağınızda çalışır: https:// kullanın</string>
     <string name="jellyfin_error_http_lan_off">Düz http:// kapalı: \"Ev ağımda düz http\'ye izin ver\" seçeneğini açın</string>
-    <string name="jellyfin_hint">Jellyfin sunucunuzun kütüphaneleri aracın Videolar uygulamasında görünür. Parola saklanmaz: AARE, Jellyfin\'in verdiği oturumu saklar.</string>
+    <string name="jellyfin_hint">Jellyfin sunucunuzun kütüphaneleri aracın Videolar uygulamasında görünür. Parola saklanmaz: DashDeck, Jellyfin\'in verdiği oturumu saklar.</string>
     <plurals name="videos_count">
         <item quantity="one">%d video</item>
         <item quantity="other">%d video</item>
@@ -784,12 +784,12 @@
     <string name="notif_action_navigate">Git</string>
     <string name="notif_action_open">Aç</string>
     <string name="notif_cert_updated_title">Sertifika güncellendi</string>
-    <string name="notif_cert_updated_message">AARE daha yeni bir Android Auto sertifikası indirdi, %1$s tarihine kadar geçerli.</string>
+    <string name="notif_cert_updated_message">DashDeck daha yeni bir Android Auto sertifikası indirdi, %1$s tarihine kadar geçerli.</string>
     <string name="notif_cert_expiring_title">Sertifikanın süresi yakında doluyor</string>
-    <string name="notif_cert_expiring_text">%1$s sertifikasının süresi %2$s tarihinde doluyor. Yalnızca Google\'ın sertifikasını kabul eden araçlar bundan sonra AARE\'yi reddeder: daha yenisini indirin.</string>
+    <string name="notif_cert_expiring_text">%1$s sertifikasının süresi %2$s tarihinde doluyor. Yalnızca Google\'ın sertifikasını kabul eden araçlar bundan sonra DashDeck\'yi reddeder: daha yenisini indirin.</string>
     <string name="notif_cert_expired_title">Sertifikanın süresi doldu</string>
-    <string name="notif_cert_expired_text">%1$s sertifikasının süresi %2$s tarihinde doldu. Yalnızca Google\'ın sertifikasını kabul eden araçlar şimdi AARE\'yi reddediyor: daha yenisini indirin.</string>
-    <string name="notif_cert_download_title">Multimedya ünitesi AARE\'nin sertifikasını reddetti</string>
+    <string name="notif_cert_expired_text">%1$s sertifikasının süresi %2$s tarihinde doldu. Yalnızca Google\'ın sertifikasını kabul eden araçlar şimdi DashDeck\'yi reddediyor: daha yenisini indirin.</string>
+    <string name="notif_cert_download_title">Multimedya ünitesi DashDeck\'nin sertifikasını reddetti</string>
     <string name="notif_cert_download_message">Bu multimedya ünitesi yalnızca Google\'ın sertifikasını kabul ediyor. En son Android Auto uygulamasındakini indirin, ardından yeniden bağlanın.</string>
     <string name="notif_cert_download_progress">Android Auto sertifikası indiriliyor…</string>
     <string name="notif_cert_download_ready_title">Sertifika hazır</string>
@@ -798,7 +798,7 @@
     <string name="notif_cert_download_failed">Sertifika indirilemedi: %1$s</string>
     <string name="notif_status_connecting_wirelessly">Kablosuz bağlanılıyor…</string>
     <string name="notif_status_not_connected">Bağlı değil</string>
-    <string name="wireless_error_vpn_blocks_car_wifi">telefonun VPN\'i AARE\'nin aracın Wi-Fi\'sini kullanmasına izin vermiyor: AARE\'yi VPN uygulamasının hariç tutulan uygulamalarına ekleyin veya VPN\'i kapatın</string>
+    <string name="wireless_error_vpn_blocks_car_wifi">telefonun VPN\'i DashDeck\'nin aracın Wi-Fi\'sini kullanmasına izin vermiyor: DashDeck\'yi VPN uygulamasının hariç tutulan uygulamalarına ekleyin veya VPN\'i kapatın</string>
     <string name="notif_status_reconnecting">Araç bağlantısı koptu, yeniden bağlanılıyor (%1$d/%2$d)…</string>
     <string name="notif_keeping_consent_suffix">%1$s · araç sesi için ekran kaydı onayı korunuyor (Durdur onu bırakır)</string>
     <string name="notif_cert_changed_title">Multimedya ünitesi sertifikası değişti</string>
@@ -806,11 +806,11 @@
     <string name="notif_trust_warning">Yalnızca şu anda bağlı olduğunuz bir multimedya ünitesine güvenin</string>
     <string name="notif_untrusted_message">SHA-256 %1$s... %2$s, ardından yeniden bağlanın.</string>
     <string name="notif_trust_reconnect_suffix">%1$s, ardından yeniden bağlanın.</string>
-    <string name="notif_cert_changed_message">multimedya ünitesi sertifikası değişti: yalnızca yazılımı güncellendiyse bildirimde veya AARE\'de Güven\'e dokunun, ardından yeniden bağlanın</string>
-    <string name="notif_cert_untrusted_message">multimedya ünitesi sertifikasına henüz güvenilmiyor: bildirimde veya AARE\'de Güven\'e dokunun, ardından yeniden bağlanın</string>
+    <string name="notif_cert_changed_message">multimedya ünitesi sertifikası değişti: yalnızca yazılımı güncellendiyse bildirimde veya DashDeck\'de Güven\'e dokunun, ardından yeniden bağlanın</string>
+    <string name="notif_cert_untrusted_message">multimedya ünitesi sertifikasına henüz güvenilmiyor: bildirimde veya DashDeck\'de Güven\'e dokunun, ardından yeniden bağlanın</string>
     <string name="notif_cert_dates_title">Aracın tarih ve saatini kontrol edin</string>
-    <string name="notif_cert_not_yet_valid_message">multimedya ünitesi AARE\'nin sertifikasının henüz geçerli olmadığını söylüyor: saati muhtemelen geride. Aracın tarih ve saatini ayarlayın, ardından yeniden bağlanın</string>
-    <string name="notif_cert_expired_message">multimedya ünitesi AARE\'nin sertifikasının süresinin dolduğunu söylüyor: dolmadıysa aracın saati ileridedir. Aracın tarih ve saatini ayarlayın veya Gelişmiş bölümünden daha yeni bir sertifika alın, ardından yeniden bağlanın</string>
+    <string name="notif_cert_not_yet_valid_message">multimedya ünitesi DashDeck\'nin sertifikasının henüz geçerli olmadığını söylüyor: saati muhtemelen geride. Aracın tarih ve saatini ayarlayın, ardından yeniden bağlanın</string>
+    <string name="notif_cert_expired_message">multimedya ünitesi DashDeck\'nin sertifikasının süresinin dolduğunu söylüyor: dolmadıysa aracın saati ileridedir. Aracın tarih ve saatini ayarlayın veya Gelişmiş bölümünden daha yeni bir sertifika alın, ardından yeniden bağlanın</string>
     <string name="notif_car_nearby_title">Araç yakında</string>
     <string name="notif_car_nearby_text">Kablosuz bağlanmak için dokunun</string>
     <string name="notif_status_connecting_to">%1$s aracına bağlanılıyor</string>
@@ -830,8 +830,8 @@
     <string name="notif_navigation_title">Navigasyon</string>
     <string name="notif_navigation_no_app_text">Arabada navigasyon uygulaması yok</string>
     <string name="notif_assistant_title">Asistan</string>
-    <string name="notif_assistant_choose_text">Telefondaki AARE ayarlarında bir sesli asistan seçin</string>
-    <string name="notif_assistant_cant_open">%1$s açılamıyor. AARE ayarlarında başka bir asistan seçin</string>
+    <string name="notif_assistant_choose_text">Telefondaki DashDeck ayarlarında bir sesli asistan seçin</string>
+    <string name="notif_assistant_cant_open">%1$s açılamıyor. DashDeck ayarlarında başka bir asistan seçin</string>
     <string name="notif_parked_only_title">Sürüş sırasında kullanılamaz</string>
     <string name="notif_parked_only_text">Kullanmak için park edin</string>
     <string name="notif_empty">Bildirim yok</string>
@@ -901,14 +901,14 @@
     <string name="media_error_skip_limit">Atlama sınırına ulaşıldı</string>
     <string name="media_error_setup">Telefonunuzda %1$s kurulumunu tamamlayın</string>
     <string name="media_error_end_of_playlist">Oynatma listesinin sonu</string>
-    <string name="media_error_permission">%1$s, AARE\'nin kendisine göz atmasına izin vermiyor</string>
+    <string name="media_error_permission">%1$s, DashDeck\'nin kendisine göz atmasına izin vermiyor</string>
     <string name="media_error_io">Ağ veya depolama sorunu</string>
     <string name="media_error_not_supported">%1$s tarafından desteklenmiyor</string>
     <string name="media_error_disconnected">%1$s bağlantısı kesildi</string>
     <string name="media_error_code">%1$s bir hata bildirdi (%2$d)</string>
 
     <!-- msg: messaging screen (notifications-based conversations) -->
-    <string name="msg_no_access">Mesajları burada görmek için telefonda AARE\'ye bildirim erişimi verin</string>
+    <string name="msg_no_access">Mesajları burada görmek için telefonda DashDeck\'ye bildirim erişimi verin</string>
     <string name="msg_listener_not_ready">Burada henüz görülecek bir şey yok</string>
     <string name="msg_reply_sent">Yanıt gönderildi</string>
     <string name="msg_reply_rejected">%1$s yanıtı kabul etmedi</string>
@@ -942,7 +942,7 @@
     <string name="phone_tab_recents">Son aramalar</string>
     <string name="phone_tab_contacts">Kişiler</string>
     <string name="phone_tab_keypad">Tuş takımı</string>
-    <string name="phone_permissions_placeholder">Telefonda AARE için aramalara, arama geçmişine ve kişilere izin verin (Kurulumu tamamlayın).</string>
+    <string name="phone_permissions_placeholder">Telefonda DashDeck için aramalara, arama geçmişine ve kişilere izin verin (Kurulumu tamamlayın).</string>
     <string name="phone_notice_calling_title">Aranıyor</string>
     <string name="phone_no_recent_calls">Son arama yok</string>
     <string name="phone_no_contacts">Telefon numarası olan kişi yok</string>
@@ -988,7 +988,7 @@
     <string name="carapp_error_api_level">%1$s için araç API düzeyi %2$d gerekir; bu ana bilgisayar %3$d destekliyor</string>
     <string name="carapp_error_stopped">%1$s durdu</string>
     <string name="carapp_error_stopped_repeatedly">%1$s art arda üç kez çöktü ve artık yeniden başlatılmıyor</string>
-    <string name="carapp_error_google_only">%1$s yalnızca Google\'ın Android Auto\'sunu kabul ediyor. AARE\'ye izin vermesi gerekir (telefondaki uygulama listesine bakın).</string>
+    <string name="carapp_error_google_only">%1$s yalnızca Google\'ın Android Auto\'sunu kabul ediyor. DashDeck\'ye izin vermesi gerekir (telefondaki uygulama listesine bakın).</string>
     <string name="carapp_error_cant_start">%1$s başlatılamadı: %2$s</string>
 
     <!-- home: smart-home actions and tiles (phone page, car card and app) -->
@@ -996,7 +996,7 @@
     <string name="home_page_title">Ev eylemleri</string>
     <string name="home_page_subtitle">Arabada MQTT veya HTTP ile akıllı ev düğmeleri ve değerleri</string>
     <string name="home_toggle_title">Ev eylemlerini arabada göster</string>
-    <string name="home_toggle_subtitle">Bir Ev uygulaması ve pano kartı. AARE sunucularınıza yalnızca araç ekranı açıkken bağlanır.</string>
+    <string name="home_toggle_subtitle">Bir Ev uygulaması ve pano kartı. DashDeck sunucularınıza yalnızca araç ekranı açıkken bağlanır.</string>
     <string name="home_intro">Eylemler, bir MQTT iletisi yayınlayan veya HTTP isteği gönderen düğmelerdir (garajı aç, ışıkları yak). Karolar, bir MQTT konusundan veya HTTP yanıtından bir değer gösterir. Home Assistant, REST API\'si, bir webhook veya MQTT üzerinden çalışır.</string>
     <string name="home_section_connections">Bağlantılar</string>
     <string name="home_broker_title">MQTT aracısı</string>
@@ -1097,7 +1097,7 @@
     <string name="home_preset_http_webhook_subtitle">Bir adrese POST gönderir</string>
     <string name="home_preset_http_json">HTTP JSON değeri</string>
     <string name="home_preset_http_json_subtitle">Bir JSON yanıtından tek bir değeri gösteren, yoklanan karo</string>
-    <string name="home_car_empty">Ev eylemlerini telefonda kurun: AARE > Ev eylemleri.</string>
+    <string name="home_car_empty">Ev eylemlerini telefonda kurun: DashDeck > Ev eylemleri.</string>
     <string name="home_confirm_question">%1$s şimdi yapılsın mı?</string>
     <string name="home_confirm_run">Çalıştır</string>
     <string name="home_action_done">Bitti</string>
@@ -1123,7 +1123,7 @@
     <string name="calibration_start">Kalibrasyonu başlat</string>
     <string name="calibration_reset">Aracın değerlerine sıfırla</string>
     <string name="calibration_forget">Unut</string>
-    <string name="calibration_area_help">Adım 1/3. Araç ekranında sarı bir L, AARE\'nin çizim yaptığı alanın her köşesini işaretler. Her kenarı, L tam ekranın kenarında ve tamamen görünür olana kadar kaydırın.</string>
+    <string name="calibration_area_help">Adım 1/3. Araç ekranında sarı bir L, DashDeck\'nin çizim yaptığı alanın her köşesini işaretler. Her kenarı, L tam ekranın kenarında ve tamamen görünür olana kadar kaydırın.</string>
     <string name="calibration_area_value">%1$s: %2$d px</string>
     <string name="calibration_edge_left">Sol</string>
     <string name="calibration_edge_top">Üst</string>
