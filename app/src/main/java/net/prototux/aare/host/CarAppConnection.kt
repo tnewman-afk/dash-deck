@@ -59,8 +59,10 @@ import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.atomic.AtomicBoolean
 import net.prototux.aare.DiagLog
 import net.prototux.aare.R
+import net.prototux.aare.launch.AppWaker
 import net.prototux.aare.car.CarData
 import net.prototux.aare.host.templates.AppThemeColors
+import kotlin.concurrent.thread
 
 /**
  * One hosted Car App Library app: binds its CarAppService and plays the part Android Auto plays.
@@ -191,13 +193,27 @@ class CarAppConnection(
         // from its service: a background activity start, which Android blocks. Since Android 14 the
         // host's binding can allow it, as long as the host itself is in the foreground.
         val allowActivityStarts = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) Context.BIND_ALLOW_ACTIVITY_STARTS else 0
-        val ok = runCatching {
-            context.bindService(bindIntent, serviceConnection,
-                Context.BIND_AUTO_CREATE or Context.BIND_INCLUDE_CAPABILITIES or Context.BIND_IMPORTANT or allowActivityStarts)
-        }.getOrElse { log("bind failed", it); false }
-        bound = ok
-        if (!ok) fail(context.getString(R.string.carapp_error_start, info.label), "its service couldn't be bound")
+        val flags = Context.BIND_AUTO_CREATE or Context.BIND_INCLUDE_CAPABILITIES or Context.BIND_IMPORTANT or allowActivityStarts
+        if (bind(bindIntent, flags)) return
+        // HyperOS doesn't let an app start another: wake it, and try once more (AppWaker).
+        if (!AppWaker.applies(context)) { notBound(); return }
+        thread(name = "aare-wake-app", isDaemon = true) {
+            val woken = AppWaker.wakeBlocking(context, info.packageName)
+            main.postDelayed({
+                // Closed, or connecting anew, meanwhile: that one looks after itself.
+                if (connectSeq == seq && status == Status.CONNECTING && !(woken && bind(bindIntent, flags))) notBound()
+            }, if (woken) AppWaker.SETTLE_MS else 0)
+        }
     }
+
+    private fun bind(intent: Intent, flags: Int): Boolean {
+        bound = runCatching { context.bindService(intent, serviceConnection, flags) }.getOrElse { log("bind failed", it); false }
+        // A refused bind still counts the connection as used: let go of it, or the next one leaks.
+        if (!bound) runCatching { context.unbindService(serviceConnection) }
+        return bound
+    }
+
+    private fun notBound() = fail(context.getString(R.string.carapp_error_start, info.label), "its service couldn't be bound")
 
     /** On screen (map on the dashboard counts) or not: drives the app's Screen lifecycle. */
     fun setVisible(v: Boolean) {

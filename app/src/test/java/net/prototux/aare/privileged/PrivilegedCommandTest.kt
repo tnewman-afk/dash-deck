@@ -1,5 +1,6 @@
 package net.prototux.aare.privileged
 
+import net.prototux.aare.privileged.PrivilegedCommand.WakeReceiver
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -22,6 +23,18 @@ class PrivilegedCommandTest {
             listOf("am", "start-foreground-service", "-n", "net.prototux.aare/net.prototux.aare.service.LocationBridgeService"),
             PrivilegedCommand.StartLocationBridge("net.prototux.aare").argv,
         )
+    }
+
+    @Test fun wakingAnApp() {
+        assertEquals(listOf("am", "broadcast", "--include-stopped-packages", "-a", "androidx.profileinstaller.action.SKIP_FILE",
+            "-n", "com.example.music/androidx.profileinstaller.ProfileInstallReceiver"),
+            PrivilegedCommand.WakeApp("com.example.music", WakeReceiver.PROFILE_INSTALLER).argv)
+        for (receiver in WakeReceiver.entries) {
+            val argv = PrivilegedCommand.WakeApp("com.example.music", receiver).argv
+            // It must never change what the app may do by itself, nor carry anything: extras make these receivers act.
+            assertFalse(argv.any { it == "appops" || it == "set" || it == "start" })
+            assertFalse(argv.any { it.startsWith("--e") || it == "-e" || it == "-d" })
+        }
     }
 
     @Test fun theBridgeClassIsTheService() {

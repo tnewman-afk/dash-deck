@@ -53,6 +53,30 @@ sealed class PrivilegedCommand(
         override fun succeeded(r: FixedRun) = amSucceeded(r)
     }
 
+    /**
+     * Starts [packageName]'s process and nothing in it: an empty message to one of its library
+     * receivers ([WakeReceiver]). The helper picks one the app has; am says "completed" either way.
+     */
+    class WakeApp(packageName: String, receiver: WakeReceiver) : PrivilegedCommand(
+        listOf("am", "broadcast", "--include-stopped-packages", "-a", receiver.action, "-n", "$packageName/${receiver.className}"), 10_000,
+    ) {
+        override fun succeeded(r: FixedRun) = r.ok && r.output.contains("Broadcast completed")
+    }
+
+    /**
+     * Receivers that Google's own libraries add to an app, and that do nothing with a message that
+     * lacks its content: each returns at once without the extras it works on. The action must be one
+     * the receiver declares, as an app can refuse any other (Android 16's intent matching: Home
+     * Assistant does).
+     */
+    enum class WakeReceiver(val className: String, val action: String) {
+        /** In nearly every app. Only the shell may call it. */
+        PROFILE_INSTALLER("androidx.profileinstaller.ProfileInstallReceiver", "androidx.profileinstaller.action.SKIP_FILE"),
+        /** Media apps without the first. Without a key event there is no button pressed. */
+        MEDIA_BUTTON("androidx.media.session.MediaButtonReceiver", "android.intent.action.MEDIA_BUTTON"),
+        MEDIA3_BUTTON("androidx.media3.session.MediaButtonReceiver", "android.intent.action.MEDIA_BUTTON"),
+    }
+
     companion object {
         /** The bridge service's class (LocationBridgeService), as `am -n` takes it after the package. */
         const val BRIDGE_CLASS = "net.prototux.aare.service.LocationBridgeService"

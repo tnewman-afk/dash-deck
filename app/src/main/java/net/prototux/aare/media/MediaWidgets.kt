@@ -27,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
@@ -117,9 +118,15 @@ internal fun Pill(text: String, selected: Boolean, onClick: () -> Unit, icon: Im
     }
 }
 
+/**
+ * Opens the media app itself on the car screen, for one that doesn't let itself be browsed; null
+ * when it can't be (driving, or no Shizuku or root). Set by the screen that would show it.
+ */
+internal val LocalOpenOwnApp = compositionLocalOf<(() -> Unit)?> { null }
+
 /** An error the app reported, with its fix-it action and/or a retry. */
 @Composable
-internal fun ErrorCard(error: MediaError, modifier: Modifier = Modifier, onRetry: (() -> Unit)? = null) {
+internal fun ErrorCard(error: MediaError, modifier: Modifier = Modifier, onRetry: (() -> Unit)? = null, onOpenApp: (() -> Unit)? = null) {
     val r = LocalCarDimens.current.cardRadius
     Row(
         modifier.clip(RoundedCornerShape(r)).background(MaterialTheme.colorScheme.surfaceContainerHighest).padding(20.dp),
@@ -133,9 +140,13 @@ internal fun ErrorCard(error: MediaError, modifier: Modifier = Modifier, onRetry
             // the app's own resolution (e.g. its sign-in screen) opens on the phone
             Pill(error.actionLabel ?: stringResource(R.string.media_error_fix), selected = true, onClick = { sendAction(error.action) })
         }
+        if (onOpenApp != null) {
+            Spacer(Modifier.width(12.dp))
+            Pill(stringResource(R.string.media_open_app), selected = error.action == null, onClick = onOpenApp)
+        }
         if (onRetry != null) {
             Spacer(Modifier.width(12.dp))
-            Pill(stringResource(R.string.media_action_retry), selected = error.action == null, onClick = onRetry)
+            Pill(stringResource(R.string.media_action_retry), selected = error.action == null && onOpenApp == null, onClick = onRetry)
         }
     }
 }

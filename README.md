@@ -31,6 +31,11 @@ Remove or disable AARE and Google's Android Auto: only one app can answer a car.
 - **HyperOS and MIUI:** Xiaomi's own background switches are detected, listed in the setup, and
   turned on through Shizuku. With them off, the app isn't started by the car and its USB and trust
   screens never appear, with no error anywhere.
+- **Apps HyperOS kept from starting:** nearly every media and car app "did not accept the connection",
+  because HyperOS lets no app start another without *Autostart*. DashDeck wakes the one app you open,
+  when you open it, through Shizuku. No app's Autostart is changed, and nothing starts by itself.
+- **Apps that only accept Google's Android Auto** (Spotify, YouTube, Telegram...) can be opened
+  themselves on the car screen while parked; driving, their sound goes on with DashDeck's controls.
 - **Google Maps and Waze:** set up in one tap, running on a car-sized display of their own. They stay
   up while driving and don't need the phone unlocked.
 - **Waze no longer comes up as "Could not start Waze":** the version that refuses every host but

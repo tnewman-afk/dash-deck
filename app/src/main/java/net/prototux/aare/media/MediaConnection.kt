@@ -49,6 +49,7 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlin.coroutines.resume
 import kotlin.math.roundToInt
 import net.prototux.aare.R
+import net.prototux.aare.launch.AppWaker
 
 /**
  * Our one media3 [MediaBrowser] connection to [app], which works for media3 MediaLibraryService
@@ -71,7 +72,8 @@ internal class MediaConnection(
     sealed interface Status {
         data object Connecting : Status
         data class Ready(val root: MediaItem, val hints: StyleHints, val searchSupported: Boolean) : Status
-        data class Failed(val error: MediaError) : Status
+        /** [refused]: the app itself turned the connection down, and will again. */
+        data class Failed(val error: MediaError, val refused: Boolean = false) : Status
     }
 
     override val key = "browser:${app.packageName}"
@@ -136,7 +138,8 @@ internal class MediaConnection(
         }
     }
 
-    private suspend fun doConnect() {
+    /** [mayWake]: an app HyperOS kept from starting is woken and tried once more ([AppWaker]). */
+    private suspend fun doConnect(mayWake: Boolean = true) {
         _status.value = Status.Connecting
         val future = try {
             val token = SessionToken(context, app.service)
@@ -161,10 +164,12 @@ internal class MediaConnection(
             MediaController.releaseFuture(future)
             throw e
         } catch (e: Exception) {
-            // SecurityException: the app rejected us (caller validation); not worth retrying alone
+            // SecurityException: the app rejected us (caller validation); not worth retrying alone.
+            // Or HyperOS didn't let it start, which looks just the same from here.
             Log.w(TAG, "connect ${app.packageName} failed: $e")
             MediaController.releaseFuture(future)
-            fail(context.getString(if (e is SecurityException) R.string.media_error_refused else R.string.media_error_connect, app.label))
+            if (mayWake && AppWaker.wake(context, app.packageName)) return doConnect(mayWake = false)
+            fail(context.getString(if (e is SecurityException) R.string.media_error_google_only else R.string.media_error_connect, app.label), refused = e is SecurityException)
             return
         }
         if (released) {
@@ -255,8 +260,8 @@ internal class MediaConnection(
         legacyController = null
     }
 
-    private fun fail(message: String) {
-        _status.value = Status.Failed(MediaError(message))
+    private fun fail(message: String, refused: Boolean = false) {
+        _status.value = Status.Failed(MediaError(message), refused)
     }
 
     /** The error for a list that failed without the app saying why. */

@@ -79,6 +79,10 @@ class AppLauncher(private val context: Context, private val key: String, private
     fun startLocationBridge(): Boolean =
         runCatching { host?.startLocationBridge() ?: false }.onFailure { Log.w(TAG, "startLocationBridge", it) }.getOrDefault(false)
 
+    /** Start [pkg]'s process through the helper ([ILaunchHost.wakeApp]); false if it can't. */
+    fun wakeApp(pkg: String): Boolean =
+        runCatching { host?.wakeApp(pkg) ?: false }.onFailure { Log.w(TAG, "wakeApp", it) }.getOrDefault(false)
+
     /** Open [pkg]'s voice session on the phone through the helper ([ILaunchHost.showVoiceSession]); false if it can't. */
     fun showVoiceSession(pkg: String): Boolean =
         runCatching { host?.showVoiceSession(pkg) ?: false }.onFailure { Log.w(TAG, "showVoiceSession", it) }.getOrDefault(false)
@@ -179,6 +183,9 @@ class AppLauncher(private val context: Context, private val key: String, private
 
         /** Starts the location bridge (LocationBridgeService) through [command]. */
         fun startLocationBridge(context: Context): Boolean = command(context) { it.startLocationBridge() }
+
+        /** Starts [pkg]'s process through [command], for [AppWaker]. */
+        fun wakeApp(context: Context, pkg: String): Boolean = command(context) { it.wakeApp(pkg) }
 
         /** Opens [pkg]'s voice session on the phone through [command]: works with AARE in the background. */
         fun showVoiceSession(context: Context, pkg: String): Boolean = command(context) { it.showVoiceSession(pkg) }

@@ -12,6 +12,8 @@
     <string name="hyperos_lock_screen" translatable="false">Show on Lock screen (HyperOS)</string>
     <string name="hyperos_background_start" translatable="false">Open windows from the background (HyperOS)</string>
     <string name="hyperos_battery" translatable="false">No battery restrictions</string>
+    <string name="media_error_google_only" translatable="false">%1$s only shows its library to Google\'s Android Auto</string>
+    <string name="media_open_app" translatable="false">Open the app</string>
     <string name="nav_setup_title" translatable="false">%1$s in the car</string>
     <string name="nav_setup_subtitle" translatable="false">These only accept Google\'s Android Auto. DashDeck runs them on a car-sized screen of their own through Shizuku instead, also while driving and with the phone locked</string>
     <string name="nav_setup_action" translatable="false">Turn on</string>

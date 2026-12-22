@@ -325,6 +325,24 @@ class LaunchHostService : ILaunchHost.Stub {
         return ok
     }
 
+    override fun wakeApp(packageName: String): Boolean {
+        val ctx = callerContext() ?: return false
+        if (!mayLaunch(ctx, packageName)) return false
+        val receiver = PrivilegedCommand.WakeReceiver.entries.firstOrNull { has(ctx, packageName, it) }
+        if (receiver == null) { Log.w(TAG, "$packageName has no receiver to wake it by"); return false }
+        val command = PrivilegedCommand.WakeApp(packageName, receiver)
+        val r = command.run()
+        val ok = command.succeeded(r)
+        if (!ok) Log.w(TAG, "$packageName not woken (${r.outcome}): ${r.output}")
+        return ok
+    }
+
+    /** Whether [pkg] has [receiver], switched on, for its action: am would send to one that isn't there too. */
+    @SuppressLint("QueryPermissionsNeeded")
+    private fun has(ctx: Context, pkg: String, receiver: PrivilegedCommand.WakeReceiver): Boolean = runCatching {
+        ctx.packageManager.queryBroadcastReceivers(Intent(receiver.action).setClassName(pkg, receiver.className), 0).isNotEmpty()
+    }.getOrDefault(false)
+
     override fun showVoiceSession(packageName: String): Boolean {
         val ctx = callerContext() ?: return false
         if (!mayLaunch(ctx, packageName)) return false

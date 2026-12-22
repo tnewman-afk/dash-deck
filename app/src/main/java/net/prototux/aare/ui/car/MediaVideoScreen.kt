@@ -25,6 +25,7 @@ import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,6 +46,7 @@ import net.prototux.aare.R
 import net.prototux.aare.host.CarRuntime
 import net.prototux.aare.ui.rememberPrivileged
 import net.prototux.aare.media.AppBadge
+import net.prototux.aare.media.LocalOpenOwnApp
 import net.prototux.aare.media.MediaApp
 
 /** What a media app's screen shows: AARE's player, the app's own screen (its video), or the cover art. */
@@ -74,10 +76,13 @@ internal fun MediaVideoScreen(runtime: CarRuntime, app: MediaApp, driving: Boole
     val launcherAvailable = rememberPrivileged(runtime.context).appLauncher
     var open by remember(app.packageName) { mutableStateOf(false) }
     var fullScreen by remember(app.packageName) { mutableStateOf(false) }
-    val view = mediaVideoView(open && enabled, driving)
+    // Opened because the app refuses AARE's own screens: its own is all there is, whatever the video setting.
+    var ownApp by remember(app.packageName) { mutableStateOf(false) }
+    val view = mediaVideoView(open && (enabled || ownApp), driving)
     if (view == MediaVideoView.PLAYER) {
         val show = if (mediaVideoOffered(enabled, launcherAvailable, driving)) ({ open = true; fullScreen = false }) else null
-        runtime.media.Screen(app, driving, modifier, show)
+        val openOwn = if (launcherAvailable && !driving) ({ ownApp = true; open = true; fullScreen = true }) else null
+        CompositionLocalProvider(LocalOpenOwnApp provides openOwn) { runtime.media.Screen(app, driving, modifier, show) }
         return
     }
     val np = runtime.ui.nowPlaying?.takeIf { it.appId == CarRuntime.mediaId(app.packageName) }

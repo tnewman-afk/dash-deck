@@ -264,6 +264,7 @@ private fun BrowseBody(hub: DefaultMediaHub, ui: MediaUi, status: MediaConnectio
                 error,
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 onRetry = if (status is MediaConnection.Status.Failed) ui.connection::retry else null,
+                onOpenApp = LocalOpenOwnApp.current.takeIf { (status as? MediaConnection.Status.Failed)?.refused == true },
             )
         }
         when {

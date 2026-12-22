@@ -58,6 +58,12 @@ interface ILaunchHost {
      */
     void keyboardInCar(boolean inCar) = 8;
 
+    /**
+     * Starts [packageName]'s process, so that it can be connected to where the system keeps one app
+     * from starting another (HyperOS). An installed package only. False if it wasn't started.
+     */
+    boolean wakeApp(String packageName) = 20;
+
     /** Turns the phone's location on or off, as the shell may. False if it can't. */
     boolean setLocationEnabled(boolean on) = 15;
 
