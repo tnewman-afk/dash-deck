@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -58,7 +59,8 @@ internal object Hero {
 @Composable
 internal fun RoadBackdrop(connected: Boolean, modifier: Modifier) {
     Canvas(modifier.background(Brush.verticalGradient(listOf(Hero.top, Hero.bottom)))) {
-        val horizon = size.height * 0.42f
+        // Under the text, which starts at the top: only the buttons share the road's half.
+        val horizon = size.height * 0.60f
         val vanishing = Offset(size.width * 0.80f, horizon)
         val glow = if (connected) 0.55f else 0.22f
         drawCircle(
@@ -66,9 +68,10 @@ internal fun RoadBackdrop(connected: Boolean, modifier: Modifier) {
             radius = size.width * 0.42f, center = vanishing,
         )
         val line = Hero.muted.copy(alpha = 0.16f)
-        drawLine(line, Offset(0f, horizon), Offset(size.width, horizon), strokeWidth = 1.dp.toPx())
+        drawLine(Brush.horizontalGradient(0.35f to Color.Transparent, 0.8f to Hero.muted.copy(alpha = 0.28f), 1f to Color.Transparent),
+            Offset(0f, horizon), Offset(size.width, horizon), strokeWidth = 1.dp.toPx())
         // The edges of the road, then its centre dashes, growing towards the driver.
-        for (x in listOf(0.30f, 1.30f)) {
+        for (x in listOf(0.52f, 1.08f)) {
             drawLine(line, vanishing, Offset(size.width * x, size.height), strokeWidth = 2.dp.toPx())
         }
         for ((from, to) in listOf(0.10f to 0.18f, 0.28f to 0.42f, 0.56f to 0.78f)) {
@@ -79,6 +82,17 @@ internal fun RoadBackdrop(connected: Boolean, modifier: Modifier) {
                 strokeWidth = (1.5f + 5f * to).dp.toPx(), cap = StrokeCap.Round,
             )
         }
+    }
+}
+
+/** A block of the home screen with the gap to the next one, and neither while it has nothing to show. */
+@Composable
+internal fun HomeBlock(content: @Composable () -> Unit) = Layout(content) { measurables, constraints ->
+    val blocks = measurables.map { it.measure(constraints.copy(minHeight = 0)) }
+    val height = blocks.sumOf { it.height }
+    layout(constraints.maxWidth, if (height == 0) 0 else height + 16.dp.roundToPx()) {
+        var y = 0
+        blocks.forEach { it.placeRelative(0, y); y += it.height }
     }
 }
 

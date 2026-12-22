@@ -3,7 +3,7 @@
 <resources>
     <string name="dashdeck_credit" translatable="false">DashDeck is a modified version of AARE by prototux and its contributors, thanked below. Licensed under GPL-3.0-or-later, like AARE. The links here are to the original project: please don\'t report DashDeck\'s bugs there.</string>
     <string name="hyperos_title" translatable="false">Xiaomi background limits</string>
-    <string name="hyperos_subtitle" translatable="false">HyperOS stops DashDeck from starting with the car and from opening its screens. Allow Autostart, Show on Lock screen and Open new windows while running in the background</string>
+    <string name="hyperos_subtitle" translatable="false">Lets the car start DashDeck, and its screens open from the background: Autostart, Lock screen, background windows</string>
     <string name="hyperos_autostart" translatable="false">Autostart (HyperOS)</string>
     <string name="hyperos_lock_screen" translatable="false">Show on Lock screen (HyperOS)</string>
     <string name="hyperos_background_start" translatable="false">Open windows from the background (HyperOS)</string>

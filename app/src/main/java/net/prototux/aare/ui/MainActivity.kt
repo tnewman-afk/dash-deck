@@ -288,17 +288,16 @@ private fun Home() {
             LazyColumn(
                 Modifier.fillMaxSize().systemBarsPadding(),
                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                item { Header() }
-                item { UpdateBanner() }
-                item { CertificateExpiryBanner() }
-                item { StatusCard(state) }
-                item { Setup(state, refresh, { refresh++ }) { page = it } }
-                item { NavigationSetupCard(settings, refresh) }
+                item { HomeBlock { Header() } }
+                item { HomeBlock { UpdateBanner() } }
+                item { HomeBlock { CertificateExpiryBanner() } }
+                item { HomeBlock { StatusCard(state) } }
+                item { HomeBlock { Setup(state, refresh, { refresh++ }) { page = it } } }
+                item { HomeBlock { NavigationSetupCard(settings, refresh) } }
                 items(Page.TILES.chunked(2)) { pair ->
                     // As tall as the taller of the two, whose text may wrap once more.
-                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Row(Modifier.fillMaxWidth().padding(bottom = 16.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                         pair.forEach { p ->
                             PageTile(stringResource(p.titleRes), stringResource(p.subtitleRes), p.icon, Modifier.weight(1f).fillMaxHeight()) { page = p }
                         }
@@ -630,7 +629,7 @@ internal fun Check(title: String, subtitle: String, done: Boolean, onClick: () -
             Text(title, style = MaterialTheme.typography.bodyLarge)
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (!done) Text(stringResource(R.string.setup_action_set_up), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+        if (!done) Text(stringResource(R.string.setup_action_set_up), Modifier.padding(start = 14.dp), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
     }
 }
 
