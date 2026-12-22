@@ -25,7 +25,7 @@ class Settings(context: Context) {
 
     /** Write the protocol frame trace to the in-app connection log too, to capture it without adb. */
     var verboseProtocolLog: Boolean
-        get() = prefs.getBoolean("verbose_protocol_log", false)
+        get() = prefs.getBoolean("verbose_protocol_log", true)
         set(v) = prefs.edit { putBoolean("verbose_protocol_log", v) }
 
     /** Copy everything AARE logs to text files (see [net.prototux.aare.devlog.DevLog]); off deletes them. */
@@ -540,6 +540,11 @@ class Settings(context: Context) {
     var standaloneApps: Boolean
         get() = prefs.getBoolean("standalone_apps", false)
         set(v) = prefs.edit { putBoolean("standalone_apps", v) }
+
+    /** The setup made file transfer the phone's USB default (SetupStep.USB_MODE), which only the shell can read back. */
+    var usbDefaultSet: Boolean
+        get() = prefs.getBoolean("usb_default_set", false)
+        set(v) = prefs.edit { putBoolean("usb_default_set", v) }
 
     /** "Set up everything" ran once: what only one feature needs isn't offered on the home screen again. */
     var setupExtrasOffered: Boolean

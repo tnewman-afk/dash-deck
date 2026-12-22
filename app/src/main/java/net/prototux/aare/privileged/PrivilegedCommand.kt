@@ -20,6 +20,9 @@ sealed class PrivilegedCommand(
     /** Turns the phone's location on or off. */
     class LocationEnabled(on: Boolean) : PrivilegedCommand(listOf("cmd", "location", "set-location-enabled", on.toString()), 10_000)
 
+    /** The phone's USB on file transfer now. Debugging, if on, stays on beside it. */
+    data object UsbFileTransfer : PrivilegedCommand(listOf("svc", "usb", "setFunctions", "mtp"), 10_000)
+
     /** Wakes the phone's screen, which keeps a virtual display active. Answers at once. */
     data object Wakeup : PrivilegedCommand(listOf("/system/bin/cmd", "power", "wakeup"), 5_000)
 

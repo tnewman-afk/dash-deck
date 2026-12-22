@@ -325,6 +325,13 @@ class LaunchHostService : ILaunchHost.Stub {
         return ok
     }
 
+    override fun usbFileTransfer(): Boolean {
+        val r = PrivilegedCommand.UsbFileTransfer.run()
+        val ok = PrivilegedCommand.UsbFileTransfer.succeeded(r)
+        if (!ok) Log.w(TAG, "USB not switched (${r.outcome}): ${r.output}")
+        return ok
+    }
+
     override fun wakeApp(packageName: String): Boolean {
         val ctx = callerContext() ?: return false
         if (!mayLaunch(ctx, packageName)) return false

@@ -71,6 +71,13 @@ object ShizukuSetup {
     /** Android then gives a screen capture the app asks for without its dialog. */
     fun allowScreenCapture(pkg: String, userId: Int) = listOf("cmd", "appops", "set", "--user", "$userId", pkg, "PROJECT_MEDIA", "allow")
 
+    /** Developer options' "Default USB configuration": what the phone offers when plugged in, unlocked. */
+    val DEFAULT_FILE_TRANSFER = listOf("svc", "usb", "setScreenUnlockedFunctions", "mtp")
+    /** Prints the whole USB state, the default among it. */
+    val USB_STATE = listOf("dumpsys", "usb")
+    fun defaultsToFiles(state: String): Boolean =
+        state.lineSequence().any { it.trim().startsWith("screen_unlocked_functions=") && it.contains("MTP") }
+
     private const val SERVICES = "enabled_accessibility_services"
     fun readAccessibility(userId: Int) = listOf("cmd", "settings", "get", "--user", "$userId", "secure", SERVICES)
     fun writeAccessibility(services: String, userId: Int) = listOf("cmd", "settings", "put", "--user", "$userId", "secure", SERVICES, services)

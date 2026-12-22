@@ -11,7 +11,7 @@ import net.prototux.aare.permissions.Capability
 /**
  * Everything "Set up everything" sees to, in the order it is done and shown: what each is for, how
  * to allow it by hand, and the screen where that is done. Whether one is allowed is always asked of
- * the phone ([granted]), never taken from a command that said it worked.
+ * the phone ([granted]), never taken from a command that said it worked (but see [USB_MODE]).
  */
 enum class SetupStep(
     @StringRes val title: Int,
@@ -37,6 +37,12 @@ enum class SetupStep(
     BATTERY(R.string.step_battery, R.string.step_battery_why, R.string.step_battery_how, essential = true) {
         override fun applies(context: Context) = HyperOs.onThisPhone(context)
         override fun granted(context: Context) = HyperOs.batteryExempt(context)
+    },
+    /** The one the app can't read back itself: the helper does, and the setting remembers it. By hand, opening the page counts. */
+    USB_MODE(R.string.step_usb, R.string.step_usb_why, R.string.step_usb_how, essential = true) {
+        override fun granted(context: Context) = net.prototux.aare.Settings(context).usbDefaultSet
+        override fun screen(context: Context) = Intent(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
+        override fun opened(context: Context) { net.prototux.aare.Settings(context).usbDefaultSet = true }
     },
     LOCATION_ALWAYS(R.string.step_location, R.string.step_location_why, R.string.step_location_how, essential = false) {
         override fun applies(context: Context) = Capability.BACKGROUND_LOCATION.appliesOn(Build.VERSION.SDK_INT)
@@ -64,6 +70,9 @@ enum class SetupStep(
     abstract fun granted(context: Context): Boolean
     /** Where it is allowed by hand; the app's own page in the system settings unless there is a closer one. */
     open fun screen(context: Context): Intent? = Capability.appDetails(context)
+
+    /** The user went to [screen] for it from the guide. */
+    open fun opened(context: Context) {}
 
     companion object {
         fun missing(context: Context): List<SetupStep> = missing({ it.applies(context) }, { it.granted(context) })

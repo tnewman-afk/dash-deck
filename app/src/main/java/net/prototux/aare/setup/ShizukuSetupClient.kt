@@ -5,6 +5,7 @@ import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import net.prototux.aare.DiagLog
+import net.prototux.aare.Settings
 import net.prototux.aare.R
 import net.prototux.aare.permissions.Capability
 import net.prototux.aare.privileged.HelperBinding
@@ -42,6 +43,7 @@ class ShizukuSetupClient(context: Context) {
             SetupStep.NOTIFICATIONS -> listOf(s::allowNotificationListener)
             SetupStep.HYPEROS -> HyperOs.off(context).map { op -> { s.allowHyperOsOp(op.code) } }
             SetupStep.BATTERY -> listOf(s::exemptFromBattery)
+            SetupStep.USB_MODE -> listOf({ s.defaultFileTransfer().also { Settings(context).usbDefaultSet = it.getInt(ShellSetupService.KEY_EXIT, -1) == 0 } })
             SetupStep.LOCATION_ALWAYS -> listOf({ s.grantPermission(android.Manifest.permission.ACCESS_BACKGROUND_LOCATION) })
             SetupStep.DO_NOT_DISTURB -> listOf(s::allowDoNotDisturb)
             SetupStep.TOUCH -> listOf(s::enableTouchService)

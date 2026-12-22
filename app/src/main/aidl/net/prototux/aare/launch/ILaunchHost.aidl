@@ -64,6 +64,9 @@ interface ILaunchHost {
      */
     boolean wakeApp(String packageName) = 20;
 
+    /** Puts the phone's USB on file transfer, for a car that ignores it otherwise. */
+    boolean usbFileTransfer() = 21;
+
     /** Turns the phone's location on or off, as the shell may. False if it can't. */
     boolean setLocationEnabled(boolean on) = 15;
 

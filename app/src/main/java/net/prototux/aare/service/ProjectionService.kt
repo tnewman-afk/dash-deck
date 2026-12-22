@@ -705,6 +705,16 @@ class ProjectionService : Service() {
         _state.update { it.copy(connected = true, transport = transport.name, certificate = cert.name, lastError = null) }
         s.start()
         startLocationBridge()
+        hideFromRecents(this, true)
+        if (kind == LinkKind.USB) main.postDelayed({
+            // Plugged in and opened, but the car hasn't said a word: it may be asking the driver.
+            if (session === s && !s.reachedHeadUnit) {
+                val waiting = getString(R.string.usb_waiting_for_car)
+                log("USB: the link is open, the car hasn't started talking yet")
+                _state.update { it.copy(status = waiting) }
+                updateNotification(waiting)
+            }
+        }, CAR_SILENT_MS)
         // An update or a restart took the screen-capture consent with the service: take it back now if
         // Android gives it without asking. Android may refuse the start from the background (a car
         // that isn't associated as a companion device, USB): then opening AARE takes it back.
@@ -803,6 +813,7 @@ class ProjectionService : Service() {
             }
             pinRefusal?.let { log("head unit ${ProtocolTrace.peer(it.peerKey)} showed certificate SHA-256 ${it.fingerprint}") }
             log("disconnected: $why")
+            hideFromRecents(this@ProjectionService, false)
             _state.update { it.copy(connected = false, status = getString(R.string.notif_status_not_connected), video = "", lastError = why.takeIf { r -> "stopped" !in r && "ended" !in r },
                 // A later attempt that fails otherwise (USB retries every few seconds) keeps the Trust button.
                 pendingTrust = pinRefusal ?: it.pendingTrust) }
@@ -1130,6 +1141,8 @@ class ProjectionService : Service() {
         internal const val WIRELESS_RETRIES_WHILE_CONNECTED = 9
         /** LAN sessions kept listening after dropping before the version exchange, before giving up on it. */
         private const val LAN_VERSION_DROP_RETRIES = 2
+        /** A car that starts by itself has by then. */
+        private const val CAR_SILENT_MS = 4_000L
         const val ACTION_USB = "net.prototux.aare.USB"
         const val ACTION_USB_PERMISSION = "net.prototux.aare.USB_PERMISSION"
         const val ACTION_IDLE = "net.prototux.aare.IDLE"
@@ -1145,6 +1158,14 @@ class ProjectionService : Service() {
 
         private val _state = MutableStateFlow(State())
         val state: StateFlow<State> = _state
+
+        /**
+         * Out of the recent apps while a car is connected: HyperOS (and other makers' Android) ends an
+         * app swiped away there, service and car connection with it. The notification still opens it.
+         */
+        fun hideFromRecents(context: Context, hidden: Boolean) {
+            runCatching { context.getSystemService(android.app.ActivityManager::class.java).appTasks.forEach { it.setExcludeFromRecents(hidden) } }
+        }
 
         /**
          * Trusts a refused head unit certificate, from the notification's Trust action or the app's

@@ -210,6 +210,8 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         UpdateChecker.refresh(this)
+        // Opened during a drive: this screen is a new task then.
+        ProjectionService.hideFromRecents(this, ProjectionService.state.value.connected)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

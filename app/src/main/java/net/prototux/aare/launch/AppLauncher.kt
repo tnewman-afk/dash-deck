@@ -79,6 +79,10 @@ class AppLauncher(private val context: Context, private val key: String, private
     fun startLocationBridge(): Boolean =
         runCatching { host?.startLocationBridge() ?: false }.onFailure { Log.w(TAG, "startLocationBridge", it) }.getOrDefault(false)
 
+    /** Put the phone's USB on file transfer through the helper ([ILaunchHost.usbFileTransfer]); false if it can't. */
+    fun usbFileTransfer(): Boolean =
+        runCatching { host?.usbFileTransfer() ?: false }.onFailure { Log.w(TAG, "usbFileTransfer", it) }.getOrDefault(false)
+
     /** Start [pkg]'s process through the helper ([ILaunchHost.wakeApp]); false if it can't. */
     fun wakeApp(pkg: String): Boolean =
         runCatching { host?.wakeApp(pkg) ?: false }.onFailure { Log.w(TAG, "wakeApp", it) }.getOrDefault(false)
