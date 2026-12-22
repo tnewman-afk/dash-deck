@@ -45,6 +45,9 @@ Remove or disable AARE and Google's Android Auto: only one app can answer a car.
   its USB is on file transfer. When a car ignores the phone, DashDeck turns that on for that one
   connection. It never touches *Default USB configuration*: anything but *No data transfer* there
   restarts adb at every lock, and Shizuku stops with it.
+- **Cars that speak only once (Nissan):** they start talking within a moment of the link coming up, and
+  not again. A link the car stays silent on for 8 seconds, stops halfway on, or was refused on before you
+  tapped **Trust** is restarted for you, as if the cable had been replugged.
 - **Not ended by a swipe:** HyperOS ends an app swiped out of the recent ones. DashDeck isn't listed there
   while a car is connected. *Clear all* still ends it.
 - **Cars that ask first (Nissan and others over USB):** a car just plugged in gets a minute to start

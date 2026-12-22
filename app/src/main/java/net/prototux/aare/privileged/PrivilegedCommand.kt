@@ -23,6 +23,9 @@ sealed class PrivilegedCommand(
     /** The phone's USB on file transfer now. Debugging, if on, stays on beside it. */
     data object UsbFileTransfer : PrivilegedCommand(listOf("svc", "usb", "setFunctions", "mtp"), 10_000)
 
+    /** Unplugs the phone and plugs it back in, as far as the car can tell: a car talks once per link. */
+    data object UsbRestart : PrivilegedCommand(listOf("svc", "usb", "setFunctions"), 10_000)
+
     /** Wakes the phone's screen, which keeps a virtual display active. Answers at once. */
     data object Wakeup : PrivilegedCommand(listOf("/system/bin/cmd", "power", "wakeup"), 5_000)
 

@@ -332,6 +332,13 @@ class LaunchHostService : ILaunchHost.Stub {
         return ok
     }
 
+    override fun usbRestart(): Boolean {
+        val r = PrivilegedCommand.UsbRestart.run()
+        val ok = PrivilegedCommand.UsbRestart.succeeded(r)
+        if (!ok) Log.w(TAG, "USB not restarted (${r.outcome}): ${r.output}")
+        return ok
+    }
+
     override fun wakeApp(packageName: String): Boolean {
         val ctx = callerContext() ?: return false
         if (!mayLaunch(ctx, packageName)) return false

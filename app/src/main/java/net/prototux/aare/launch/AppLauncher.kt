@@ -83,6 +83,10 @@ class AppLauncher(private val context: Context, private val key: String, private
     fun usbFileTransfer(): Boolean =
         runCatching { host?.usbFileTransfer() ?: false }.onFailure { Log.w(TAG, "usbFileTransfer", it) }.getOrDefault(false)
 
+    /** Replug the cable, as far as the car can tell ([ILaunchHost.usbRestart]); false if it can't. */
+    fun usbRestart(): Boolean =
+        runCatching { host?.usbRestart() ?: false }.onFailure { Log.w(TAG, "usbRestart", it) }.getOrDefault(false)
+
     /** Start [pkg]'s process through the helper ([ILaunchHost.wakeApp]); false if it can't. */
     fun wakeApp(pkg: String): Boolean =
         runCatching { host?.wakeApp(pkg) ?: false }.onFailure { Log.w(TAG, "wakeApp", it) }.getOrDefault(false)

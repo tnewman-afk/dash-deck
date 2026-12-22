@@ -35,18 +35,36 @@ object CarUsb {
     private val main = Handler(Looper.getMainLooper())
     private var switchedAt = 0L
 
-    /** A host is there (a charger never is) and wants nothing of what the phone offers. */
-    fun ignored(connected: Boolean, configured: Boolean, accessory: Boolean, mtp: Boolean): Boolean =
-        connected && !configured && !accessory && !mtp
+    /**
+     * The car has the phone as an accessory, link up. Android lists the accessory for seconds after
+     * the link dropped, and opening it then got in the way of the link coming back (Leaf, 22 Dec
+     * 2026). True until Android has said anything, for a phone that never does.
+     */
+    @Volatile var accessoryUp = true
+        private set
+    private var lastState = ""
+    private val restarts = ArrayDeque<Long>()
+
+    /** A host is there (a charger never is) and wants nothing of what the phone offers. Never while the phone shares its internet over USB: that isn't a car, and switching would cut it off. */
+    fun ignored(connected: Boolean, configured: Boolean, accessory: Boolean, mtp: Boolean, tethering: Boolean = false): Boolean =
+        connected && !configured && !accessory && !mtp && !tethering
 
     fun watch(context: Context) {
         val app = context.applicationContext
         val switch = Runnable { offerFiles(app) }
+        val stuck = Runnable { restartLink(app, "the car stopped halfway through connecting") }
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) {
                 main.removeCallbacks(switch)
+                main.removeCallbacks(stuck)
                 fun on(key: String) = i.getBooleanExtra(key, false)
-                if (ignored(on("connected"), on("configured"), on("accessory"), on("mtp"))) main.postDelayed(switch, SETTLE_MS)
+                accessoryUp = on("connected") && on("configured") && on("accessory")
+                val state = listOf("connected", "configured", "accessory", "mtp").filter(::on).joinToString("+").ifEmpty { "nothing" }
+                // Only what concerns a car: a charger or a computer isn't worth a line.
+                if (state != lastState && ("accessory" in state || "accessory" in lastState)) DiagLog.add("USB link: $state")
+                lastState = state
+                if (on("connected") && !on("configured") && on("accessory")) main.postDelayed(stuck, SETTLE_MS)
+                if (ignored(on("connected"), on("configured"), on("accessory"), on("mtp"), on("rndis") || on("ncm"))) main.postDelayed(switch, SETTLE_MS)
             }
         }
         // Sticky: a car already plugged in is told of at once.
@@ -67,6 +85,28 @@ object CarUsb {
             if (!ok) byHand(context)
         }
     }
+
+    /**
+     * Has the car start over, through Shizuku or root. A car opens the talk once per link, at once:
+     * one that found nobody listening then (Android was still asking for the permission) or was hung
+     * up on (its certificate wasn't trusted yet) stays silent until the cable is replugged. At most
+     * [MAX_RESTARTS] a minute, so that a car asking its driver something gets to finish.
+     */
+    fun restartLink(context: Context, why: String): Boolean {
+        val now = SystemClock.elapsedRealtime()
+        synchronized(restarts) {
+            while (restarts.isNotEmpty() && now - restarts.first() > 60_000L) restarts.removeFirst()
+            if (restarts.size >= MAX_RESTARTS || !Privileged.now(context).appLauncher) return false
+            restarts.addLast(now)
+        }
+        thread(name = "aare-usb-restart", isDaemon = true) {
+            val ok = AppLauncher.command(context) { it.usbRestart() }
+            DiagLog.add("USB: $why; ${if (ok) "restarted the link" else "the link could not be restarted, replug the cable"}")
+        }
+        return true
+    }
+
+    private const val MAX_RESTARTS = 2
 
     private fun byHand(context: Context) {
         DiagLog.add("USB: the car ignores the phone as it is; asked for File transfer by hand")

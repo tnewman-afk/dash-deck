@@ -67,6 +67,9 @@ interface ILaunchHost {
     /** Puts the phone's USB on file transfer, for a car that ignores it otherwise. */
     boolean usbFileTransfer() = 21;
 
+    /** Drops the USB link and raises it again, as replugging the cable would. */
+    boolean usbRestart() = 22;
+
     /** Turns the phone's location on or off, as the shell may. False if it can't. */
     boolean setLocationEnabled(boolean on) = 15;
 

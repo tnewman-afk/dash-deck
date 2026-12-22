@@ -581,12 +581,22 @@ class ProjectionService : Service() {
     private fun openUsb(accessory: UsbAccessory, retryOpen: Boolean = true) {
         // A head unit back after a drop is announced twice (its re-attach, and our wait for it).
         val current = session
+        val current0 = usbAccessory
         if (current != null && UsbReattach.same(usbAccessory, accessory) &&
             !replacesSession(LinkKind.USB, sessionInfo?.kind, current.reachedHeadUnit, SystemClock.elapsedRealtime() - sessionStart)) {
             log("USB: already connected to this head unit")
             return
         }
         usbAccessory = accessory
+        if (current != null && sessionInfo?.kind == LinkKind.USB && UsbReattach.same(current0, accessory)) {
+            // The old link's file is let go first: closed after the new one was opened, it took that down too.
+            log("replacing a USB link that never reached the head unit")
+            session = null
+            current.stop()
+            releaseWakeLock()
+            main.postDelayed({ if (session == null && UsbReattach.same(usbAccessory, accessory)) openUsb(accessory) }, REOPEN_AFTER_MS)
+            return
+        }
         val usb = getSystemService(UsbManager::class.java)
         // Some phones (Samsung) don't grant the permission with USB_ACCESSORY_ATTACHED: opening
         // then fails with "User has not given permission to accessory". Ask, and open once granted.
@@ -715,6 +725,9 @@ class ProjectionService : Service() {
                 updateNotification(waiting)
             }
         }, CAR_SILENT_MS)
+        if (kind == LinkKind.USB) main.postDelayed({
+            if (session === s && !s.reachedHeadUnit) net.prototux.aare.transport.CarUsb.restartLink(this, "the car said nothing")
+        }, CAR_LOST_MS)
         // An update or a restart took the screen-capture consent with the service: take it back now if
         // Android gives it without asking. Android may refuse the start from the background (a car
         // that isn't associated as a companion device, USB): then opening AARE takes it back.
@@ -868,7 +881,7 @@ class ProjectionService : Service() {
                 val back = runCatching { usb.accessoryList?.firstOrNull { UsbReattach.id(it) == wanted } }.getOrNull()
                 val permitted = back != null && runCatching { usb.hasPermission(back) }.getOrDefault(false)
                 val waited = SystemClock.elapsedRealtime() - since
-                when (UsbReattach.next(back != null, permitted, waited)) {
+                when (UsbReattach.next(back != null && net.prototux.aare.transport.CarUsb.accessoryUp, permitted, waited)) {
                     UsbReattach.Step.WAIT -> main.postDelayed(this, UsbReattach.LOOK_EVERY_MS)
                     UsbReattach.Step.OPEN, UsbReattach.Step.ASK -> {
                         usbWait = null
@@ -1144,6 +1157,9 @@ class ProjectionService : Service() {
         private const val LAN_VERSION_DROP_RETRIES = 2
         /** A car that starts by itself has by then. */
         private const val CAR_SILENT_MS = 4_000L
+        /** A car still silent by then isn't going to start on this link (CarUsb.restartLink). */
+        private const val CAR_LOST_MS = 8_000L
+        private const val REOPEN_AFTER_MS = 100L
         const val ACTION_USB = "net.prototux.aare.USB"
         const val ACTION_USB_PERMISSION = "net.prototux.aare.USB_PERMISSION"
         const val ACTION_IDLE = "net.prototux.aare.IDLE"
@@ -1176,9 +1192,10 @@ class ProjectionService : Service() {
             PinnedHeadUnits(context).add(peerKey, sha256)
             context.getSystemService(NotificationManager::class.java).cancel(TrustReceiver.NOTIFICATION_ID)
             _state.update { s -> s.copy(pendingTrust = null, lastError = s.lastError.takeIf { s.pendingTrust == null }) }
-            // The car is usually still plugged in, waiting: connect now rather than at the next replug.
-            // Another car's link, or none, is left alone; the notification's tap may start a service.
-            if (peerKey.startsWith(UsbPeerKey.PREFIX)) runCatching { probeUsb(context) }.onFailure { DiagLog.add("USB: not reconnected after Trust: ${it.message}") }
+            // The car is still plugged in, but won't talk again on the link it was refused on.
+            if (peerKey.startsWith(UsbPeerKey.PREFIX) && net.prototux.aare.transport.CarUsb.accessoryUp &&
+                !net.prototux.aare.transport.CarUsb.restartLink(context, "the car is trusted now"))
+                _state.update { it.copy(status = context.getString(R.string.usb_replug)) }
         }
 
         /**

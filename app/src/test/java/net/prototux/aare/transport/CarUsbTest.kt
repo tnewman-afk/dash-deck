@@ -13,6 +13,7 @@ class CarUsbTest {
         assertFalse("a charger, or nothing", CarUsb.ignored(connected = false, configured = false, accessory = false, mtp = false))
         assertFalse("a computer", CarUsb.ignored(connected = true, configured = true, accessory = false, mtp = false))
         assertFalse("switching to Android Auto", CarUsb.ignored(connected = true, configured = false, accessory = true, mtp = false))
+        assertFalse("sharing the internet", CarUsb.ignored(connected = true, configured = false, accessory = false, mtp = false, tethering = true))
         assertFalse("already offered", CarUsb.ignored(connected = true, configured = false, accessory = false, mtp = true))
     }
 }
