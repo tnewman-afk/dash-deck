@@ -396,7 +396,7 @@ class CarAppConnection(
 
         override fun onServiceDisconnected(name: ComponentName) = onAppDied()
         override fun onBindingDied(name: ComponentName) = onAppDied()
-        override fun onNullBinding(name: ComponentName) = fail(context.getString(R.string.carapp_error_refused, info.label), "it refused the binding")
+        override fun onNullBinding(name: ComponentName) = fail(context.getString(R.string.carapp_error_refused, info.label), "it refused the binding", refused = true)
     }
 
     /** Reports the death of [binder] to the session that is running now, and to no later one. */
@@ -564,7 +564,12 @@ class CarAppConnection(
     }
 
     /** [message] is shown on the car screen; [reason] goes to the log, without the app's own text. */
-    private fun fail(message: String, reason: String) {
+    /** Failed because the app turns AARE away, or doesn't answer it: its own screen may still work. */
+    var refused = false
+        private set
+
+    private fun fail(message: String, reason: String, refused: Boolean = false) {
+        this.refused = refused
         Log.w(TAG, "${info.packageName}: $message")
         DiagLog.add("car apps: ${info.packageName} didn't start: $reason")
         cleanup()
@@ -650,7 +655,7 @@ class CarAppConnection(
             fail(
                 if (refusesOtherHosts(message)) context.getString(R.string.carapp_error_google_only, info.label)
                 else context.getString(R.string.carapp_error_cant_start, info.label, message.lineSequence().first().take(120)),
-                startFailureReason(call, message),
+                startFailureReason(call, message), refused = refusesOtherHosts(message),
             )
         }
     }

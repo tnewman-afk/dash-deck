@@ -38,7 +38,7 @@ import net.prototux.aare.ui.car.carClickable
 @Composable
 internal fun SearchView(ui: MediaUi, driving: Boolean) {
     if (driving) {
-        Placeholder(stringResource(R.string.search_parked_only), loading = false, icon = Icons.Rounded.Search)
+        Placeholder(stringResource(R.string.search_parked_only), loading = false, icon = Icons.Rounded.Search, whileDriving = true)
         return
     }
     CarKeyboard(

@@ -158,7 +158,7 @@ private fun BrowserContent(runtime: CarRuntime, driving: Boolean, startUrl: Stri
 
     Box(modifier.background(Color.Black)) {
         if (driving) {
-            Placeholder(stringResource(R.string.browser_paused_driving), loading = false, icon = Icons.Rounded.PauseCircle)
+            Placeholder(stringResource(R.string.browser_paused_driving), loading = false, icon = Icons.Rounded.PauseCircle, whileDriving = true)
             return@Box
         }
         Column(Modifier.fillMaxSize()) {

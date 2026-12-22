@@ -1293,6 +1293,7 @@ class CarSession(
     /** The phone's location on when connected and off afterwards, each if chosen. */
     private val locationSwitch = PhoneLocationSwitch(context)
 
+    private var lastDrivingStatus = -1
     private val sensorListener = object : SensorChannel.Listener {
         override fun onSensors(batch: SensorBatch) {
             CarData.update(batch) // every sensor, for car apps and the assistant
@@ -1329,7 +1330,14 @@ class CarSession(
                 main.post { runtime.carNightMode(n.nightMode) }
             }
             batch.drivingStatusDataList.lastOrNull()?.let { d ->
+                if (d.status != lastDrivingStatus) DiagLog.add("driving: status ${d.status}, ${CarData.state.value.let { "gear ${it.gearName}, handbrake ${it.parkingBrake?.value}, speed ${it.speed?.value?.metersPerSecond}" }}")
+                lastDrivingStatus = d.status
                 main.post { runtime.carDriving(d.status != 0) }
+            }
+            if (batch.gearDataCount > 0 || batch.parkingBrakeDataCount > 0 || batch.speedDataCount > 0) {
+                val car = CarData.state.value
+                val held = net.prototux.aare.host.ParkedClaim.held(car.gear?.value == 101, car.parkingBrake?.value == true, car.speed?.value?.metersPerSecond)
+                main.post { runtime.carHeld(held) }
             }
         }
     }

@@ -332,6 +332,15 @@ class LaunchHostService : ILaunchHost.Stub {
         return ok
     }
 
+    override fun showsApp(): Boolean = runCatching {
+        val tasks = Class.forName("android.app.ActivityTaskManager").getMethod("getService").invoke(null)
+        val all = Class.forName("android.app.IActivityTaskManager").getMethod("getAllRootTaskInfos").invoke(tasks) as List<*>
+        all.any { task ->
+            val type = task!!.javaClass
+            type.getField("displayId").getInt(task) == displayId && type.getField("baseActivity").get(task) != null
+        }
+    }.onFailure { Log.w(TAG, "tasks not read: $it") }.getOrDefault(true)
+
     override fun usbRestart(): Boolean {
         val r = PrivilegedCommand.UsbRestart.run()
         val ok = PrivilegedCommand.UsbRestart.succeeded(r)

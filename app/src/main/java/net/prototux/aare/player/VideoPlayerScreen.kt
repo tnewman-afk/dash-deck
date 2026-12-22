@@ -399,7 +399,7 @@ fun VideoPlayerScreen(
     Box(modifier.background(Color.Black).clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { pokes++ }) {
         when {
             error != null -> Placeholder(stringResource(R.string.video_error, error!!), loading = false, icon = Icons.Rounded.Movie)
-            driving -> Placeholder(stringResource(R.string.video_paused_driving), loading = false, icon = Icons.Rounded.Movie)
+            driving -> Placeholder(stringResource(R.string.video_paused_driving), loading = false, icon = Icons.Rounded.Movie, whileDriving = true)
             else -> {
                 AndroidView(
                     factory = { ctx -> VideoFrame(ctx).also { player.setVideoSurfaceView(it.surface) } },

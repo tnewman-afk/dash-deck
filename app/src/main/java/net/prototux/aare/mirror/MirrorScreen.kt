@@ -125,7 +125,7 @@ internal fun MirrorScreen(runtime: CarRuntime, driving: Boolean, modifier: Modif
             !allowed -> Placeholder(
                 if (MirrorTouchService.instance == null) stringResource(R.string.mirror_driving_no_accessibility)
                 else stringResource(R.string.mirror_driving_nav_only),
-                loading = false, icon = Icons.Rounded.PauseCircle)
+                loading = false, icon = Icons.Rounded.PauseCircle, whileDriving = true)
             !mirroring -> Placeholder(stringResource(if (consent) R.string.mirror_capture_failed else R.string.mirror_need_screen_capture),
                 loading = false, icon = Icons.Rounded.PhoneAndroid, modifier = Modifier.background(Color.Black))
             MirrorTouchService.instance == null -> Placeholder(stringResource(R.string.mirror_need_accessibility),

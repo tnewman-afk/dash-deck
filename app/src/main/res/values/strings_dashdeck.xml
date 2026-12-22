@@ -33,6 +33,9 @@
     <string name="step_battery_why" translatable="false">HyperOS otherwise closes DashDeck during a drive.</string>
     <string name="step_battery_how" translatable="false">Tap Power (Battery on some versions), then No restrictions.</string>
     <string name="usb_waiting_for_car" translatable="false">Waiting for the car. Look at its screen: tap Android Auto there, or answer its question. Keep the cable in</string>
+    <string name="parked_button" translatable="false">I\'m parked</string>
+    <string name="parked_on_title" translatable="false">Driving limits off</string>
+    <string name="parked_on_text" translatable="false">Everything stays available until you turn off Passenger mode in Settings</string>
     <string name="usb_replug" translatable="false">Trusted. Now unplug the cable, wait 5 seconds and plug it back in</string>
     <string name="usb_ignored_title" translatable="false">The car doesn\'t see the phone</string>
     <string name="usb_ignored_text" translatable="false">Tap the USB notification and choose File transfer. With Shizuku running, DashDeck does this by itself.</string>

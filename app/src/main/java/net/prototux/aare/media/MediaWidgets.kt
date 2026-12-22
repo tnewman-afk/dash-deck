@@ -124,6 +124,19 @@ internal fun Pill(text: String, selected: Boolean, onClick: () -> Unit, icon: Im
  */
 internal val LocalOpenOwnApp = compositionLocalOf<(() -> Unit)?> { null }
 
+/** The same, for an app just opened that refused: done without asking, once. Null after that, so closing it stays closed. */
+internal val LocalAutoOpenOwnApp = compositionLocalOf<(() -> Unit)?> { null }
+
+/** What "I'm parked" does (CarRuntime.imParked); null while nothing is held back. */
+internal val LocalImParked = compositionLocalOf<(() -> Unit)?> { null }
+
+/** For a car that says "driving" while it stands. */
+@Composable
+internal fun ParkedButton(modifier: Modifier = Modifier) {
+    val parked = LocalImParked.current ?: return
+    Box(modifier) { Pill(stringResource(R.string.parked_button), selected = true, onClick = parked) }
+}
+
 /** An error the app reported, with its fix-it action and/or a retry. */
 @Composable
 internal fun ErrorCard(error: MediaError, modifier: Modifier = Modifier, onRetry: (() -> Unit)? = null, onOpenApp: (() -> Unit)? = null) {
@@ -174,7 +187,7 @@ internal fun sendAction(action: PendingIntent) {
 
 /** Centered spinner or message for empty states. */
 @Composable
-internal fun Placeholder(text: String, loading: Boolean, modifier: Modifier = Modifier, icon: ImageVector? = null) {
+internal fun Placeholder(text: String, loading: Boolean, modifier: Modifier = Modifier, icon: ImageVector? = null, whileDriving: Boolean = false) {
     Column(modifier.fillMaxSize().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center) {
         when {
@@ -183,6 +196,7 @@ internal fun Placeholder(text: String, loading: Boolean, modifier: Modifier = Mo
         }
         Spacer(Modifier.height(20.dp))
         Text(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (whileDriving) ParkedButton(Modifier.padding(top = 20.dp))
     }
 }
 

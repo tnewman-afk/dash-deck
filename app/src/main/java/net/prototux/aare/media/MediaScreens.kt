@@ -259,13 +259,17 @@ private fun BrowseBody(hub: DefaultMediaHub, ui: MediaUi, status: MediaConnectio
     val level = ui.level
     Column(Modifier.fillMaxSize()) {
         val error = (status as? MediaConnection.Status.Failed)?.error ?: source.error
+        val refused = (status as? MediaConnection.Status.Failed)?.refused == true
+        val auto = LocalAutoOpenOwnApp.current
+        androidx.compose.runtime.LaunchedEffect(refused, auto != null) { if (refused) auto?.invoke() }
         if (error != null) {
             ErrorCard(
                 error,
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 onRetry = if (status is MediaConnection.Status.Failed) ui.connection::retry else null,
-                onOpenApp = LocalOpenOwnApp.current.takeIf { (status as? MediaConnection.Status.Failed)?.refused == true },
+                onOpenApp = LocalOpenOwnApp.current.takeIf { refused },
             )
+            if (refused) ParkedButton(Modifier.padding(horizontal = 16.dp))
         }
         when {
             level != null -> BrowseLevel(hub, ui, level)

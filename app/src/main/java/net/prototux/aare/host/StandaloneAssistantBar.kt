@@ -68,6 +68,12 @@ internal fun StandaloneAssistantBar(packageName: String, runtime: CarRuntime, mo
         onDispose { if (LaunchEffect.Release in model.send(LaunchEvent.Disposed)) session.release() }
     }
 
+    // An assistant that is done closes itself (Halo does when it hears nothing): the bar goes with it.
+    val close by androidx.compose.runtime.rememberUpdatedState(onClose)
+    androidx.compose.runtime.LaunchedEffect(started) {
+        while (started) { kotlinx.coroutines.delay(1_500); session.ifClosed { close() } }
+    }
+
     val d = LocalCarDimens.current
     val ui = runtime.ui
     val outer = when {

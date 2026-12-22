@@ -78,18 +78,20 @@ internal fun MediaVideoScreen(runtime: CarRuntime, app: MediaApp, driving: Boole
     var fullScreen by remember(app.packageName) { mutableStateOf(false) }
     // Opened because the app refuses AARE's own screens: its own is all there is, whatever the video setting.
     var ownApp by remember(app.packageName) { mutableStateOf(false) }
+    var tried by remember(app.packageName) { mutableStateOf(false) }
     val view = mediaVideoView(open && (enabled || ownApp), driving)
     if (view == MediaVideoView.PLAYER) {
         val show = if (mediaVideoOffered(enabled, launcherAvailable, driving)) ({ open = true; fullScreen = false }) else null
         val openOwn = if (launcherAvailable && !driving) ({ ownApp = true; open = true; fullScreen = true }) else null
-        CompositionLocalProvider(LocalOpenOwnApp provides openOwn) { runtime.media.Screen(app, driving, modifier, show) }
+        val auto = openOwn?.takeIf { !tried }?.let { { tried = true; it() } }
+        CompositionLocalProvider(LocalOpenOwnApp provides openOwn, net.prototux.aare.media.LocalAutoOpenOwnApp provides auto) { runtime.media.Screen(app, driving, modifier, show) }
         return
     }
     val np = runtime.ui.nowPlaying?.takeIf { it.appId == CarRuntime.mediaId(app.packageName) }
     Column(modifier.background(MaterialTheme.colorScheme.background)) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             // Stays composed while driving, so the app (and its sound) keeps running under the art.
-            StandaloneAppScreen(runtime, driving, app.packageName, Modifier.fillMaxSize(), onBack = { open = false; true }, resumeAfterDrive = true,
+            StandaloneAppScreen(runtime, driving, app.packageName, Modifier.fillMaxSize(), onBack = if (ownApp) null else ({ open = false; true }), resumeAfterDrive = true,
                 appId = CarRuntime.mediaId(app.packageName), helperKey = AppLauncher.videoKey(app.packageName))
             if (view == MediaVideoView.ART) {
                 // carBackdrop: a glass theme's background is transparent, and the paused app's screen is under it.
@@ -118,6 +120,7 @@ private fun CoverArt(np: NowPlaying?, app: MediaApp, modifier: Modifier) {
         Spacer(Modifier.height(20.dp))
         Text(stringResource(R.string.media_video_paused_driving), style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        net.prototux.aare.media.ParkedButton(Modifier.padding(top = 16.dp))
     }
 }
 

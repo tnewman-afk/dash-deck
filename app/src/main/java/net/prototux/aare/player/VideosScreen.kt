@@ -170,7 +170,7 @@ internal fun VideosScreen(runtime: CarRuntime, driving: Boolean, settings: Setti
         Box(Modifier.weight(1f).fillMaxWidth()) {
             val r = rows
             when {
-                driving -> Placeholder(stringResource(R.string.videos_parked_only), loading = false, icon = Icons.Rounded.Movie)
+                driving -> Placeholder(stringResource(R.string.videos_parked_only), loading = false, icon = Icons.Rounded.Movie, whileDriving = true)
                 page == VideoPage.LiveTv -> if (jellyfin == null) Placeholder(stringResource(R.string.videos_jellyfin_not_set_up), loading = false, icon = Icons.Rounded.LiveTv)
                     else {
                         val client = remember(jellyfin) { JellyfinClient(jellyfin) }

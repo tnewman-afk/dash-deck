@@ -429,8 +429,31 @@ class CarRuntime(
 
     /** The car says it's moving (true) or parked. */
     fun carDriving(driving: Boolean) {
+        if (carDriving != driving) DiagLog.add("driving: the car says ${if (driving) "driving" else "parked"}")
         carDriving = driving
         applyScreenSettings()
+    }
+
+    /** The gear is in Park, or the handbrake on with the car standing ([ParkedClaim.held]), whatever the driving signal says. */
+    private var carHeld = false
+
+    fun carHeld(held: Boolean) {
+        if (carHeld == held) return
+        carHeld = held
+        DiagLog.add("driving: the gear or handbrake says ${if (held) "parked" else "not parked"}")
+        applyScreenSettings()
+    }
+
+    /**
+     * "I'm parked", on a screen that is off while driving: Passenger mode, which stays on until it
+     * is switched off in the settings, here or on the phone. Not ended by the car moving: a car that
+     * gets "driving" wrong gets that wrong too.
+     */
+    fun imParked() {
+        DiagLog.add("driving: limits switched off from the car screen")
+        settings.ignoreDriving = true
+        applyScreenSettings()
+        notice(context.getString(R.string.parked_on_title), context.getString(R.string.parked_on_text), durationMs = 8_000)
     }
 
     /** The car's day/night signal changed. */
@@ -456,7 +479,7 @@ class CarRuntime(
         }
         val position = settings.railPosition
         // Passenger mode lifts the driving restrictions (keyboard, list lengths, phone screen).
-        val restricted = carDriving && !settings.ignoreDriving
+        val restricted = carDriving && !carHeld && !settings.ignoreDriving
         val changed = ui.drivingRestricted != restricted
         ui.drivingRestricted = restricted
         // A phone assistant shown through the launcher is parked only, like other launched apps.
@@ -672,6 +695,9 @@ class CarRuntime(
                 standaloneDisplay(rules[it.packageName], drivingRestricted = true, navigation = it.isNavigation) == StandaloneDisplay.PAUSED
         }.mapTo(HashSet()) { it.packageName }
     }
+
+    /** Apps that turned AARE away since it started: their own screen is opened straight away. */
+    val refusing = HashSet<String>()
 
     /** Rescans car apps (package manager work and icons on a background thread). */
     fun refreshApps() {
@@ -951,7 +977,7 @@ class CarRuntime(
         return connection(id)
     }
 
-    private fun idOf(conn: CarAppConnection): String? = connections.entries.firstOrNull { it.value === conn }?.key
+    internal fun idOf(conn: CarAppConnection): String? = connections.entries.firstOrNull { it.value === conn }?.key
 
     private fun show(conn: CarAppConnection) {
         idOf(conn)?.let(::showApp)
@@ -1379,6 +1405,7 @@ class CarRuntime(
             LocalCarControlScale provides ui.controlScale,
             LocalDashCardHooks provides dashCardHooks,
             LocalMediaCardBackdrop provides cardBackdrop,
+            net.prototux.aare.media.LocalImParked provides (if (ui.drivingRestricted) ::imParked else null),
         ) {
             CarTheme(night = ui.night, theme = ui.theme) {
                 CarShell(

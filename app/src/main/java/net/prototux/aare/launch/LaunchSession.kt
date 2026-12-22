@@ -23,6 +23,8 @@ interface LaunchHelper {
     fun pinch(downTime: Long, eventTime: Long, action: Int, xy: FloatArray)
     fun key(eventTime: Long, action: Int, keyCode: Int)
     fun view(uri: String, pkg: String): Boolean
+    /** False once the app on the display closed itself. */
+    fun showsApp(): Boolean = true
     /** Gives up a [connect] that waits, which returns false now, as those after it do. A bound helper stays. Does not block. */
     fun abandonConnect()
     /** Tears the display down, giving the phone its focus back. A helper that hangs keeps this waiting. */
@@ -135,6 +137,12 @@ internal class LaunchSession(
 
     fun key(eventTime: Long, action: Int, keyCode: Int) {
         input(HelperCall.Key(eventTime, action, keyCode))
+    }
+
+    /** Does [then], on [main], if the app has closed itself, leaving the display empty. */
+    fun ifClosed(then: () -> Unit) {
+        if (released) return
+        queue.execute { if (!released && helper.connected && !helper.showsApp()) main.execute { if (!released) then() } }
     }
 
     /**

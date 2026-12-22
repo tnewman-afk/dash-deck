@@ -169,8 +169,8 @@ internal fun StandaloneAppScreen(
                 LaunchPhase.STARTED -> Unit
             }
         } else {
-            if (audioOnly) Placeholder(stringResource(R.string.standalone_audio_only_driving), loading = false, icon = Icons.Rounded.Headphones)
-            else Placeholder(stringResource(R.string.standalone_paused_driving), loading = false, icon = Icons.Rounded.PauseCircle)
+            if (audioOnly) Placeholder(stringResource(R.string.standalone_audio_only_driving), loading = false, icon = Icons.Rounded.Headphones, whileDriving = true)
+            else Placeholder(stringResource(R.string.standalone_paused_driving), loading = false, icon = Icons.Rounded.PauseCircle, whileDriving = true)
         }
     }
 }

@@ -41,7 +41,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -80,6 +83,16 @@ fun CarAppScreen(conn: CarAppConnection, runtime: CarRuntime, modifier: Modifier
         runtime.acquireVisible(conn)
         onDispose { runtime.releaseVisible(conn) }
     }
+    // An app that turns AARE away as a car app runs as the phone app it is, through Shizuku or root.
+    val launcher = net.prototux.aare.ui.rememberPrivileged(runtime.context).appLauncher
+    val pkg = conn.info.packageName
+    var own by remember(conn) { mutableStateOf(pkg in runtime.refusing) }
+    val failed = conn.status == CarAppConnection.Status.FAILED
+    LaunchedEffect(conn, failed) { if (failed && conn.refused) { runtime.refusing += pkg; own = true } }
+    if (own && launcher && !compact) {
+        net.prototux.aare.ui.car.StandaloneAppScreen(runtime, runtime.ui.drivingRestricted, pkg, modifier, appId = runtime.idOf(conn) ?: CarRuntime.standaloneId(pkg))
+        return
+    }
     val host = remember(conn) { ConnectionTemplateHost(conn, runtime) }
     Box(modifier) {
         val template = conn.template
@@ -92,7 +105,8 @@ fun CarAppScreen(conn: CarAppConnection, runtime: CarRuntime, modifier: Modifier
             else Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer))
         }
         when {
-            conn.status == CarAppConnection.Status.FAILED -> AppMessage(conn, conn.error ?: stringResource(R.string.common_something_went_wrong), retry = { conn.connect() })
+            conn.status == CarAppConnection.Status.FAILED -> AppMessage(conn, conn.error ?: stringResource(R.string.common_something_went_wrong), retry = { conn.connect() },
+                openApp = if (launcher && !compact) ({ own = true }) else null)
             template == null -> AppMessage(conn, null, retry = null)
             // A new screen (new template id) starts fresh; refreshes keep scroll position and input.
             // Over the app's map, a glass theme's cards are made solid (OverMap): readable on a day map.
@@ -154,7 +168,7 @@ private fun usesMap(t: Template?): Boolean = t is NavigationTemplate || t is Map
 
 /** Loading spinner or error with the app's icon. */
 @Composable
-private fun AppMessage(conn: CarAppConnection, message: String?, retry: (() -> Unit)?) {
+private fun AppMessage(conn: CarAppConnection, message: String?, retry: (() -> Unit)?, openApp: (() -> Unit)? = null) {
     Column(
         Modifier.fillMaxSize().padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -173,6 +187,14 @@ private fun AppMessage(conn: CarAppConnection, message: String?, retry: (() -> U
                     modifier = Modifier.clip(MaterialTheme.shapes.extraLarge).background(MaterialTheme.colorScheme.primary)
                         .carClickable(MaterialTheme.shapes.extraLarge, onClick = retry).padding(horizontal = 32.dp, vertical = 18.dp),
                 )
+                if (openApp != null) {
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        stringResource(R.string.media_open_app), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.clip(MaterialTheme.shapes.extraLarge).background(MaterialTheme.colorScheme.secondaryContainer)
+                            .carClickable(MaterialTheme.shapes.extraLarge, onClick = openApp).padding(horizontal = 32.dp, vertical = 18.dp),
+                    )
+                }
             }
         }
     }

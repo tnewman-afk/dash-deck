@@ -48,6 +48,14 @@ Remove or disable AARE and Google's Android Auto: only one app can answer a car.
 - **Cars that speak only once (Nissan):** they start talking within a moment of the link coming up, and
   not again. A link the car stays silent on for 8 seconds, stops halfway on, or was refused on before you
   tapped **Trust** is restarted for you, as if the cable had been replugged.
+- **Apps that only accept Google's Android Auto** (YouTube, Spotify, Telegram, Stremio and others) open as the
+  phone apps they are, on the car screen, through Shizuku.
+- **"I'm parked":** some cars say "driving" while they stand. The button on every screen that is off while
+  driving turns on Passenger mode, which stays on until you turn it off in Settings. The gear and the
+  handbrake are believed over the driving signal, where the car sends them. The driver must not use the
+  screen while driving.
+- **Halo and other assistants with a voice screen** open from the car's voice button: on the car screen, or on
+  the phone, by voice, while driving.
 - **Not ended by a swipe:** HyperOS ends an app swiped out of the recent ones. DashDeck isn't listed there
   while a car is connected. *Clear all* still ends it.
 - **Cars that ask first (Nissan and others over USB):** a car just plugged in gets a minute to start

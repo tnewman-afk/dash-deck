@@ -70,6 +70,9 @@ interface ILaunchHost {
     /** Drops the USB link and raises it again, as replugging the cable would. */
     boolean usbRestart() = 22;
 
+    /** Whether an app still has a window on the display: false once the one opened there closed itself. */
+    boolean showsApp() = 23;
+
     /** Turns the phone's location on or off, as the shell may. False if it can't. */
     boolean setLocationEnabled(boolean on) = 15;
 
