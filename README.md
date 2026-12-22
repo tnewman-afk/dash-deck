@@ -81,7 +81,7 @@ To bring in AARE's changes: `git remote add upstream https://github.com/prototux
 
 ## Documentation
 
-Tried cars: [2020 Nissan Leaf](docs/nissan-leaf-2020.md).
+Works in: [2020 Nissan Leaf](docs/nissan-leaf-2020.md), over USB.
 
 AARE's documentation applies: [its README](docs/AARE-README.md), its
 [wiki](https://github.com/prototux/AARE/wiki/Home) (tested cars, car audio, troubleshooting), and

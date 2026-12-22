@@ -1,8 +1,8 @@
 # 2020 Nissan Leaf (USB)
 
-Not working yet. Phone: Xiaomi 17 Pro Max, HyperOS 4 / Android 17, China ROM, DashDeck 0.2.0.
+**Works since DashDeck 0.3.3.** Phone: Xiaomi 17 Pro Max, HyperOS 4 / Android 17, China ROM.
 
-## First try, 22 December 2026
+## First try, 22 December 2026, DashDeck 0.2.0
 
 | Time | What the phone recorded |
 |---|---|
@@ -39,12 +39,12 @@ Not working yet. Phone: Xiaomi 17 Pro Max, HyperOS 4 / Android 17, China ROM, Da
   Shizuku, at most twice a minute.
 - USB mode is never touched while the phone shares its internet over USB.
 
-Checked with a PC switching the phone into accessory mode over USB and then staying silent. A full
-session over USB with a real car is still to be seen.
+## Third try, 22 December 2026, DashDeck 0.3.3
 
-## Next try, parked
+It works, as reported by the owner. No log was read from this one.
+
+## Connecting, parked the first time
 
 1. Check Shizuku is running, unlock the phone, open DashDeck, then plug it in once.
-2. Leave the cable alone for a full minute, even if the car says "not supported": the link restarts itself.
-3. If the phone shows **Trust** or asks about USB, tap it.
-4. Note what the car's screen showed.
+2. Leave the cable alone, even if the car says "not supported": a stuck link restarts itself within 20 s.
+3. If the phone shows **Trust** or asks about USB, tap it. Both are needed once.
