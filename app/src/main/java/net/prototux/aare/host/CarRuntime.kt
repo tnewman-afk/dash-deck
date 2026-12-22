@@ -758,6 +758,8 @@ class CarRuntime(
             entries += CarAppEntry(EXIT_ID, context.packageName, exitLabel ?: context.getString(R.string.dash_menu_exit_to_car),
                 builtinIcon(R.drawable.ic_car_exit), CarAppKind.EXIT)
         }
+        val refused = refusedTwins(entries)
+        entries.removeAll { it.id in refused }
         ui.apps.clear()
         ui.apps.addAll(entries)
         // A launched app whose rule is no longer "navigation" gives up the navigation slot.
@@ -1514,4 +1516,16 @@ class CarRuntime(
 internal fun unseenAfterForget(sources: List<String?>, unseen: Int, source: String): Int {
     val newest = sources.take(unseen.coerceAtLeast(0))
     return (newest.size - newest.count { it == source }).coerceAtLeast(0)
+}
+
+/**
+ * The hosted entries that only show a refusal ([AppQuirks.GOOGLE_HOST_ONLY]) while the same app is
+ * also there as a launched navigation app, which works: Waze came up as "Could not start Waze" on
+ * the dashboard, and twice in the app list. Without that launched twin the hosted one stays, as it
+ * says why it can't open.
+ */
+internal fun refusedTwins(entries: List<CarAppEntry>): Set<String> {
+    val launched = entries.filter { it.kind == CarAppKind.STANDALONE && it.isNavigation }.mapTo(HashSet()) { it.packageName }
+    return entries.filter { it.kind == CarAppKind.NAVIGATION && it.packageName in AppQuirks.GOOGLE_HOST_ONLY && it.packageName in launched }
+        .mapTo(HashSet()) { it.id }
 }

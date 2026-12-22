@@ -127,6 +127,13 @@ object AppQuirks {
         "$WAZE:1030423:",
     )
 
+    /**
+     * Navigation apps that refuse every host but Google's Android Auto: hosted, they only ever show
+     * their refusal. Launched as a phone app on the car screen they do work, so there that one is
+     * the car's navigation app, and the only one listed ([refusedTwins]).
+     */
+    val GOOGLE_HOST_ONLY = listOf("com.google.android.apps.maps", "com.waze")
+
     /** Navigation apps whose cluster session is never started (default). */
     val CLUSTER_DISABLED = AppList.of(
         "com.example::",
