@@ -1428,7 +1428,7 @@ class CarSession(
     private fun replanAudio() {
         if (closed) return
         val media = mediaChannel
-        val now = CaptureMethods.env(context, projection() != null) to settings.forcedCaptureMethod
+        val now = CaptureMethods.env(context, projection() != null) to CaptureMethods.forced(context)
         val before = replanSeen ?: now
         replanSeen = now
         // A stream of the video player that failed is left silent, and a split method's restart starts the other channel again.
@@ -1545,7 +1545,7 @@ class CarSession(
     private fun captureEnded(channel: AudioChannel, method: CaptureMethod, ended: CarAudioOut.Ended, why: String?) {
         val limiter = restartLimits.getOrPut(method) { CaptureRestartLimiter(SystemClock::elapsedRealtime) }
         val next = CaptureRecovery.decide(method, ended, hadWorked = method in workedCapture,
-            forced = settings.forcedCaptureMethod != null, restart = limiter.next(), restartPending = method in pendingRestarts)
+            forced = CaptureMethods.forced(context) != null, restart = limiter.next(), restartPending = method in pendingRestarts)
         when (val action = next.action) {
             is CaptureRecovery.Action.Restart -> {
                 limiter.record()

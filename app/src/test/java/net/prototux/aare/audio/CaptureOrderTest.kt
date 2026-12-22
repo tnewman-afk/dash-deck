@@ -47,6 +47,16 @@ class CaptureOrderTest {
         assertNull(CaptureOrder.best(env(shizuku = true, playback = true), forced = ROOT_POLICY))
     }
 
+    @Test fun rootForcedWithoutRootIsAutomatic() {
+        val phone = env(shizuku = true)
+        assertNull(CaptureOrder.forced(ROOT_POLICY, rootUsable = false))
+        assertEquals(SHIZUKU_POLICY, CaptureOrder.best(phone, forced = CaptureOrder.forced(ROOT_POLICY, rootUsable = false)))
+        assertEquals(ROOT_POLICY, CaptureOrder.forced(ROOT_POLICY, rootUsable = true))
+        // The others may still come (Shizuku started, a consent given): they stay forced.
+        for (m in CaptureMethod.entries - ROOT_POLICY) assertEquals(m, CaptureOrder.forced(m, rootUsable = false))
+        assertNull(CaptureOrder.forced(null, rootUsable = false))
+    }
+
     @Test fun theGuidanceChannelOnlyTakesTheSplitMethods() {
         for (m in listOf(AUDIO_POLICY, SHIZUKU_POLICY, ROOT_POLICY)) {
             assertEquals(CaptureOrder.Plan.Capture(m), CaptureOrder.plan(m, guidance = true, singleChannel = false))

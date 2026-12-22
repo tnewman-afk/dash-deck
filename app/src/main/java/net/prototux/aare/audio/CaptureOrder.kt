@@ -74,6 +74,15 @@ object CaptureOrder {
     }
 
     /**
+     * The [stored] forced method, unless this phone can't do it at all: root's, with no root to use.
+     * That was offered on every phone, and picking it left the car silent for good, asking to "set
+     * up car audio" with Shizuku ready. It counts as automatic; Shizuku that isn't running, or a
+     * consent not given yet, is still waited for.
+     */
+    fun forced(stored: CaptureMethod?, rootUsable: Boolean): CaptureMethod? =
+        stored.takeUnless { it == CaptureMethod.ROOT_POLICY && !rootUsable }
+
+    /**
      * The method to use: the first [env] offers in [ORDER], skipping [exclude] (methods that already
      * failed). With [forced], that method or none: a forced method never falls back.
      */

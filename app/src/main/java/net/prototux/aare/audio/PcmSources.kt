@@ -106,7 +106,7 @@ object CaptureMethods {
         return silentConsentWanted(
             sdk = Build.VERSION.SDK_INT,
             carAudio = settings.carAudio,
-            method = { CaptureOrder.best(env(context, playbackConsent = true), forced = settings.forcedCaptureMethod) },
+            method = { CaptureOrder.best(env(context, playbackConsent = true), forced = forced(context)) },
             withoutAsking = { consentWithoutAsking(context) },
         )
     }
@@ -115,9 +115,13 @@ object CaptureMethods {
     internal fun silentConsentWanted(sdk: Int, carAudio: Boolean, method: () -> CaptureMethod?, withoutAsking: () -> Boolean): Boolean =
         sdk >= Build.VERSION_CODES.Q && carAudio && method() == CaptureMethod.PLAYBACK_CAPTURE && withoutAsking()
 
+    /** The method the user forced, as far as this phone can do it (see [CaptureOrder.forced]). */
+    fun forced(context: Context): CaptureMethod? =
+        CaptureOrder.forced(Settings(context).forcedCaptureMethod, Privileged.now(context).rootUsable)
+
     /** The method to use now (see [CaptureOrder.best]), skipping [exclude] (methods that already failed). */
     fun best(context: Context, projection: MediaProjection?, exclude: Set<CaptureMethod> = emptySet()): CaptureMethod? =
-        CaptureOrder.best(env(context, projection != null), exclude, Settings(context).forcedCaptureMethod)
+        CaptureOrder.best(env(context, projection != null), exclude, forced(context))
 }
 
 internal fun pcmFormat(rate: Int, channels: Int, out: Boolean): AudioFormat = AudioFormat.Builder()
