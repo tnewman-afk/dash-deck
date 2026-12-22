@@ -6,12 +6,49 @@
     <string name="shizuku_start_subtitle" translatable="false">It isn\'t running, as after every restart of the phone. Car sound, Google Maps and Waze need it</string>
     <string name="shizuku_allow_title" translatable="false">Allow DashDeck in Shizuku</string>
     <string name="shizuku_allow_subtitle" translatable="false">For car sound, Google Maps and Waze. Shizuku asks you to confirm</string>
+    <string name="setup_all_title" translatable="false">Set up everything</string>
+    <string name="setup_all_subtitle" translatable="false">One tap, through Shizuku: permissions, notifications, Xiaomi\'s limits, location, Do Not Disturb, touch from the car (accessibility), videos and screen capture</string>
+    <string name="setup_all_action" translatable="false">Set up everything</string>
+    <string name="setup_all_working" translatable="false">Setting up…</string>
+    <string name="setup_all_card" translatable="false">Permissions and access</string>
+    <string name="setup_all_card_done" translatable="false">Everything is allowed.</string>
+    <string name="setup_guide_left" translatable="false">Left to do by hand: %1$d</string>
+    <string name="setup_guide_done" translatable="false">All set</string>
+    <string name="setup_guide_done_text" translatable="false">DashDeck has everything it can use.</string>
+    <string name="setup_guide_intro" translatable="false">These are still missing. Open each one, follow its steps and come back: it leaves this list by itself.</string>
+    <string name="setup_guide_no_helper" translatable="false">Shizuku didn\'t answer, so nothing could be set up for you. Try again once it runs, or allow these by hand: each leaves the list by itself.</string>
+    <string name="setup_guide_optional" translatable="false">Optional</string>
+    <string name="setup_guide_open" translatable="false">Open</string>
+    <string name="setup_guide_said" translatable="false">Shizuku was told: %1$s</string>
+    <string name="step_permissions" translatable="false">Permissions</string>
+    <string name="step_permissions_why" translatable="false">Microphone, location, Bluetooth, calls and contacts: without them the car can\'t connect or take calls.</string>
+    <string name="step_permissions_how" translatable="false">Tap Permissions, then allow every one listed under Not allowed.</string>
+    <string name="step_notifications" translatable="false">Notification access</string>
+    <string name="step_notifications_why" translatable="false">Messages, what\'s playing, and the next turn from Maps and Waze.</string>
+    <string name="step_notifications_how" translatable="false">Find DashDeck in the list and turn it on.</string>
+    <string name="step_hyperos" translatable="false">Xiaomi background limits</string>
+    <string name="step_hyperos_why" translatable="false">Without them HyperOS keeps the car from starting DashDeck.</string>
+    <string name="step_hyperos_how" translatable="false">Tap Other permissions, then set Show on Lock screen and Open new windows while running in the background to Always allow. Come back and tap Open again for the last one: Autostart, on the App info page.</string>
+    <string name="step_battery" translatable="false">No battery restrictions</string>
+    <string name="step_battery_why" translatable="false">HyperOS otherwise closes DashDeck during a drive.</string>
+    <string name="step_battery_how" translatable="false">Tap Power (Battery on some versions), then No restrictions.</string>
+    <string name="step_location" translatable="false">Location all the time</string>
+    <string name="step_location_why" translatable="false">Navigation keeps your position when the car starts DashDeck with the phone locked.</string>
+    <string name="step_location_how" translatable="false">Tap Permissions, Location, then Allow all the time (Always allow on a Xiaomi).</string>
+    <string name="step_dnd" translatable="false">Do Not Disturb</string>
+    <string name="step_dnd_why" translatable="false">Lets DashDeck silence the phone while you drive, if you turn that on.</string>
+    <string name="step_dnd_how" translatable="false">Find DashDeck in the list and allow it.</string>
+    <string name="step_touch" translatable="false">Touch from the car (accessibility)</string>
+    <string name="step_touch_why" translatable="false">To use the phone\'s own screen from the car. Some banking apps object to any accessibility service: turn it off again if one does.</string>
+    <string name="step_touch_how" translatable="false">Tap Downloaded apps, DashDeck, and turn it on. If it is greyed out, open DashDeck\'s App info, tap the menu at the top and choose Allow restricted settings first.</string>
+    <string name="step_videos" translatable="false">Videos</string>
+    <string name="step_videos_why" translatable="false">Plays the phone\'s own videos on the car screen while parked.</string>
+    <string name="step_videos_how" translatable="false">Tap Permissions, Photos and videos, then Always allow.</string>
+    <string name="step_capture" translatable="false">Screen capture without asking</string>
+    <string name="step_capture_why" translatable="false">Shows the phone\'s screen in the car without Android\'s dialog each time.</string>
+    <string name="step_capture_how" translatable="false">Only Shizuku can allow this one. Without it nothing is lost: Android just asks each time.</string>
     <string name="hyperos_title" translatable="false">Xiaomi background limits</string>
     <string name="hyperos_subtitle" translatable="false">Lets the car start DashDeck, and its screens open from the background: Autostart, Lock screen, background windows</string>
-    <string name="hyperos_autostart" translatable="false">Autostart (HyperOS)</string>
-    <string name="hyperos_lock_screen" translatable="false">Show on Lock screen (HyperOS)</string>
-    <string name="hyperos_background_start" translatable="false">Open windows from the background (HyperOS)</string>
-    <string name="hyperos_battery" translatable="false">No battery restrictions</string>
     <string name="media_error_google_only" translatable="false">%1$s only shows its library to Google\'s Android Auto</string>
     <string name="media_open_app" translatable="false">Open the app</string>
     <string name="nav_setup_title" translatable="false">%1$s in the car</string>

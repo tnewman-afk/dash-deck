@@ -180,6 +180,7 @@ import net.prototux.aare.privileged.Privileged
 import net.prototux.aare.privileged.ShizukuAccess
 import net.prototux.aare.setup.SetupPermissions
 import net.prototux.aare.setup.ShizukuSetup
+import net.prototux.aare.setup.SetupStep
 import net.prototux.aare.setup.ShizukuSetupClient
 import net.prototux.aare.transport.wireless.CarCompanion
 import net.prototux.aare.transport.wireless.HandshakeChoice
@@ -338,6 +339,7 @@ private fun Home() {
                         Page.CAR_DATA -> item { CarDataCard() }
                         Page.HOME_ACTIONS -> item { HomeActionsSettings() }
                         Page.ADVANCED -> {
+                            item { SetupEverythingCard(settings, refresh) { refresh++ } }
                             item { RootCard(settings) }
                             item { HeadUnitServerSettings(settings) }
                             item { CertificatesCard(certs, state) }
@@ -561,32 +563,18 @@ private fun Setup(state: ProjectionService.State, refresh: Int, recheck: () -> U
         }
     }
     // The consent from the collected service state, so the card follows it.
-    val rows = SetupChecklist.rows(privileged, ShizukuAccess.installed(ctx)) { if (it == Capability.SCREEN_CAPTURE) state.audioCapture else it.granted(ctx) }
-    // Shown even once everything is granted: the result is the confirmation.
-    var granted by remember { mutableStateOf<List<ShizukuSetupClient.Item>?>(null) }
-    granted?.let { ShizukuGrantResult(it) { granted = null } }
+    val rows = SetupChecklist.rows(privileged, ShizukuAccess.installed(ctx),
+        extras = SetupStep.extrasToOffer(SetupStep.missing(ctx), settings.setupExtrasOffered)) { if (it == Capability.SCREEN_CAPTURE) state.audioCapture else it.granted(ctx) }
+    val setup = rememberSetupEverything(settings, refresh, recheck)
     if (rows.isEmpty()) return
 
-    val scope = rememberCoroutineScope()
-    var granting by remember { mutableStateOf(false) }
     Section(stringResource(R.string.setup_finish_title)) {
         for (row in rows) when (row.item) {
             SetupChecklist.Item.SHIZUKU_START -> Check(stringResource(R.string.shizuku_start_title),
                 stringResource(R.string.shizuku_start_subtitle), row.done) { ShizukuAccess.open(ctx) }
             SetupChecklist.Item.SHIZUKU_ALLOW -> Check(stringResource(R.string.shizuku_allow_title),
-                stringResource(R.string.shizuku_allow_subtitle), row.done) { ShizukuAccess.ask(ctx) }
-            SetupChecklist.Item.SHIZUKU_GRANT -> Check(stringResource(R.string.shizuku_setup_title),
-                stringResource(if (granting) R.string.shizuku_setup_working else R.string.shizuku_setup_subtitle), row.done) {
-                if (granting) return@Check
-                granting = true
-                scope.launch {
-                    val result = withContext(Dispatchers.IO) { ShizukuSetupClient(ctx).grantAll() }
-                    granting = false
-                    if (result == null) Toast.makeText(ctx, R.string.shizuku_setup_helper_failed, Toast.LENGTH_LONG).show()
-                    else granted = result
-                    recheck()
-                }
-            }
+                stringResource(R.string.shizuku_allow_subtitle), row.done) { setup.start() }
+            SetupChecklist.Item.SHIZUKU_GRANT -> SetupEverythingButton(setup)
             SetupChecklist.Item.PERMISSIONS ->
                 Check(stringResource(R.string.setup_check_permissions_title), stringResource(R.string.setup_check_permissions_subtitle), row.done) {
                     rationaleBefore = runtimePerms.filter(::rationale).toSet()
@@ -602,33 +590,6 @@ private fun Setup(state: ProjectionService.State, refresh: Int, recheck: () -> U
                 Check(stringResource(R.string.audio_settings_title), stringResource(R.string.setup_check_audio_subtitle), row.done) { open(Page.AUDIO) }
         }
     }
-}
-
-/** What "Grant AARE's permissions with Shizuku" did, one line per permission. */
-@Composable
-private fun ShizukuGrantResult(items: List<ShizukuSetupClient.Item>, onDismiss: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.shizuku_setup_result_title)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (items.isEmpty()) Text(stringResource(R.string.shizuku_setup_nothing_to_grant))
-                items.forEach { item ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(if (item.ok) Icons.Rounded.CheckCircle else Icons.Rounded.Warning, null, Modifier.size(20.dp),
-                            tint = if (item.ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
-                        Spacer(Modifier.width(12.dp))
-                        Column {
-                            Text(item.label, style = MaterialTheme.typography.bodyMedium)
-                            if (!item.ok) Text(stringResource(R.string.shizuku_setup_not_granted, item.detail),
-                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_ok)) } },
-    )
 }
 
 @Composable
@@ -659,7 +620,7 @@ internal fun permissionBlocked(rationaleBefore: Boolean, rationaleAfter: Boolean
 private fun appDetails(ctx: Context) = Capability.appDetails(ctx)
 
 /** Opens the screen that grants [capability] ([Capability.fixIntent]), else AARE's app settings. */
-private fun Context.openFix(capability: Capability) {
+internal fun Context.openFix(capability: Capability) {
     val details = appDetails(this)
     val screen = capability.fixIntent(this) ?: details
     startSafely(screen, details.takeUnless { screen.action == it.action })

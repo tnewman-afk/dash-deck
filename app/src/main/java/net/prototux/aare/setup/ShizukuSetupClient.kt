@@ -19,48 +19,37 @@ import net.prototux.aare.privileged.ShizukuHelper
 class ShizukuSetupClient(context: Context) {
     private val context = context.applicationContext
 
-    /** One line of the outcome: [label] (a permission's name, or notification access) and how it went. */
-    data class Item(val label: String, val ok: Boolean, val detail: String)
-
-    /** What the "Grant AARE's permissions" step would grant now; empty when everything is granted. */
-    fun missingPermissions(): List<String> =
-        ShizukuSetup.toGrant(SetupPermissions.forSdk(Build.VERSION.SDK_INT)) { Capability.hasPermission(context, it) }
-
-    fun notificationAccess(): Boolean = Capability.NOTIFICATION_LISTENER.granted(context)
-
-    /** Grants each missing permission and the notification access; null if the helper didn't start. */
-    fun grantAll(): List<Item>? = withHelper { s ->
-        val items = missingPermissions().map { p ->
-            val r = logged(s.grantPermission(p))
-            val granted = Capability.hasPermission(context, p)
-            Item(permissionLabel(p), granted, if (granted) "" else r.failure())
+    /**
+     * Allows everything still missing that the shell may allow, one step after the other: a step
+     * that fails doesn't stop the next. Null if the helper didn't start. Otherwise what is still
+     * missing afterwards, asked of the phone, each with what its command said (blank: nothing).
+     */
+    fun grantEverything(): Map<SetupStep, String>? = withHelper { s ->
+        val said = SetupStep.missing(context).associateWith { step ->
+            runCatching { grant(s, step) }.onFailure { Log.w(TAG, "$step", it) }.getOrElse { it.message.orEmpty() }
         }
-        val listener = if (notificationAccess()) emptyList() else {
-            val r = logged(s.allowNotificationListener())
-            val allowed = notificationAccess() || r.ok
-            listOf(Item(context.getString(R.string.shizuku_setup_notification_access), allowed, if (allowed) "" else r.failure()))
-        }
-        items + listener + hyperOs(s)
+        // Some take a moment to be seen from here.
+        for (i in 1..10) { if (SetupStep.missing(context).isEmpty()) break; Thread.sleep(100) }
+        SetupStep.missing(context).associateWith { said[it].orEmpty() }
     }
 
-    /** Xiaomi's own switches that are off, and its battery limit; nothing on another phone. */
-    private fun hyperOs(s: IShellSetup): List<Item> {
-        if (!HyperOs.onThisPhone(context)) return emptyList()
-        val switches = HyperOs.off(context).map { op ->
-            val r = logged(s.allowHyperOsOp(op.code))
-            val on = op !in HyperOs.off(context)
-            Item(context.getString(hyperOsLabel(op)), on, if (on) "" else r.failure())
+    /** Runs [step]'s commands; what the first one that failed said, or blank. */
+    private fun grant(s: IShellSetup, step: SetupStep): String {
+        val sdk = Build.VERSION.SDK_INT
+        val calls: List<() -> Bundle> = when (step) {
+            SetupStep.PERMISSIONS -> ShizukuSetup.toGrant(SetupPermissions.forSdk(sdk)) { Capability.hasPermission(context, it) }
+                .map { p -> { s.grantPermission(p) } }
+            SetupStep.NOTIFICATIONS -> listOf(s::allowNotificationListener)
+            SetupStep.HYPEROS -> HyperOs.off(context).map { op -> { s.allowHyperOsOp(op.code) } }
+            SetupStep.BATTERY -> listOf(s::exemptFromBattery)
+            SetupStep.LOCATION_ALWAYS -> listOf({ s.grantPermission(android.Manifest.permission.ACCESS_BACKGROUND_LOCATION) })
+            SetupStep.DO_NOT_DISTURB -> listOf(s::allowDoNotDisturb)
+            SetupStep.TOUCH -> listOf(s::enableTouchService)
+            SetupStep.VIDEOS -> listOf({ s.grantPermission(SetupPermissions.videos(sdk)) })
+            SetupStep.SCREEN_CAPTURE -> listOf(s::allowScreenCapture)
         }
-        if (HyperOs.batteryExempt(context)) return switches
-        val r = logged(s.exemptFromBattery())
-        val exempt = HyperOs.batteryExempt(context) || r.ok
-        return switches + Item(context.getString(R.string.hyperos_battery), exempt, if (exempt) "" else r.failure())
-    }
-
-    private fun hyperOsLabel(op: HyperOs.Op) = when (op) {
-        HyperOs.Op.AUTOSTART -> R.string.hyperos_autostart
-        HyperOs.Op.SHOW_WHEN_LOCKED -> R.string.hyperos_lock_screen
-        HyperOs.Op.BACKGROUND_START -> R.string.hyperos_background_start
+        // All of them, even after one that failed.
+        return calls.map { logged(it()) }.firstOrNull { !it.ok }?.failure().orEmpty()
     }
 
     fun androidAutoState(): ShizukuSetup.AndroidAutoState = ShizukuSetup.androidAutoState(
@@ -86,11 +75,6 @@ class ShizukuSetupClient(context: Context) {
             if (r.output.isNotEmpty()) ": ${r.output.lineSequence().first()}" else "")
         return r
     }
-
-    private fun permissionLabel(p: String): String = runCatching {
-        context.packageManager.getPermissionInfo(p, 0).loadLabel(context.packageManager).toString()
-            .replaceFirstChar { it.uppercase() }
-    }.getOrDefault(p.substringAfterLast('.'))
 
     /** Binds the helper, runs [block], and removes the helper again (it isn't needed afterwards). */
     private fun <T> withHelper(block: (IShellSetup) -> T): T? {

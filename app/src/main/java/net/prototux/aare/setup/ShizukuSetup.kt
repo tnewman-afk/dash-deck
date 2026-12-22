@@ -23,6 +23,16 @@ object SetupPermissions {
         addAll(listOf(Manifest.permission.READ_CALL_LOG,
             Manifest.permission.READ_CONTACTS, Manifest.permission.READ_PHONE_STATE, Manifest.permission.READ_CALENDAR))
     }
+
+    /** The phone's own videos, on the car screen. */
+    fun videos(sdk: Int): String =
+        if (sdk >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.READ_MEDIA_VIDEO else Manifest.permission.READ_EXTERNAL_STORAGE
+
+    /** For one feature each, so never part of [forSdk], which setup isn't finished without. */
+    fun extras(sdk: Int): List<String> = buildList {
+        if (sdk >= Build.VERSION_CODES.Q) add(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+        add(videos(sdk))
+    }
 }
 
 /**
@@ -43,7 +53,7 @@ object ShizukuSetup {
     fun toGrant(asked: List<String>, granted: (String) -> Boolean): List<String> = asked.filterNot(granted)
 
     /** The helper grants only what the setup asks for on [sdk]: never another permission. */
-    fun mayGrant(permission: String, sdk: Int): Boolean = permission in SetupPermissions.forSdk(sdk)
+    fun mayGrant(permission: String, sdk: Int): Boolean = permission in SetupPermissions.forSdk(sdk) || permission in SetupPermissions.extras(sdk)
 
     fun grant(pkg: String, permission: String, userId: Int) = listOf("pm", "grant", "--user", "$userId", pkg, permission)
 
@@ -55,6 +65,25 @@ object ShizukuSetup {
 
     /** Off Android's battery optimisation, as Xiaomi's "No restrictions" does. For every user: the list has none. */
     fun exemptFromBattery(pkg: String) = listOf("cmd", "deviceidle", "whitelist", "+$pkg")
+
+    fun allowDoNotDisturb(pkg: String, userId: Int) = listOf("cmd", "notification", "allow_dnd", pkg, "$userId")
+
+    /** Android then gives a screen capture the app asks for without its dialog. */
+    fun allowScreenCapture(pkg: String, userId: Int) = listOf("cmd", "appops", "set", "--user", "$userId", pkg, "PROJECT_MEDIA", "allow")
+
+    private const val SERVICES = "enabled_accessibility_services"
+    fun readAccessibility(userId: Int) = listOf("cmd", "settings", "get", "--user", "$userId", "secure", SERVICES)
+    fun writeAccessibility(services: String, userId: Int) = listOf("cmd", "settings", "put", "--user", "$userId", "secure", SERVICES, services)
+    fun accessibilityOn(userId: Int) = listOf("cmd", "settings", "put", "--user", "$userId", "secure", "accessibility_enabled", "1")
+
+    /**
+     * The accessibility services now on ([current], as settings prints them; "null" for none) with
+     * [component] added. The setting is one list for every app: the others must all stay in it.
+     */
+    fun withService(current: String, component: String): String {
+        val on = current.trim().split(':').filter { it.isNotBlank() && it != "null" }
+        return (if (component in on) on else on + component).joinToString(":")
+    }
 
     fun disableAndroidAuto(userId: Int) = listOf("pm", "disable-user", "--user", "$userId", ANDROID_AUTO)
 

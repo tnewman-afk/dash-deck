@@ -73,6 +73,14 @@ class SetupChecklistTest {
     }
 
     @Test
+    fun extrasBringTheOneButtonBackOnlyWithShizuku() {
+        val sdk = Build.VERSION_CODES.CINNAMON_BUN
+        fun items(shizuku: Boolean) = SetupChecklist.rows(privileged(sdk, shizuku), extras = true) { true }.map { it.item }
+        assertEquals(Item.SHIZUKU_GRANT, items(shizuku = true).first())
+        assertEquals(emptyList<Item>(), items(shizuku = false))
+    }
+
+    @Test
     fun xiaomisSwitchesAreARowOnlyWhileOneIsOff() {
         val sdk = Build.VERSION_CODES.CINNAMON_BUN
         // Everything else done: the card stays for them, with the Shizuku shortcut, which turns them on.

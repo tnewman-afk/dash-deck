@@ -541,6 +541,11 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("standalone_apps", false)
         set(v) = prefs.edit { putBoolean("standalone_apps", v) }
 
+    /** "Set up everything" ran once: what only one feature needs isn't offered on the home screen again. */
+    var setupExtrasOffered: Boolean
+        get() = prefs.getBoolean("setup_extras_offered", false)
+        set(v) = prefs.edit { putBoolean("setup_extras_offered", v) }
+
     /** Shizuku's prompt was shown once by itself (see the setup card). */
     var shizukuAsked: Boolean
         get() = prefs.getBoolean("shizuku_asked", false)

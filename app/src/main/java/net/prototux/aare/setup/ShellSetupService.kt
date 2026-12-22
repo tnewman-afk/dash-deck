@@ -9,6 +9,7 @@ import android.os.Parcel
 import android.util.Log
 import kotlin.system.exitProcess
 import net.prototux.aare.BuildConfig
+import net.prototux.aare.mirror.MirrorTouchService
 import net.prototux.aare.notify.CarNotificationListener
 import net.prototux.aare.privileged.HelperCaller
 import net.prototux.aare.privileged.runFixed
@@ -54,6 +55,21 @@ class ShellSetupService : IShellSetup.Stub {
 
     override fun exemptFromBattery(): Bundle = run(ShizukuSetup.exemptFromBattery(BuildConfig.APPLICATION_ID))
 
+    override fun allowDoNotDisturb(): Bundle = run(ShizukuSetup.allowDoNotDisturb(BuildConfig.APPLICATION_ID, callerUser()))
+
+    override fun allowScreenCapture(): Bundle = run(ShizukuSetup.allowScreenCapture(BuildConfig.APPLICATION_ID, callerUser()))
+
+    override fun enableTouchService(): Bundle {
+        val user = callerUser()
+        val read = runFixed(ShizukuSetup.readAccessibility(user), TIMEOUT_MS, MAX_SETTING)
+        // Not read whole, the list can't be written back: another app's service would be switched off.
+        if (!read.ok || read.output.length >= MAX_SETTING) return result("settings get accessibility", -1, "the services that are on could not be read")
+        val component = ComponentName(BuildConfig.APPLICATION_ID, MirrorTouchService::class.java.name).flattenToString()
+        val written = run(ShizukuSetup.writeAccessibility(ShizukuSetup.withService(read.output, component), user))
+        if (written.getInt(KEY_EXIT) != 0) return written
+        return run(ShizukuSetup.accessibilityOn(user))
+    }
+
     override fun setAndroidAutoEnabled(enabled: Boolean): Bundle {
         val user = callerUser()
         return run(if (enabled) ShizukuSetup.enableAndroidAuto(user) else ShizukuSetup.disableAndroidAuto(user))
@@ -87,6 +103,7 @@ class ShellSetupService : IShellSetup.Stub {
         private const val TAG = "AareShellSetup"
         private const val TIMEOUT_MS = 15_000L
         private const val MAX_OUTPUT = 2000
+        private const val MAX_SETTING = 20_000
         const val KEY_COMMAND = "command"
         const val KEY_EXIT = "exit"
         const val KEY_OUTPUT = "output"

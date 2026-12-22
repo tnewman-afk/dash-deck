@@ -23,6 +23,15 @@ interface IShellSetup {
     /** cmd deviceidle whitelist, for AARE's package. */
     Bundle exemptFromBattery() = 5;
 
+    /** cmd notification allow_dnd, for AARE's package. */
+    Bundle allowDoNotDisturb() = 6;
+
+    /** Adds AARE's touch service to the accessibility services that are on; every other one stays. */
+    Bundle enableTouchService() = 7;
+
+    /** cmd appops set PROJECT_MEDIA, for AARE's package. */
+    Bundle allowScreenCapture() = 8;
+
     /** Shizuku's user-service teardown call. */
     void destroy() = 16777114;
 }

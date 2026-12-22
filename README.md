@@ -12,9 +12,10 @@ who did the hard part. See [What's different](#whats-different-from-aare).
 1. Install and start [Shizuku](https://shizuku.rikka.app/) (or a fork of it).
 2. Install and open DashDeck. Shizuku asks whether to allow it: choose **Always allow**. Missed it?
    Tap **Allow DashDeck in Shizuku** on the home screen.
-3. Tap **Grant DashDeck's permissions with Shizuku**. On HyperOS this also
-   turns on Autostart, Show on Lock screen, Open new windows from the background and No battery
-   restrictions.
+3. Tap **Set up everything**. Through Shizuku it allows permissions, notification access, Xiaomi's
+   background switches and battery limit, location all the time, Do Not Disturb, touch from the car
+   (an accessibility service), videos and screen capture. Whatever couldn't be allowed is listed with
+   its steps and a button to the right settings page. The button stays under *Advanced*.
 4. Tap **Turn on** under *Maps & Waze in the car*.
 5. Most factory head units only accept a certificate issued by Google:
    **Advanced > Phone certificates > Download certificate**.
@@ -47,6 +48,8 @@ Remove or disable AARE and Google's Android Auto: only one app can answer a car.
 - **Two fingers on hosted apps:** pinch to zoom the map from the car screen. Only one finger was sent on.
 - **Shizuku is asked for on the first start**, and again from the home screen, which also says when it
   isn't running. It was a setting three taps deep.
+- **One button sets up everything** Shizuku can, checks with Android that it worked, and guides you
+  through the rest.
 - A new look on the phone and in the car (the original is still there, as the *AARE* style).
 - AARE's update check is off, since its releases can't update this app.
 

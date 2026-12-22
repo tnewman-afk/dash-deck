@@ -45,15 +45,18 @@ object SetupChecklist {
         else -> null
     }
 
-    /** The card's rows; empty when everything is done (no card). Each capability is asked once. */
-    fun rows(privileged: PrivilegedState, shizukuInstalled: Boolean = false, granted: (Capability) -> Boolean): List<Row> {
+    /**
+     * The card's rows; empty when everything is done (no card). Each capability is asked once.
+     * [extras]: the Shizuku shortcut also has something to offer that no row is about (SetupStep.extrasToOffer).
+     */
+    fun rows(privileged: PrivilegedState, shizukuInstalled: Boolean = false, extras: Boolean = false, granted: (Capability) -> Boolean): List<Row> {
         val answers = HashMap<Capability, Boolean>()
         val has = { c: Capability -> answers.getOrPut(c) { granted(c) } }
         val checked = Item.entries.mapNotNull { it.capability }.filter { it.appliesOn(privileged.sdk) }
         val audio = audio(has, privileged)
         val step = shizukuStep(privileged, shizukuInstalled)
-        if (checked.all(has) && audio && step == null) return emptyList()
-        val shizuku = privileged.setupGrants && checked.any { it.shizukuGrant != null && !has(it) }
+        if (checked.all(has) && audio && step == null && !(extras && privileged.setupGrants)) return emptyList()
+        val shizuku = privileged.setupGrants && (extras || checked.any { it.shizukuGrant != null && !has(it) })
         return Item.entries.mapNotNull { item ->
             val c = item.capability
             when {
