@@ -125,12 +125,26 @@ class LaunchHostService : ILaunchHost.Stub {
         // No display of ours: an event without one would reach the phone's own screen.
         val target = displayId.takeIf { display != null && it >= 0 } ?: return dropped("touch")
         if (!HelperInput.touch(action, x, y)) { Log.w(TAG, "refused touch $action at $x,$y"); return }
-        // A finger, as the phone's own screen reports one: Compose apps ignore a tap of unknown tool type.
-        val props = MotionEvent.PointerProperties().apply { id = 0; toolType = MotionEvent.TOOL_TYPE_FINGER }
-        val coords = MotionEvent.PointerCoords().apply {
-            this.x = HelperInput.onDisplay(x, width); this.y = HelperInput.onDisplay(y, height); pressure = 1f; size = 1f
+        fingers(target, downTime, eventTime, action, x, y)
+    }
+
+    override fun pinch(downTime: Long, eventTime: Long, action: Int, xy: FloatArray?) {
+        val target = displayId.takeIf { display != null && it >= 0 } ?: return dropped("pinch")
+        if (xy == null || !HelperInput.pinch(action, xy)) { Log.w(TAG, "refused pinch $action"); return }
+        fingers(target, downTime, eventTime, action, *xy)
+    }
+
+    /** One touch of as many fingers as [xy] has pairs, in the order they came down. */
+    private fun fingers(target: Int, downTime: Long, eventTime: Long, action: Int, vararg xy: Float) {
+        val n = xy.size / 2
+        // Fingers, as the phone's own screen reports them: Compose apps ignore a tap of unknown tool type.
+        val props = Array(n) { i -> MotionEvent.PointerProperties().apply { id = i; toolType = MotionEvent.TOOL_TYPE_FINGER } }
+        val coords = Array(n) { i ->
+            MotionEvent.PointerCoords().apply {
+                x = HelperInput.onDisplay(xy[2 * i], width); y = HelperInput.onDisplay(xy[2 * i + 1], height); pressure = 1f; size = 1f
+            }
         }
-        val ev = MotionEvent.obtain(downTime, eventTime, action, 1, arrayOf(props), arrayOf(coords), 0, 0, 1f, 1f, 0, 0, SOURCE_TOUCHSCREEN, 0)
+        val ev = MotionEvent.obtain(downTime, eventTime, action, n, props, coords, 0, 0, 1f, 1f, 0, 0, SOURCE_TOUCHSCREEN, 0)
         if (setDisplayId(ev, target)) inject(ev) else dropped("touch, as it can't be sent to display $target")
         ev.recycle()
     }

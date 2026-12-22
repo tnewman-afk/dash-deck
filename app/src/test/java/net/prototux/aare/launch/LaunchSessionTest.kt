@@ -73,6 +73,7 @@ class LaunchSessionTest {
         override fun keyboardInCar(inCar: Boolean) = note("keyboardInCar $inCar")
         override fun resize(surface: Surface, width: Int, height: Int, dpi: Int) = note("resize ${width}x$height")
         override fun touch(downTime: Long, eventTime: Long, action: Int, x: Float, y: Float, pointerId: Int) = note("touch $action@$eventTime")
+        override fun pinch(downTime: Long, eventTime: Long, action: Int, xy: FloatArray) = note("pinch $action@$eventTime")
         override fun key(eventTime: Long, action: Int, keyCode: Int) = note("key $action")
         override fun view(uri: String, pkg: String): Boolean { note("view $uri"); return connected }
         override fun abandonConnect() {

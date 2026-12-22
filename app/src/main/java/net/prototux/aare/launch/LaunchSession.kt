@@ -20,6 +20,7 @@ interface LaunchHelper {
     fun keyboardInCar(inCar: Boolean)
     fun resize(surface: Surface, width: Int, height: Int, dpi: Int)
     fun touch(downTime: Long, eventTime: Long, action: Int, x: Float, y: Float, pointerId: Int)
+    fun pinch(downTime: Long, eventTime: Long, action: Int, xy: FloatArray)
     fun key(eventTime: Long, action: Int, keyCode: Int)
     fun view(uri: String, pkg: String): Boolean
     /** Gives up a [connect] that waits, which returns false now, as those after it do. A bound helper stays. Does not block. */
@@ -128,6 +129,10 @@ internal class LaunchSession(
         input(HelperCall.Touch(downTime, eventTime, action, x, y, pointerId))
     }
 
+    fun pinch(downTime: Long, eventTime: Long, action: Int, xy: FloatArray) {
+        input(HelperCall.Pinch(downTime, eventTime, action, xy))
+    }
+
     fun key(eventTime: Long, action: Int, keyCode: Int) {
         input(HelperCall.Key(eventTime, action, keyCode))
     }
@@ -195,6 +200,7 @@ internal class LaunchSession(
         val call = synchronized(lock) { waiting.first().also { waiting = waiting.drop(1) } }
         when (call) {
             is HelperCall.Touch -> helper.touch(call.downTime, call.eventTime, call.action, call.x, call.y, call.pointerId)
+            is HelperCall.Pinch -> helper.pinch(call.downTime, call.eventTime, call.action, call.xy)
             is HelperCall.Key -> helper.key(call.eventTime, call.action, call.keyCode)
             is HelperCall.Step -> call.run()
         }

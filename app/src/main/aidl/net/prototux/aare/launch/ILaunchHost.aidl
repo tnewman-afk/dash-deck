@@ -25,6 +25,13 @@ interface ILaunchHost {
     /** Inject a touch (MotionEvent) at car-screen coordinates into the launched app's display. */
     void touch(long downTime, long eventTime, int action, float x, float y, int pointerId) = 3;
 
+    /**
+     * Two fingers at car-screen coordinates, [xy] being x, y of the first then of the second: a MOVE,
+     * or the second finger's ACTION_POINTER_DOWN or ACTION_POINTER_UP. The first one's own down and
+     * up are [touch]'s.
+     */
+    void pinch(long downTime, long eventTime, int action, in float[] xy) = 19;
+
     /** Inject a key (e.g. Back) into the launched app's display. */
     void key(long eventTime, int action, int keyCode) = 4;
 

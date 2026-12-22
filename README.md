@@ -33,6 +33,7 @@ Remove or disable AARE and Google's Android Auto: only one app can answer a car.
   up while driving and don't need the phone unlocked.
 - **Waze no longer comes up as "Could not start Waze":** the version that refuses every host but
   Google's gives way to the one that works.
+- **Two fingers on hosted apps:** pinch to zoom the map from the car screen. Only one finger was sent on.
 - A new look on the phone and in the car (the original is still there, as the *AARE* style).
 - AARE's update check is off, since its releases can't update this app.
 

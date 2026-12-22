@@ -107,6 +107,7 @@ class AppLauncher(private val context: Context, private val key: String, private
     override fun touch(downTime: Long, eventTime: Long, action: Int, x: Float, y: Float, pointerId: Int) {
         runCatching { host?.touch(downTime, eventTime, action, x, y, pointerId) }
     }
+    override fun pinch(downTime: Long, eventTime: Long, action: Int, xy: FloatArray) { runCatching { host?.pinch(downTime, eventTime, action, xy) } }
     override fun key(eventTime: Long, action: Int, keyCode: Int) { runCatching { host?.key(eventTime, action, keyCode) } }
 
     /** Open [uri] in [pkg] on the launched app's display (see [ILaunchHost.view]). False if it couldn't. */

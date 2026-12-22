@@ -69,6 +69,7 @@ private const val USAGE = """AARE desktop head unit: a car screen on your deskto
   --hu-cert PEM --hu-key PEM   head-unit certificate chain + PKCS#8 key to present (default: one made on first run, kept in ~/.config/aare/headunit)
   --headless DIR         no window: save a PNG of the screen to DIR every few seconds (for tests)
   --script "EV@S ..."    scripted input, seconds after connecting: tap:X,Y  key:CODE  rotate:N
+                         pinch:X,Y,FROM,TO (two fingers around X,Y, that many pixels from it)
                          dpad:up|down|left|right|center  reverse:SECS  night  day  park  drive
                          test events: bye  longkey:CODE  plaintext  unknown-channel  unknown-control
                          navfocus  open-ch0  garbage:CH  badctl:CH (CH a channel number or "sensors")
@@ -414,6 +415,7 @@ private class DesktopHeadUnit(val opts: Map<String, String>, sim: Sim) {
                         unit.touch(PointerAction.ACTION_DOWN, x.toInt(), y.toInt()); Thread.sleep(60)
                         unit.touch(PointerAction.ACTION_UP, x.toInt(), y.toInt())
                     }
+                    what.startsWith("pinch:") -> what.removePrefix("pinch:").split(',').map { it.toInt() }.let { (x, y, from, to) -> unit.pinch(x, y, from, to) }
                     what.startsWith("key:") -> unit.pressKey(what.removePrefix("key:").toInt())
                     what.startsWith("rotate:") -> unit.rotate(what.removePrefix("rotate:").toInt())
                     what.startsWith("dpad:") -> unit.pressKey(when (what.removePrefix("dpad:")) {

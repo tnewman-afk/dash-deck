@@ -32,7 +32,7 @@ class HelperInputTest {
     @Test fun touches() {
         for (action in 0..3) assertTrue(HelperInput.touch(action, 10f, 20f))
         assertTrue(HelperInput.touch(2, -5f, 5000f)) // out of the view: kept on the display, below
-        assertFalse(HelperInput.touch(5, 10f, 20f)) // a second finger: AARE sends one
+        assertFalse(HelperInput.touch(5, 10f, 20f)) // a second finger: that is pinch()'s
         assertFalse(HelperInput.touch(-1, 10f, 20f))
         assertFalse(HelperInput.touch(0, Float.NaN, 20f))
         assertFalse(HelperInput.touch(0, 10f, Float.POSITIVE_INFINITY))

@@ -11,6 +11,11 @@ internal sealed interface HelperCall {
         fun sameGesture(other: Touch) = downTime == other.downTime && pointerId == other.pointerId
     }
 
+    /** Two fingers: [xy] is x, y of the first then of the second (see ILaunchHost.pinch). */
+    class Pinch(val downTime: Long, val eventTime: Long, val action: Int, val xy: FloatArray) : HelperCall {
+        val isMove: Boolean get() = action == MotionEvent.ACTION_MOVE
+    }
+
     data class Key(val eventTime: Long, val action: Int, val keyCode: Int) : HelperCall
 
     /** Any other call (connect and start, resize, view, release...): never merged, never dropped. */
@@ -27,7 +32,11 @@ internal object TouchQueue {
     /** [queued] with [next] behind it. The same size as [queued] when [next] replaced its last call. */
     fun add(queued: List<HelperCall>, next: HelperCall): List<HelperCall> {
         val last = queued.lastOrNull()
-        val merges = next is HelperCall.Touch && last is HelperCall.Touch && next.isMove && last.isMove && next.sameGesture(last)
+        val merges = when {
+            next is HelperCall.Touch && last is HelperCall.Touch -> next.isMove && last.isMove && next.sameGesture(last)
+            next is HelperCall.Pinch && last is HelperCall.Pinch -> next.isMove && last.isMove && next.downTime == last.downTime
+            else -> false
+        }
         return if (merges) queued.dropLast(1) + next else queued + next
     }
 }

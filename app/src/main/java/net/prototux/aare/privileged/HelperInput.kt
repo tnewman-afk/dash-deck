@@ -23,6 +23,13 @@ object HelperInput {
     /** One finger's down, move, up or cancel, at finite coordinates. */
     fun touch(action: Int, x: Float, y: Float): Boolean = action in TOUCH_ACTIONS && x.isFinite() && y.isFinite()
 
+    // ACTION_MOVE, and ACTION_POINTER_DOWN and ACTION_POINTER_UP of the finger at index 1
+    private val PINCH_ACTIONS = setOf(2, 0x105, 0x106)
+
+    /** Two fingers ([xy]: x, y of each) moving, or the second coming or going, at finite coordinates. */
+    fun pinch(action: Int, xy: FloatArray?): Boolean =
+        action in PINCH_ACTIONS && xy != null && xy.size == 4 && xy.all { it.isFinite() }
+
     /**
      * [v] kept on a display [size] pixels across: a drag that leaves the car's view goes on along
      * its edge (its up comes there too) rather than reaching past the display.

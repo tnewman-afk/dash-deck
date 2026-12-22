@@ -236,12 +236,26 @@ class HeadUnit(
     // ------------------------------------------------------------------ input
 
     /** A touch in video coordinates; [action] is a PointerAction. */
-    fun touch(action: PointerAction, x: Int, y: Int) {
+    fun touch(action: PointerAction, x: Int, y: Int) = touch(action, 0, x to y)
+
+    /** Every finger on the screen, in the order they came down; [index] is the one [action] is about. */
+    fun touch(action: PointerAction, index: Int, vararg fingers: Pair<Int, Int>) {
         if (!tlsUp) return
-        send(chInput, InputMsg.INPUT_REPORT, InputReport.newBuilder().setTimestamp(System.nanoTime() / 1000)
-            .setTouchEvent(TouchEvent.newBuilder().setAction(action).setActionIndex(0)
-                .addPointerData(TouchEvent.Pointer.newBuilder().setX(x.coerceAtLeast(0)).setY(y.coerceAtLeast(0)).setPointerId(0)))
-            .build())
+        val event = TouchEvent.newBuilder().setAction(action).setActionIndex(index)
+        fingers.forEachIndexed { id, (x, y) ->
+            event.addPointerData(TouchEvent.Pointer.newBuilder().setX(x.coerceAtLeast(0)).setY(y.coerceAtLeast(0)).setPointerId(id))
+        }
+        send(chInput, InputMsg.INPUT_REPORT, InputReport.newBuilder().setTimestamp(System.nanoTime() / 1000).setTouchEvent(event).build())
+    }
+
+    /** Two fingers either side of ([x], [y]), from [from] to [to] pixels away from it: apart zooms a map in. Blocks while it lasts. */
+    fun pinch(x: Int, y: Int, from: Int, to: Int, steps: Int = 20) {
+        fun at(r: Int) = arrayOf(x - r to y, x + r to y)
+        touch(PointerAction.ACTION_DOWN, x - from, y)
+        touch(PointerAction.ACTION_POINTER_DOWN, 1, *at(from))
+        for (i in 1..steps) { Thread.sleep(20); touch(PointerAction.ACTION_MOVED, 0, *at(from + (to - from) * i / steps)) }
+        touch(PointerAction.ACTION_POINTER_UP, 1, *at(to))
+        touch(PointerAction.ACTION_UP, x - to, y)
     }
 
     fun key(code: Int, down: Boolean, longPress: Boolean = false) {

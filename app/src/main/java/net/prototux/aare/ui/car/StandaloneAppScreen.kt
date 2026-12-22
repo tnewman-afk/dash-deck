@@ -2,7 +2,6 @@ package net.prototux.aare.ui.car
 
 import android.graphics.SurfaceTexture
 import android.view.KeyEvent
-import android.view.MotionEvent
 import android.view.Surface
 import android.view.TextureView
 import androidx.compose.foundation.background
@@ -35,6 +34,7 @@ import net.prototux.aare.R
 import net.prototux.aare.host.Assistants
 import net.prototux.aare.host.CarRuntime
 import net.prototux.aare.launch.AppLauncher
+import net.prototux.aare.launch.FingerGesture
 import net.prototux.aare.launch.LaunchEffect
 import net.prototux.aare.launch.LaunchEvent
 import net.prototux.aare.launch.LaunchFailure
@@ -241,23 +241,24 @@ internal fun LaunchedAppSurface(
         },
         modifier = modifier,
     )
-    // Forward the car's touches to the launched app's display (single pointer for now).
+    // Forward the car's touches to the launched app's display: one finger, or two for a pinch.
     Box(modifier.pointerInput(packageName) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)
             val t0 = down.uptimeMillis
-            session.touch(t0, t0, MotionEvent.ACTION_DOWN, down.position.x, down.position.y, 0)
+            val gesture = FingerGesture(down.id.value)
+            fun send(at: Long, touch: FingerGesture.Touch) {
+                val (action, a, b) = touch
+                if (b == null) session.touch(t0, at, action, a.x, a.y, 0)
+                else session.pinch(t0, at, action, floatArrayOf(a.x, a.y, b.x, b.y))
+            }
+            send(t0, gesture.down(down.position.x, down.position.y))
             down.consume()
-            while (true) {
-                val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-                if (change.pressed) {
-                    session.touch(t0, change.uptimeMillis, MotionEvent.ACTION_MOVE, change.position.x, change.position.y, 0)
-                } else {
-                    session.touch(t0, change.uptimeMillis, MotionEvent.ACTION_UP, change.position.x, change.position.y, 0)
-                    change.consume()
-                    break
-                }
-                change.consume()
+            while (!gesture.ended) {
+                val changes = awaitPointerEvent().changes
+                val at = changes.maxOf { it.uptimeMillis }
+                gesture.on(changes.map { FingerGesture.Point(it.id.value, it.position.x, it.position.y, it.pressed) }).forEach { send(at, it) }
+                changes.forEach { it.consume() }
             }
         }
     })
