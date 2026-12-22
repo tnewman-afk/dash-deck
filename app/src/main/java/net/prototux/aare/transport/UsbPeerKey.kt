@@ -13,8 +13,11 @@ internal object UsbPeerKey {
      */
     private val ARRAY_REFERENCE = Regex("""\[[BCDFIJSZ]@[0-9a-fA-F]+""")
 
+    /** What every USB key starts with. */
+    const val PREFIX = "usb:"
+
     fun of(manufacturer: String?, model: String?, serial: String?): String {
         val stable = serial.orEmpty().takeUnless { ARRAY_REFERENCE.matches(it) }.orEmpty()
-        return "usb:$manufacturer|$model|$stable"
+        return "$PREFIX$manufacturer|$model|$stable"
     }
 }

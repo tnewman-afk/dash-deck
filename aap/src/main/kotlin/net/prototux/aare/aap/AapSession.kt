@@ -67,7 +67,13 @@ class SessionOptions(
      * matches what they asked for.
      */
     val echoHeadUnitVersion: Boolean = false,
+    /** How long the head unit may stay silent after the link opened before the session gives up. */
+    val versionTimeoutMs: Long = VERSION_TIMEOUT_MS,
 ) {
+    companion object {
+        const val VERSION_TIMEOUT_MS = 15_000L
+    }
+
     init {
         require(pins == null || peerKey != null) { "peerKey is required with pins" }
     }
@@ -252,7 +258,7 @@ class AapSession(
         // The head unit opens with a version request; if nothing comes at all, give up.
         schedule({
             if (state == State.VERSION) fail("no version request from head unit", null)
-        }, 15, TimeUnit.SECONDS)
+        }, options.versionTimeoutMs, TimeUnit.MILLISECONDS)
         log.i("session started on ${transport.name}")
     }
 

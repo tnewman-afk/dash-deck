@@ -30,4 +30,11 @@ class UsbReattachTest {
         assertEquals(Step.WAIT, next(present = false, permitted = false, elapsedMs = UsbReattach.GIVE_UP_MS - 1))
         assertEquals(Step.GIVE_UP, next(present = false, permitted = false, elapsedMs = UsbReattach.GIVE_UP_MS))
     }
+
+    /** A Nissan asks on its own screen first (#432): the driver gets the time to answer, once per plug-in. */
+    @Test fun aCableJustPluggedInIsWaitedForLonger() {
+        assertEquals(60_000L, UsbReattach.versionTimeoutMs(usb = true, retries = 0))
+        for (n in 1..3) assertEquals(15_000L, UsbReattach.versionTimeoutMs(usb = true, retries = n))
+        assertEquals(15_000L, UsbReattach.versionTimeoutMs(usb = false, retries = 0))
+    }
 }

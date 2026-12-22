@@ -140,6 +140,8 @@ class CarSession(
     mirror: Boolean = true,
     /** Answer the version request with the head unit's own version (SessionOptions.echoHeadUnitVersion), for wireless adapters. */
     echoHeadUnitVersion: Boolean = false,
+    /** How long the car may take to say its first word (SessionOptions.versionTimeoutMs). */
+    versionTimeoutMs: Long = SessionOptions.VERSION_TIMEOUT_MS,
 ) : AapSession.Callbacks {
 
     interface Listener {
@@ -158,7 +160,7 @@ class CarSession(
         deviceName = deviceName(), label = "Android", instanceId = settings.instanceId,
         smallIcon = icon(32), mediumIcon = icon(64), largeIcon = icon(128),
     ), this, net.prototux.aare.SessionAapLog.also { it.verbose = settings.verboseProtocolLog }, SessionOptions(sendPings = wireless, pins = PinnedHeadUnits(context), peerKey = peerKey, trustOnFirstUse = trustOnFirstUse,
-        clockNanos = SystemClock::elapsedRealtimeNanos, echoHeadUnitVersion = echoHeadUnitVersion))
+        clockNanos = SystemClock::elapsedRealtimeNanos, echoHeadUnitVersion = echoHeadUnitVersion, versionTimeoutMs = versionTimeoutMs))
 
     private var video: VideoChannel? = null
     private var mic: MicrophoneChannel? = null

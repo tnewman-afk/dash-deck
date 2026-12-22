@@ -699,6 +699,7 @@ class ProjectionService : Service() {
             context = this, transport = transport, identity = cert.identity, settings = settings, media = media,
             projection = { projection }, wireless = kind.notUsb, peerKey = peerKey, trustOnFirstUse = kind.trustOnFirstUse,
             listener = sessionListener, mirror = mirror, echoHeadUnitVersion = wirelessHandshake == WirelessHandshake.ADAPTER,
+            versionTimeoutMs = UsbReattach.versionTimeoutMs(usb = kind == LinkKind.USB, retries = usbRetries),
         )
         session = s
         _state.update { it.copy(connected = true, transport = transport.name, certificate = cert.name, lastError = null) }
@@ -1153,6 +1154,9 @@ class ProjectionService : Service() {
             PinnedHeadUnits(context).add(peerKey, sha256)
             context.getSystemService(NotificationManager::class.java).cancel(TrustReceiver.NOTIFICATION_ID)
             _state.update { s -> s.copy(pendingTrust = null, lastError = s.lastError.takeIf { s.pendingTrust == null }) }
+            // The car is usually still plugged in, waiting: connect now rather than at the next replug.
+            // Another car's link, or none, is left alone; the notification's tap may start a service.
+            if (peerKey.startsWith(UsbPeerKey.PREFIX)) runCatching { probeUsb(context) }.onFailure { DiagLog.add("USB: not reconnected after Trust: ${it.message}") }
         }
 
         /**

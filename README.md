@@ -35,6 +35,8 @@ Remove or disable AARE and Google's Android Auto: only one app can answer a car.
   up while driving and don't need the phone unlocked.
 - **Waze no longer comes up as "Could not start Waze":** the version that refuses every host but
   Google's gives way to the one that works.
+- **Cars that ask first (Nissan and others over USB):** a car just plugged in gets a minute to start
+  talking instead of 15 seconds, and tapping **Trust** connects at once instead of at the next replug.
 - **Car audio can't be set to a method the phone doesn't have.** *Root* could be picked without root,
   and then nothing played, with a message to set up car audio.
 - **Two fingers on hosted apps:** pinch to zoom the map from the car screen. Only one finger was sent on.
