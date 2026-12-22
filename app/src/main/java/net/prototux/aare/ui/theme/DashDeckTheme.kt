@@ -39,7 +39,7 @@ val DashDeckTheme: CarThemeSpec = CarThemeSpec(
         error = Color(0xFFFF8A80),
     ),
     day = lightColorScheme(
-        primary = Color(0xFF8A4A00),
+        primary = Color(0xFFB04A00),
         onPrimary = Color.White,
         primaryContainer = Color(0xFFFFDDB8),
         onPrimaryContainer = Color(0xFF2B1700),

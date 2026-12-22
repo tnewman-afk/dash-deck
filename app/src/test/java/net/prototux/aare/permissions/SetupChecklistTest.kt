@@ -52,9 +52,24 @@ class SetupChecklistTest {
             rows(sdk, Capability.NOTIFICATION_LISTENER, shizuku = true))
         assertEquals(listOf(Row(Item.SHIZUKU_GRANT, false), Row(Item.PERMISSIONS, true), Row(Item.NOTIFICATION_ACCESS, false), Row(Item.AUDIO, true)),
             rows(sdk, Capability.RUNTIME_PERMISSIONS, shizuku = true))
-        // Shizuku that doesn't allow AARE yet: no shortcut.
+        // Shizuku that doesn't allow AARE yet: no shortcut, but its prompt.
         val waiting = PrivilegedState.read(sdk, running = { true }, allows = { false }, rootAllowed = false, rootFound = false)
-        assertEquals(listOf(Item.PERMISSIONS, Item.NOTIFICATION_ACCESS, Item.AUDIO), SetupChecklist.rows(waiting) { it == Capability.HYPEROS_BACKGROUND }.map { it.item })
+        assertEquals(listOf(Item.SHIZUKU_ALLOW, Item.PERMISSIONS, Item.NOTIFICATION_ACCESS, Item.AUDIO), SetupChecklist.rows(waiting) { it == Capability.HYPEROS_BACKGROUND }.map { it.item })
+    }
+
+    @Test
+    fun shizukuIsAskedForEvenWithTheRestDone() {
+        val sdk = Build.VERSION_CODES.CINNAMON_BUN
+        fun items(running: Boolean, allows: Boolean, installed: Boolean, root: Boolean = false) = SetupChecklist.rows(
+            PrivilegedState.read(sdk, running = { running }, allows = { allows }, rootAllowed = root, rootFound = root), installed,
+        ) { true }.map { it.item }
+        // The sound may come from screen capture then: Maps and Waze still need Shizuku.
+        assertEquals(Item.SHIZUKU_ALLOW, items(running = true, allows = false, installed = true).first())
+        assertEquals(Item.SHIZUKU_START, items(running = false, allows = false, installed = true).first())
+        // Allowed; not on this phone; or root does its work.
+        assertEquals(emptyList<Item>(), items(running = true, allows = true, installed = true))
+        assertEquals(emptyList<Item>(), items(running = false, allows = false, installed = false))
+        assertEquals(emptyList<Item>(), items(running = false, allows = false, installed = true, root = true))
     }
 
     @Test

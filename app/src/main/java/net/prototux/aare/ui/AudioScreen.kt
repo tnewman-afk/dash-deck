@@ -70,7 +70,7 @@ import net.prototux.aare.permissions.Capability
 import net.prototux.aare.root.Root
 import net.prototux.aare.service.ProjectionService
 import net.prototux.aare.tts.VoiceEngines
-import rikka.shizuku.Shizuku
+import net.prototux.aare.privileged.ShizukuAccess
 
 /**
  * The car audio page (the design chosen in docs/decisions.md): what you hear in the car and through
@@ -82,7 +82,7 @@ import rikka.shizuku.Shizuku
 internal fun AudioSettings(settings: Settings, state: ProjectionService.State, refresh: Int, recheck: () -> Unit, openVisuals: () -> Unit) {
     val ctx = LocalContext.current
     val live by CaptureStatus.live.collectAsState()
-    var forced by remember { mutableStateOf(settings.forcedCaptureMethod) }
+    var stored by remember { mutableStateOf(settings.forcedCaptureMethod) }
     var voiceEnabled by remember { mutableStateOf(settings.carVoice) }
     var mutePhone by remember { mutableStateOf(settings.mutePhoneWhileCapturing) }
     var keepNotifications by remember { mutableStateOf(settings.keepNotificationsWhileCapturing) }
@@ -99,6 +99,7 @@ internal fun AudioSettings(settings: Settings, state: ProjectionService.State, r
     val voiceSpeaker = VoiceEngines.delegate(ctx, settings.voiceEngine)
     val voiceReady = voiceEnabled && voiceDefault && voiceSpeaker != null
     val setup = CaptureMethods.setup(ctx, state.audioCapture, privileged)
+    val forced = CaptureOrder.forced(stored, privileged.rootUsable)
     val report = CaptureStatus.report(setup, live, settings.captureRefusals, forced)
     // The system app (Magisk module) is on its way out: shown only where it is installed.
     val shown = report.methods.filter { it.method != CaptureMethod.AUDIO_POLICY || setup.privileged }
@@ -107,7 +108,7 @@ internal fun AudioSettings(settings: Settings, state: ProjectionService.State, r
     val act = Actions(
         allowRoot = { Root.ask(ctx) { recheck() } },
         openShizuku = { ctx.packageManager.getLaunchIntentForPackage(SHIZUKU_PACKAGE)?.let { ctx.startSafely(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } },
-        allowShizuku = { runCatching { Shizuku.requestPermission(SHIZUKU_REQUEST) } },
+        allowShizuku = { ShizukuAccess.ask(ctx) },
         allowCapture = {
             // Android's own app list doesn't say any app will do: tell them over it.
             if (Build.VERSION.SDK_INT >= 34 && keepNotifications) {
@@ -126,10 +127,12 @@ internal fun AudioSettings(settings: Settings, state: ProjectionService.State, r
                 Text(stringResource(R.string.audio_force_warning), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.tertiary)
             }
             Spacer(Modifier.height(8.dp))
-            Select(null, listOf(AUTOMATIC to stringResource(R.string.audio_force_automatic)) + shown.map { it.method.name to stringResource(it.method.title) },
+            // Root's is a choice only where root is: forced elsewhere, it would never play a sound.
+            val choices = shown.filter { CaptureOrder.forced(it.method, privileged.rootUsable) != null }
+            Select(null, listOf(AUTOMATIC to stringResource(R.string.audio_force_automatic)) + choices.map { it.method.name to stringResource(it.method.title) },
                 forced?.name ?: AUTOMATIC) { v ->
-                forced = CaptureMethod.entries.firstOrNull { it.name == v }
-                settings.forcedCaptureMethod = forced
+                stored = CaptureMethod.entries.firstOrNull { it.name == v }
+                settings.forcedCaptureMethod = stored
             }
         }
         // Screen capture is (or would be) the method, and Android still asks for it after each restart.

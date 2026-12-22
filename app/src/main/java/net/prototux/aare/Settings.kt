@@ -541,6 +541,11 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("standalone_apps", false)
         set(v) = prefs.edit { putBoolean("standalone_apps", v) }
 
+    /** Shizuku's prompt was shown once by itself (see the setup card). */
+    var shizukuAsked: Boolean
+        get() = prefs.getBoolean("shizuku_asked", false)
+        set(v) = prefs.edit { putBoolean("shizuku_asked", v) }
+
     /** Keep standalone apps active when Android links their display to the phone display. */
     var standaloneKeepScreenAwake: Boolean
         get() = prefs.getBoolean("standalone_keep_screen_awake", false)

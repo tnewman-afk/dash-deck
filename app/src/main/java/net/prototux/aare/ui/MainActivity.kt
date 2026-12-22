@@ -177,6 +177,7 @@ import net.prototux.aare.permissions.Capability
 import net.prototux.aare.permissions.SetupChecklist
 import net.prototux.aare.service.ProjectionService
 import net.prototux.aare.privileged.Privileged
+import net.prototux.aare.privileged.ShizukuAccess
 import net.prototux.aare.setup.SetupPermissions
 import net.prototux.aare.setup.ShizukuSetup
 import net.prototux.aare.setup.ShizukuSetupClient
@@ -551,8 +552,16 @@ private fun Setup(state: ProjectionService.State, refresh: Int, recheck: () -> U
     val runtimePerms = SetupPermissions.forSdk(Build.VERSION.SDK_INT)
     @Suppress("UNUSED_EXPRESSION") refresh
     val privileged = rememberPrivileged()
+    // Asked once without a tap, the first time the app is open with Shizuku running: nothing on this
+    // screen said that it was needed. Refused or put off, the row below asks again.
+    LaunchedEffect(privileged.shizukuNeedsPermission) {
+        if (privileged.shizukuNeedsPermission && !privileged.rootUsable && !settings.shizukuAsked) {
+            settings.shizukuAsked = true
+            ShizukuAccess.ask(ctx)
+        }
+    }
     // The consent from the collected service state, so the card follows it.
-    val rows = SetupChecklist.rows(privileged) { if (it == Capability.SCREEN_CAPTURE) state.audioCapture else it.granted(ctx) }
+    val rows = SetupChecklist.rows(privileged, ShizukuAccess.installed(ctx)) { if (it == Capability.SCREEN_CAPTURE) state.audioCapture else it.granted(ctx) }
     // Shown even once everything is granted: the result is the confirmation.
     var granted by remember { mutableStateOf<List<ShizukuSetupClient.Item>?>(null) }
     granted?.let { ShizukuGrantResult(it) { granted = null } }
@@ -562,6 +571,10 @@ private fun Setup(state: ProjectionService.State, refresh: Int, recheck: () -> U
     var granting by remember { mutableStateOf(false) }
     Section(stringResource(R.string.setup_finish_title)) {
         for (row in rows) when (row.item) {
+            SetupChecklist.Item.SHIZUKU_START -> Check(stringResource(R.string.shizuku_start_title),
+                stringResource(R.string.shizuku_start_subtitle), row.done) { ShizukuAccess.open(ctx) }
+            SetupChecklist.Item.SHIZUKU_ALLOW -> Check(stringResource(R.string.shizuku_allow_title),
+                stringResource(R.string.shizuku_allow_subtitle), row.done) { ShizukuAccess.ask(ctx) }
             SetupChecklist.Item.SHIZUKU_GRANT -> Check(stringResource(R.string.shizuku_setup_title),
                 stringResource(if (granting) R.string.shizuku_setup_working else R.string.shizuku_setup_subtitle), row.done) {
                 if (granting) return@Check
@@ -1356,7 +1369,6 @@ internal fun decodeWallpaper(context: android.content.Context, uri: Uri, maxPx: 
     return out
 }
 
-internal const val SHIZUKU_REQUEST = 42
 
 /** A labelled drop-down of mutually exclusive options, for lists too long for a row of [Choices]. */
 @OptIn(ExperimentalMaterial3Api::class)

@@ -10,8 +10,9 @@ who did the hard part. See [What's different](#whats-different-from-aare).
 ## Set up
 
 1. Install and start [Shizuku](https://shizuku.rikka.app/) (or a fork of it).
-2. Install DashDeck, open **Audio > Shizuku or root**, and allow it in Shizuku.
-3. Back on the home screen, tap **Grant DashDeck's permissions with Shizuku**. On HyperOS this also
+2. Install and open DashDeck. Shizuku asks whether to allow it: choose **Always allow**. Missed it?
+   Tap **Allow DashDeck in Shizuku** on the home screen.
+3. Tap **Grant DashDeck's permissions with Shizuku**. On HyperOS this also
    turns on Autostart, Show on Lock screen, Open new windows from the background and No battery
    restrictions.
 4. Tap **Turn on** under *Maps & Waze in the car*.
@@ -20,7 +21,8 @@ who did the hard part. See [What's different](#whats-different-from-aare).
 6. Pair the car over Bluetooth for wireless, or plug in USB. A new USB car has to be trusted once:
    tap **Trust** on the phone, then reconnect.
 
-Try it **parked** first. Shizuku has to be started again after a reboot.
+Try it **parked** first. Shizuku has to be started again after a reboot: DashDeck's home screen says
+when it isn't running.
 
 Remove or disable AARE and Google's Android Auto: only one app can answer a car.
 
@@ -33,7 +35,11 @@ Remove or disable AARE and Google's Android Auto: only one app can answer a car.
   up while driving and don't need the phone unlocked.
 - **Waze no longer comes up as "Could not start Waze":** the version that refuses every host but
   Google's gives way to the one that works.
+- **Car audio can't be set to a method the phone doesn't have.** *Root* could be picked without root,
+  and then nothing played, with a message to set up car audio.
 - **Two fingers on hosted apps:** pinch to zoom the map from the car screen. Only one finger was sent on.
+- **Shizuku is asked for on the first start**, and again from the home screen, which also says when it
+  isn't running. It was a setting three taps deep.
 - A new look on the phone and in the car (the original is still there, as the *AARE* style).
 - AARE's update check is off, since its releases can't update this app.
 

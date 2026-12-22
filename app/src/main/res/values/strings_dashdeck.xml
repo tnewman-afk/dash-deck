@@ -2,6 +2,10 @@
 <!-- What DashDeck adds to AARE. A file of its own, so that upstream's strings.xml merges cleanly. -->
 <resources>
     <string name="dashdeck_credit" translatable="false">DashDeck is a modified version of AARE by prototux and its contributors, thanked below. Licensed under GPL-3.0-or-later, like AARE. The links here are to the original project: please don\'t report DashDeck\'s bugs there.</string>
+    <string name="shizuku_start_title" translatable="false">Start Shizuku</string>
+    <string name="shizuku_start_subtitle" translatable="false">It isn\'t running, as after every restart of the phone. Car sound, Google Maps and Waze need it</string>
+    <string name="shizuku_allow_title" translatable="false">Allow DashDeck in Shizuku</string>
+    <string name="shizuku_allow_subtitle" translatable="false">For car sound, Google Maps and Waze. Shizuku asks you to confirm</string>
     <string name="hyperos_title" translatable="false">Xiaomi background limits</string>
     <string name="hyperos_subtitle" translatable="false">Lets the car start DashDeck, and its screens open from the background: Autostart, Lock screen, background windows</string>
     <string name="hyperos_autostart" translatable="false">Autostart (HyperOS)</string>

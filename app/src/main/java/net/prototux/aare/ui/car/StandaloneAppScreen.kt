@@ -16,8 +16,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -45,6 +47,7 @@ import net.prototux.aare.launch.LaunchSession
 import net.prototux.aare.launch.Picture
 import net.prototux.aare.media.Placeholder
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.delay
 
 /**
  * Hosts an ordinary phone app on the car screen (NewPipe, an emulator, a browser app…). A
@@ -129,6 +132,12 @@ internal fun StandaloneAppScreen(
     // An app allowed while driving (a navigation app) stays on its display: its keyboard goes back
     // to the phone once driving starts, and to the car screen when parked again.
     val restricted = runtime.ui.drivingRestricted
+    val navigation = runtime.ui.app(appId)?.isNavigation == true
+    var parkedUse by remember(packageName) { mutableStateOf(!navigation) }
+    LaunchedEffect(started, navigation) {
+        parkedUse = !navigation
+        if (started && parkedUse) { delay(PARKED_USE_NOTICE_MS); parkedUse = false }
+    }
     LaunchedEffect(started, restricted) {
         for (effect in model.send(LaunchEvent.DrivingRestricted(restricted))) if (effect is LaunchEffect.KeyboardInCar) {
             session.keyboardInCar(effect.inCar)
@@ -143,8 +152,10 @@ internal fun StandaloneAppScreen(
                     start = { helper, surface, w, h -> helper.keyboardInCar(!runtime.ui.drivingRestricted); helper.start(surface, w, h, runtime.densityDpi, packageName, runtime.settings.standaloneKeepScreenAwake) },
                     resumeAfterDrive = resumeAfterDrive, audioOnly = audioOnly)
             }
-            // A quiet reminder that this isn't an Android Auto app.
-            Text(
+            // A quiet reminder that this isn't an Android Auto app, until the app has been read once: it
+            // lies over the app's top edge, where a map has its search. Not over a navigation app at
+            // all, which isn't for parked use.
+            if (parkedUse) Text(
                 stringResource(R.string.standalone_not_native),
                 style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.7f),
                 textAlign = TextAlign.Center,
@@ -163,6 +174,9 @@ internal fun StandaloneAppScreen(
         }
     }
 }
+
+/** Long enough to read the "parked use" line, from the app being up. */
+private const val PARKED_USE_NOTICE_MS = 6_000L
 
 /** Says, over the black screen, why [packageName] isn't on it: [message] with the app's name. */
 @Composable
