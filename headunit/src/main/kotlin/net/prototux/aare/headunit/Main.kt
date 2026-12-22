@@ -67,6 +67,7 @@ private const val USAGE = """AARE desktop head unit: a car screen on your deskto
   --time-scale X         drive X times faster than real time (default 1)
   --serial S             adb serial of an emulator, to move its GPS along the route too
   --hu-cert PEM --hu-key PEM   head-unit certificate chain + PKCS#8 key to present (default: one made on first run, kept in ~/.config/aare/headunit)
+  --record FILE          also save the phone's video stream (H.264), to decode it afterwards
   --headless DIR         no window: save a PNG of the screen to DIR every few seconds (for tests)
   --script "EV@S ..."    scripted input, seconds after connecting: tap:X,Y  key:CODE  rotate:N
                          pinch:X,Y,FROM,TO (two fingers around X,Y, that many pixels from it)
@@ -217,6 +218,8 @@ private class DesktopHeadUnit(val opts: Map<String, String>, sim: Sim) {
     val audio = AudioOutputs()
     @Volatile var hu: HeadUnit? = null
     @Volatile var decoder: VideoDecoder? = null
+    /** Everything the phone sends for the main screen, as it came: tells a fault of the phone's from one of ffmpeg's here. */
+    val recording = opts["record"]?.let { File(it).outputStream().buffered() }?.also { Runtime.getRuntime().addShutdownHook(Thread { it.close() }) }
     /** The last SPS/PPS from the phone, replayed to each new decoder. */
     @Volatile var codecConfig: ByteArray? = null
     /** The size the phone encodes at (a standard size, not necessarily the window's). */
@@ -355,6 +358,7 @@ private class DesktopHeadUnit(val opts: Map<String, String>, sim: Sim) {
                         if (d != null) println("video decoder (ffmpeg) exited after ${d.frames} frames, restarting it")
                         startDecoder(videoSize.first, videoSize.second)
                     }
+                    recording?.write(data, offset, length)
                     // Never let a decoder problem take the connection down.
                     runCatching { decoder?.feed(data, offset, length) }.onFailure { println("video: ${it.message}") }
                 }
