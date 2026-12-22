@@ -29,6 +29,8 @@ android {
         versionName = "0.1.0"
         providers.gradleProperty("versionCode").orNull?.let { versionCode = it.toInt() }
         providers.gradleProperty("versionName").orNull?.let { versionName = it }
+        // A second copy next to the installed one, to try a first start: -Pdashdeck.idSuffix=.trial
+        providers.gradleProperty("dashdeck.idSuffix").orNull?.let { applicationIdSuffix = it }
         // The check for a newer release on GitHub (UpdateChecker): off with -Paare.updateCheck=false,
         // for stores that update the app themselves (F-Droid). DashDeck: off unless asked for, as AARE's
         // releases are signed with another key and carry another application id.
