@@ -881,7 +881,7 @@ class ProjectionService : Service() {
                 val back = runCatching { usb.accessoryList?.firstOrNull { UsbReattach.id(it) == wanted } }.getOrNull()
                 val permitted = back != null && runCatching { usb.hasPermission(back) }.getOrDefault(false)
                 val waited = SystemClock.elapsedRealtime() - since
-                when (UsbReattach.next(back != null && net.prototux.aare.transport.CarUsb.accessoryUp, permitted, waited)) {
+                when (UsbReattach.next(back != null && net.prototux.aare.transport.CarUsb.accessoryUp(this@ProjectionService), permitted, waited)) {
                     UsbReattach.Step.WAIT -> main.postDelayed(this, UsbReattach.LOOK_EVERY_MS)
                     UsbReattach.Step.OPEN, UsbReattach.Step.ASK -> {
                         usbWait = null
@@ -1193,7 +1193,7 @@ class ProjectionService : Service() {
             context.getSystemService(NotificationManager::class.java).cancel(TrustReceiver.NOTIFICATION_ID)
             _state.update { s -> s.copy(pendingTrust = null, lastError = s.lastError.takeIf { s.pendingTrust == null }) }
             // The car is still plugged in, but won't talk again on the link it was refused on.
-            if (peerKey.startsWith(UsbPeerKey.PREFIX) && net.prototux.aare.transport.CarUsb.accessoryUp &&
+            if (peerKey.startsWith(UsbPeerKey.PREFIX) && net.prototux.aare.transport.CarUsb.accessoryUp(context) &&
                 !net.prototux.aare.transport.CarUsb.restartLink(context, "the car is trusted now"))
                 _state.update { it.copy(status = context.getString(R.string.usb_replug)) }
         }
@@ -1204,6 +1204,8 @@ class ProjectionService : Service() {
          */
         fun probeUsb(context: Context) {
             if (_state.value.connected) return
+            // Android can still list the last car's accessory with the phone plugged into a computer.
+            if (!net.prototux.aare.transport.CarUsb.accessoryUp(context)) return
             val usb = context.getSystemService(UsbManager::class.java) ?: return
             val accessory = runCatching { usb.accessoryList }.getOrNull()?.firstOrNull { UsbAccessoryTransport.isAndroidAuto(it) } ?: return
             startUsb(context, accessory)

@@ -37,11 +37,26 @@ object CarUsb {
 
     /**
      * The car has the phone as an accessory, link up. Android lists the accessory for seconds after
-     * the link dropped, and opening it then got in the way of the link coming back (Leaf, 22 Dec
-     * 2026). True until Android has said anything, for a phone that never does.
+     * the link dropped, or even until the next one, and opening it then got in the way of the link
+     * coming back (Leaf, 22 Dec 2026). True if Android doesn't say.
      */
-    @Volatile var accessoryUp = true
-        private set
+    fun accessoryUp(context: Context): Boolean = now(context)?.let { it.connected && it.configured && it.accessory } ?: true
+
+    /** The phone's own USB port, as Android last told everyone. */
+    data class Port(val connected: Boolean, val configured: Boolean, val accessory: Boolean, val mtp: Boolean, val tethering: Boolean) {
+        constructor(i: Intent) : this(i.getBooleanExtra("connected", false), i.getBooleanExtra("configured", false), i.getBooleanExtra("accessory", false),
+            i.getBooleanExtra("mtp", false), i.getBooleanExtra("rndis", false) || i.getBooleanExtra("ncm", false))
+
+        /** The only time the link may be restarted: a car has the phone. Anything else is somebody's computer, files or internet. */
+        val car get() = connected && accessory && !tethering
+        val ignored get() = ignored(connected, configured, accessory, mtp, tethering)
+    }
+
+    /** Read at the moment it matters: the broadcast is sticky, so asking for it answers at once. */
+    private fun now(context: Context): Port? = runCatching {
+        ContextCompat.registerReceiver(context.applicationContext, null, IntentFilter(ACTION_USB_STATE), ContextCompat.RECEIVER_NOT_EXPORTED)
+    }.getOrNull()?.let(::Port)
+
     private var lastState = ""
     private val restarts = ArrayDeque<Long>()
 
@@ -51,20 +66,19 @@ object CarUsb {
 
     fun watch(context: Context) {
         val app = context.applicationContext
-        val switch = Runnable { offerFiles(app) }
+        val switch = Runnable { if (now(app)?.ignored == true) offerFiles(app) }
         val stuck = Runnable { restartLink(app, "the car stopped halfway through connecting") }
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) {
                 main.removeCallbacks(switch)
                 main.removeCallbacks(stuck)
                 fun on(key: String) = i.getBooleanExtra(key, false)
-                accessoryUp = on("connected") && on("configured") && on("accessory")
                 val state = listOf("connected", "configured", "accessory", "mtp").filter(::on).joinToString("+").ifEmpty { "nothing" }
                 // Only what concerns a car: a charger or a computer isn't worth a line.
                 if (state != lastState && ("accessory" in state || "accessory" in lastState)) DiagLog.add("USB link: $state")
                 lastState = state
                 if (on("connected") && !on("configured") && on("accessory")) main.postDelayed(stuck, SETTLE_MS)
-                if (ignored(on("connected"), on("configured"), on("accessory"), on("mtp"), on("rndis") || on("ncm"))) main.postDelayed(switch, SETTLE_MS)
+                if (Port(i).ignored) main.postDelayed(switch, SETTLE_MS)
             }
         }
         // Sticky: a car already plugged in is told of at once.
@@ -93,6 +107,7 @@ object CarUsb {
      * [MAX_RESTARTS] a minute, so that a car asking its driver something gets to finish.
      */
     fun restartLink(context: Context, why: String): Boolean {
+        if (now(context)?.car != true) return false
         val now = SystemClock.elapsedRealtime()
         synchronized(restarts) {
             while (restarts.isNotEmpty() && now - restarts.first() > 60_000L) restarts.removeFirst()
@@ -100,6 +115,8 @@ object CarUsb {
             restarts.addLast(now)
         }
         thread(name = "aare-usb-restart", isDaemon = true) {
+            // Asked again: reaching the helper can take seconds, and the car may be gone by then.
+            if (now(context)?.car != true) return@thread
             val ok = AppLauncher.command(context) { it.usbRestart() }
             DiagLog.add("USB: $why; ${if (ok) "restarted the link" else "the link could not be restarted, replug the cable"}")
         }

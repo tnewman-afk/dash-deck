@@ -32,7 +32,7 @@ Not working yet. Phone: Xiaomi 17 Pro Max, HyperOS 4 / Android 17, China ROM, Da
 - It asks for the protocol version once per link, straight away. Nobody listening then means silence.
 - Its certificate isn't one DashDeck knows, so it needs **Trust** once (given, SHA-256 `26190312...`).
 
-## Fixed in 0.3.2
+## Fixed in 0.3.3
 
 - The accessory is opened only while its link is up, and an old link is let go before the next is opened.
 - After **Trust**, after 8 s of silence, or when the car stops halfway, the link is restarted through

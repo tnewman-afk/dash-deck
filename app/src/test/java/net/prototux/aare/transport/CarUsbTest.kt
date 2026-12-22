@@ -9,6 +9,15 @@ class CarUsbTest {
     @Test fun aCarThatIgnoresTheChargingPhone() =
         assertTrue(CarUsb.ignored(connected = true, configured = false, accessory = false, mtp = false))
 
+    /** 0.3.2 took a computer's USB tethering for a car that had gone silent, twice. */
+    @Test fun onlyACarsLinkIsRestarted() {
+        assertTrue(CarUsb.Port(connected = true, configured = true, accessory = true, mtp = false, tethering = false).car)
+        assertFalse(CarUsb.Port(connected = true, configured = true, accessory = false, mtp = false, tethering = true).car)
+        assertFalse(CarUsb.Port(connected = true, configured = true, accessory = true, mtp = false, tethering = true).car)
+        assertFalse(CarUsb.Port(connected = true, configured = true, accessory = false, mtp = true, tethering = false).car)
+        assertFalse(CarUsb.Port(connected = false, configured = false, accessory = true, mtp = false, tethering = false).car)
+    }
+
     @Test fun nothingElseIsTouched() {
         assertFalse("a charger, or nothing", CarUsb.ignored(connected = false, configured = false, accessory = false, mtp = false))
         assertFalse("a computer", CarUsb.ignored(connected = true, configured = true, accessory = false, mtp = false))
