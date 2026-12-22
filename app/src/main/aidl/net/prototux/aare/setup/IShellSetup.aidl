@@ -32,9 +32,6 @@ interface IShellSetup {
     /** cmd appops set PROJECT_MEDIA, for AARE's package. */
     Bundle allowScreenCapture() = 8;
 
-    /** Makes file transfer the USB default while unlocked, and reads back that it is. */
-    Bundle defaultFileTransfer() = 9;
-
     /** Shizuku's user-service teardown call. */
     void destroy() = 16777114;
 }

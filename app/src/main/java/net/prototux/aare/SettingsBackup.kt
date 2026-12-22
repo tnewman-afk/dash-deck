@@ -149,7 +149,6 @@ object SettingsBackup {
         "root_audio", // the same, before 2.0 (granted in the audio settings)
         "capture_method", // a forced car audio method: what works depends on this phone
         "capture_refusals", // what this phone refused at drives
-        "usb_default_set", // likewise
         "setup_extras_offered", // what was set up on this phone
         "shizuku_asked", // whether this phone's Shizuku was asked
         "standalone_apps", // phone apps on the car screen through root or Shizuku, behind a warning

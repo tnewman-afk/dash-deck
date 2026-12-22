@@ -235,7 +235,10 @@ class MainActivity : ComponentActivity() {
 
     /** Debug builds only: lets ./headunit.sh switch the head unit server on over adb. Returns true if applied. */
     private fun applyDebugExtras(intent: Intent?): Boolean {
-        if (!net.prototux.aare.BuildConfig.DEBUG || intent?.hasExtra("hu_server") != true) return false
+        if (!net.prototux.aare.BuildConfig.DEBUG) return false
+        // As a car that ignores the phone would have it: a computer never does.
+        if (intent?.getBooleanExtra("usb_ignored", false) == true) net.prototux.aare.transport.CarUsb.offerFiles(this)
+        if (intent?.hasExtra("hu_server") != true) return false
         Settings(this).headUnitServer = intent.getBooleanExtra("hu_server", false)
         return true
     }

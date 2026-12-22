@@ -541,11 +541,6 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("standalone_apps", false)
         set(v) = prefs.edit { putBoolean("standalone_apps", v) }
 
-    /** The setup made file transfer the phone's USB default (SetupStep.USB_MODE), which only the shell can read back. */
-    var usbDefaultSet: Boolean
-        get() = prefs.getBoolean("usb_default_set", false)
-        set(v) = prefs.edit { putBoolean("usb_default_set", v) }
-
     /** "Set up everything" ran once: what only one feature needs isn't offered on the home screen again. */
     var setupExtrasOffered: Boolean
         get() = prefs.getBoolean("setup_extras_offered", false)

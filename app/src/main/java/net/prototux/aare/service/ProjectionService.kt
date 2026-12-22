@@ -1133,6 +1133,7 @@ class ProjectionService : Service() {
         internal const val NOTIFICATION_ID = 1
         // 2 = wireless re-connect, 3 = trust prompt (TrustReceiver); 4 = certificate download prompt.
         private const val CERT_DOWNLOAD_NOTIFICATION_ID = 4
+        private const val USB_IGNORED_NOTIFICATION_ID = 0x0DD1
         /** A USB session that lasted this long had recovered: its drop starts a new retry budget. */
         private const val USB_RETRY_RESET_MS = 60_000L
         /** Wireless attempts after a car that wasn't ready yet, waiting this much longer each time. */
@@ -1275,6 +1276,19 @@ class ProjectionService : Service() {
             ensureChannel(context)
             val s = _state.value
             return foregroundNotification(context, s.status, keepingConsent = !s.connected && s.audioCapture, connected = s.connected)
+        }
+
+        /** A car ignores the phone's USB and nothing here can change that (CarUsb): what to tap. */
+        internal fun usbIgnoredNotice(context: Context) {
+            ensureChannel(context)
+            val text = context.getString(R.string.usb_ignored_text)
+            context.getSystemService(NotificationManager::class.java).notify(USB_IGNORED_NOTIFICATION_ID, notificationBuilder(context)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(context.getString(R.string.usb_ignored_title))
+                .setContentText(text)
+                .setStyle(Notification.BigTextStyle().bigText(text))
+                .setAutoCancel(true)
+                .build())
         }
 
         /** Ensures [CHANNEL] and [CHANNEL_WAITING] exist: a no-op below Android 8, which has no notification channels. */

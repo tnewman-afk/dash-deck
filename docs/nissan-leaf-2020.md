@@ -16,15 +16,18 @@ Not working yet. Phone: Xiaomi 17 Pro Max, HyperOS 4 / Android 17, China ROM, Da
 
 ## Known and unknown
 
-- **Fixed in 0.3.0:** file transfer is the USB default while the phone is unlocked, and DashDeck leaves
-  the recent apps during a connection. *Clear all* still ends it.
+- **Not supported message, 0.3.1:** a car that ignores the phone for 3 s gets file transfer turned on for
+  that connection. Not tried in the car yet. (0.3.0 made it the phone's USB default instead, which
+  stops Shizuku at every screen lock. Undone.)
+- **Swipe, 0.3.0:** DashDeck leaves the recent apps during a connection. *Clear all* still ends it.
 - **Unexplained:** why the car stayed silent. It may have been asking something on its own screen, or
   have been upset by the USB changes and the restart. Another Nissan does the same:
   [AARE #432](https://github.com/prototux/AARE/issues/432).
 
 ## Next try, parked
 
-1. Unlock the phone, open DashDeck, then plug it in.
+1. Check Shizuku is running, unlock the phone, open DashDeck, then plug it in. The car may say "not
+   supported" for a moment: give it 10 seconds.
 2. Look at the car's screen. Accept any question, or tap Android Auto if it is in the menu.
 3. If the phone shows **Trust**, tap it.
 4. Leave it alone for a full minute.

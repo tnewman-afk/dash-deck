@@ -70,13 +70,6 @@ class ShellSetupService : IShellSetup.Stub {
         return run(ShizukuSetup.accessibilityOn(user))
     }
 
-    override fun defaultFileTransfer(): Bundle {
-        val set = run(ShizukuSetup.DEFAULT_FILE_TRANSFER)
-        if (set.getInt(KEY_EXIT) != 0) return set
-        val state = runFixed(ShizukuSetup.USB_STATE, TIMEOUT_MS, MAX_USB_STATE)
-        return if (ShizukuSetup.defaultsToFiles(state.output)) set else result("svc usb", -1, "the USB default didn't change")
-    }
-
     override fun setAndroidAutoEnabled(enabled: Boolean): Bundle {
         val user = callerUser()
         return run(if (enabled) ShizukuSetup.enableAndroidAuto(user) else ShizukuSetup.disableAndroidAuto(user))
@@ -111,7 +104,6 @@ class ShellSetupService : IShellSetup.Stub {
         private const val TIMEOUT_MS = 15_000L
         private const val MAX_OUTPUT = 2000
         private const val MAX_SETTING = 20_000
-        private const val MAX_USB_STATE = 400_000
         const val KEY_COMMAND = "command"
         const val KEY_EXIT = "exit"
         const val KEY_OUTPUT = "output"

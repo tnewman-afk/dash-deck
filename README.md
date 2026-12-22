@@ -42,8 +42,9 @@ Remove or disable AARE and Google's Android Auto: only one app can answer a car.
 - **Waze no longer comes up as "Could not start Waze":** the version that refuses every host but
   Google's gives way to the one that works.
 - **"USB device not supported":** some cars (a 2020 Nissan Leaf) only ask a phone for Android Auto while
-  its USB is on file transfer. The setup makes that the phone's default while it is unlocked, and a
-  car that still ignores the phone gets it switched on the spot.
+  its USB is on file transfer. When a car ignores the phone, DashDeck turns that on for that one
+  connection. It never touches *Default USB configuration*: anything but *No data transfer* there
+  restarts adb at every lock, and Shizuku stops with it.
 - **Not ended by a swipe:** HyperOS ends an app swiped out of the recent ones. DashDeck isn't listed there
   while a car is connected. *Clear all* still ends it.
 - **Cars that ask first (Nissan and others over USB):** a car just plugged in gets a minute to start

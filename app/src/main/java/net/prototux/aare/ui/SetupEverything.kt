@@ -137,7 +137,7 @@ private fun SetupGuide(refresh: Int, said: Map<SetupStep, String>, noHelper: Boo
                 missing.forEach { step ->
                     GuideStep(step, said[step].orEmpty()) {
                         if (step == SetupStep.PERMISSIONS) permissions.launch(SetupPermissions.forSdk(Build.VERSION.SDK_INT).toTypedArray())
-                        else step.screen(ctx)?.let { step.opened(ctx); ctx.startSafely(it, Capability.appDetails(ctx)) }
+                        else step.screen(ctx)?.let { ctx.startSafely(it, Capability.appDetails(ctx)) }
                     }
                 }
             }

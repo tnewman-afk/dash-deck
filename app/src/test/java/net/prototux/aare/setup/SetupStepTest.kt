@@ -36,12 +36,6 @@ class SetupStepTest {
     }
 
     @Test
-    fun theUsbDefaultIsReadBack() {
-        assertTrue(ShizukuSetup.defaultsToFiles("  current_functions=NONE\n      screen_unlocked_functions=MTP\n"))
-        assertFalse(ShizukuSetup.defaultsToFiles("  current_functions=MTP\n"))
-    }
-
-    @Test
     fun theNewCommandsAreExactlyThese() {
         assertEquals(listOf("cmd", "notification", "allow_dnd", "app.dashdeck", "0"), ShizukuSetup.allowDoNotDisturb("app.dashdeck", 0))
         assertEquals(listOf("cmd", "appops", "set", "--user", "0", "app.dashdeck", "PROJECT_MEDIA", "allow"), ShizukuSetup.allowScreenCapture("app.dashdeck", 0))
