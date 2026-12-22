@@ -46,6 +46,14 @@ class ShellSetupService : IShellSetup.Stub {
         return run(ShizukuSetup.allowListener(component, callerUser()))
     }
 
+    override fun allowHyperOsOp(code: Int): Bundle {
+        val user = callerUser()
+        val op = HyperOs.Op.entries.firstOrNull { it.code == code } ?: return result("appops set $code", -1, "not a switch AARE's setup asks for")
+        return run(ShizukuSetup.allowHyperOsOp(BuildConfig.APPLICATION_ID, op, user))
+    }
+
+    override fun exemptFromBattery(): Bundle = run(ShizukuSetup.exemptFromBattery(BuildConfig.APPLICATION_ID))
+
     override fun setAndroidAutoEnabled(enabled: Boolean): Bundle {
         val user = callerUser()
         return run(if (enabled) ShizukuSetup.enableAndroidAuto(user) else ShizukuSetup.disableAndroidAuto(user))

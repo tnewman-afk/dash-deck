@@ -27,7 +27,8 @@ object SetupPermissions {
 
 /**
  * The commands the Shizuku setup runs as the shell ([ShellSetupService]), and nothing else: grant
- * AARE's runtime permissions and its notification access, and disable or enable Google's Android
+ * AARE's runtime permissions and its notification access, turn on the switches Xiaomi adds
+ * ([HyperOs]), and disable or enable Google's Android
  * Auto for the user (never uninstall it, never clear its data). Each is an argv, run without a shell.
  */
 object ShizukuSetup {
@@ -48,6 +49,12 @@ object ShizukuSetup {
 
     /** [component] is the listener's flattened ComponentName ("package/class"). */
     fun allowListener(component: String, userId: Int) = listOf("cmd", "notification", "allow_listener", component, "$userId")
+
+    /** One of Xiaomi's own switches ([HyperOs.Op]), by its number: the shell's appops takes no name for them. */
+    fun allowHyperOsOp(pkg: String, op: HyperOs.Op, userId: Int) = listOf("cmd", "appops", "set", "--user", "$userId", pkg, "${op.code}", "allow")
+
+    /** Off Android's battery optimisation, as Xiaomi's "No restrictions" does. For every user: the list has none. */
+    fun exemptFromBattery(pkg: String) = listOf("cmd", "deviceidle", "whitelist", "+$pkg")
 
     fun disableAndroidAuto(userId: Int) = listOf("pm", "disable-user", "--user", "$userId", ANDROID_AUTO)
 

@@ -16,6 +16,8 @@ object SetupChecklist {
         SHIZUKU_GRANT(null),
         PERMISSIONS(Capability.RUNTIME_PERMISSIONS),
         NOTIFICATION_ACCESS(Capability.NOTIFICATION_LISTENER),
+        /** Xiaomi's own switches: only there while one is off, so no other phone ever shows it. */
+        HYPEROS(Capability.HYPEROS_BACKGROUND),
         AUDIO(null),
     }
 
@@ -41,6 +43,7 @@ object SetupChecklist {
             when {
                 item == Item.SHIZUKU_GRANT -> Row(item, false).takeIf { shizuku }
                 item == Item.AUDIO -> Row(item, audio)
+                item == Item.HYPEROS && has(Capability.HYPEROS_BACKGROUND) -> null
                 c != null && c in checked -> Row(item, has(c))
                 else -> null
             }

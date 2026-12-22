@@ -18,6 +18,7 @@ import androidx.core.content.ContextCompat
 import net.prototux.aare.mirror.MirrorTouchService
 import net.prototux.aare.privileged.Privileged
 import net.prototux.aare.service.ProjectionService
+import net.prototux.aare.setup.HyperOs
 import net.prototux.aare.setup.SetupPermissions
 import net.prototux.aare.transport.wireless.CarCompanion
 
@@ -50,6 +51,16 @@ enum class Capability(
             NotificationManagerCompat.getEnabledListenerPackages(context).contains(context.packageName)
 
         override fun fixIntent(context: Context) = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
+    },
+
+    /**
+     * The switches Xiaomi's HyperOS adds (autostart, screens from the background and over the lock
+     * screen, battery): see [HyperOs]. Granted on every other phone, which has none of them.
+     */
+    HYPEROS_BACKGROUND(Build.VERSION_CODES.M, ShizukuGrant.HYPEROS) {
+        override fun granted(context: Context) = HyperOs.ready(context)
+
+        override fun fixIntent(context: Context) = HyperOs.settingsPage(context)
     },
 
     /** Do Not Disturb access (notification policy), to turn it on while driving. */
@@ -157,6 +168,9 @@ enum class Capability(
 
         /** `cmd notification allow_listener` (ShizukuSetup.allowListener). */
         NOTIFICATION_LISTENER,
+
+        /** `cmd appops set` for Xiaomi's switches, `cmd deviceidle whitelist` for its battery limit. */
+        HYPEROS,
     }
 
     companion object {

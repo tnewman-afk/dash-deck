@@ -17,6 +17,12 @@ interface IShellSetup {
     /** pm enable, or pm disable-user, for Google's Android Auto. */
     Bundle setAndroidAutoEnabled(boolean enabled) = 3;
 
+    /** cmd appops set, for one of Xiaomi's own switches (HyperOs.Op, by its number; others are refused). */
+    Bundle allowHyperOsOp(int code) = 4;
+
+    /** cmd deviceidle whitelist, for AARE's package. */
+    Bundle exemptFromBattery() = 5;
+
     /** Shizuku's user-service teardown call. */
     void destroy() = 16777114;
 }

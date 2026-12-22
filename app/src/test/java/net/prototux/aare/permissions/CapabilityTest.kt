@@ -27,6 +27,7 @@ class CapabilityTest {
             mapOf(
                 Capability.RUNTIME_PERMISSIONS to Capability.ShizukuGrant.PERMISSIONS,
                 Capability.NOTIFICATION_LISTENER to Capability.ShizukuGrant.NOTIFICATION_LISTENER,
+                Capability.HYPEROS_BACKGROUND to Capability.ShizukuGrant.HYPEROS,
             ),
             Capability.entries.filter { it.shizukuGrant != null }.associateWith { it.shizukuGrant },
         )

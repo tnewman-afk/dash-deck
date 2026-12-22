@@ -35,12 +35,32 @@ class ShizukuSetupClient(context: Context) {
             val granted = Capability.hasPermission(context, p)
             Item(permissionLabel(p), granted, if (granted) "" else r.failure())
         }
-        if (notificationAccess()) items
-        else {
+        val listener = if (notificationAccess()) emptyList() else {
             val r = logged(s.allowNotificationListener())
             val allowed = notificationAccess() || r.ok
-            items + Item(context.getString(R.string.shizuku_setup_notification_access), allowed, if (allowed) "" else r.failure())
+            listOf(Item(context.getString(R.string.shizuku_setup_notification_access), allowed, if (allowed) "" else r.failure()))
         }
+        items + listener + hyperOs(s)
+    }
+
+    /** Xiaomi's own switches that are off, and its battery limit; nothing on another phone. */
+    private fun hyperOs(s: IShellSetup): List<Item> {
+        if (!HyperOs.onThisPhone(context)) return emptyList()
+        val switches = HyperOs.off(context).map { op ->
+            val r = logged(s.allowHyperOsOp(op.code))
+            val on = op !in HyperOs.off(context)
+            Item(context.getString(hyperOsLabel(op)), on, if (on) "" else r.failure())
+        }
+        if (HyperOs.batteryExempt(context)) return switches
+        val r = logged(s.exemptFromBattery())
+        val exempt = HyperOs.batteryExempt(context) || r.ok
+        return switches + Item(context.getString(R.string.hyperos_battery), exempt, if (exempt) "" else r.failure())
+    }
+
+    private fun hyperOsLabel(op: HyperOs.Op) = when (op) {
+        HyperOs.Op.AUTOSTART -> R.string.hyperos_autostart
+        HyperOs.Op.SHOW_WHEN_LOCKED -> R.string.hyperos_lock_screen
+        HyperOs.Op.BACKGROUND_START -> R.string.hyperos_background_start
     }
 
     fun androidAutoState(): ShizukuSetup.AndroidAutoState = ShizukuSetup.androidAutoState(

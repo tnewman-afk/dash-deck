@@ -12,8 +12,9 @@ class SetupChecklistTest {
     private fun privileged(sdk: Int, shizuku: Boolean = false, root: Boolean = false) =
         PrivilegedState.read(sdk, running = { shizuku }, allows = { shizuku }, rootAllowed = root, rootFound = root)
 
-    private fun rows(sdk: Int, vararg granted: Capability, shizuku: Boolean = false, root: Boolean = false) =
-        SetupChecklist.rows(privileged(sdk, shizuku, root)) { it in granted }
+    /** [hyperOsOff]: a Xiaomi phone with one of its own switches off; every other phone reads as granted. */
+    private fun rows(sdk: Int, vararg granted: Capability, shizuku: Boolean = false, root: Boolean = false, hyperOsOff: Boolean = false) =
+        SetupChecklist.rows(privileged(sdk, shizuku, root)) { if (it == Capability.HYPEROS_BACKGROUND) !hyperOsOff else it in granted }
 
     private val all = arrayOf(Capability.RUNTIME_PERMISSIONS, Capability.NOTIFICATION_LISTENER, Capability.SCREEN_CAPTURE)
 
@@ -53,7 +54,17 @@ class SetupChecklistTest {
             rows(sdk, Capability.RUNTIME_PERMISSIONS, shizuku = true))
         // Shizuku that doesn't allow AARE yet: no shortcut.
         val waiting = PrivilegedState.read(sdk, running = { true }, allows = { false }, rootAllowed = false, rootFound = false)
-        assertEquals(listOf(Item.PERMISSIONS, Item.NOTIFICATION_ACCESS, Item.AUDIO), SetupChecklist.rows(waiting) { false }.map { it.item })
+        assertEquals(listOf(Item.PERMISSIONS, Item.NOTIFICATION_ACCESS, Item.AUDIO), SetupChecklist.rows(waiting) { it == Capability.HYPEROS_BACKGROUND }.map { it.item })
+    }
+
+    @Test
+    fun xiaomisSwitchesAreARowOnlyWhileOneIsOff() {
+        val sdk = Build.VERSION_CODES.CINNAMON_BUN
+        // Everything else done: the card stays for them, with the Shizuku shortcut, which turns them on.
+        assertEquals(listOf(Row(Item.PERMISSIONS, true), Row(Item.NOTIFICATION_ACCESS, true), Row(Item.HYPEROS, false), Row(Item.AUDIO, true)),
+            rows(sdk, *all, hyperOsOff = true))
+        assertEquals(Row(Item.SHIZUKU_GRANT, false), rows(sdk, *all, shizuku = true, hyperOsOff = true).first())
+        assertEquals(emptyList<Row>(), rows(sdk, *all, shizuku = true))
     }
 
     @Test
