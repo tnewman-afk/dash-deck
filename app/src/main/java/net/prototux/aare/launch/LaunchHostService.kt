@@ -5,6 +5,7 @@ import android.app.ActivityOptions
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.IntentFilter
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
@@ -409,12 +410,18 @@ class LaunchHostService : ILaunchHost.Stub {
     @SuppressLint("NewApi") // Android 8; this helper only runs from Android 12 on (PrivilegedState).
     private fun onDisplay(id: Int): Bundle = ActivityOptions.makeBasic().setLaunchDisplayId(id).toBundle()
 
+    @SuppressLint("NewApi") // Android 8, as for onDisplay.
+    private fun isGame(ctx: Context, pkg: String): Boolean =
+        runCatching { ctx.packageManager.getApplicationInfo(pkg, 0).category == ApplicationInfo.CATEGORY_GAME }.getOrDefault(false)
+
     /** Launch [pkg]'s main activity onto [onDisplay]. */
     @SuppressLint("QueryPermissionsNeeded")
     private fun launch(ctx: Context, pkg: String, onDisplay: Int): Boolean = runCatching {
-        val intent = ctx.packageManager.getLaunchIntentForPackage(pkg)
-            ?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK) ?: return false
-        startOn(ctx, intent, onDisplay(onDisplay))
+        val intent = ctx.packageManager.getLaunchIntentForPackage(pkg)?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) ?: return false
+        // A game still running is brought over as it is. Cleared, its new screen starts in the process
+        // of the old one, which Unity's engine can't take: Crossy Road crashed when opened again.
+        if (isGame(ctx, pkg) && startOn(ctx, Intent(intent), onDisplay(onDisplay)) && showsApp()) return true
+        startOn(ctx, intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK), onDisplay(onDisplay))
     }.onFailure { Log.w(TAG, "startActivity($pkg) failed: ${it.message}") }.getOrDefault(false)
 
     /**
@@ -480,11 +487,14 @@ class LaunchHostService : ILaunchHost.Stub {
         }
     }.onFailure { Log.w(TAG, "keyboard on display $id: ${(it.cause ?: it).message}") }
 
+    /** Looked up once: every point of a drag comes through here. */
+    @Volatile private var injectMethod: java.lang.reflect.Method? = null
+
     /** Inject one event into the launched app's display via InputManager's hidden injectInputEvent. */
     private fun inject(event: InputEvent) {
         runCatching {
             val im = inputManager ?: return
-            val method = im.javaClass.getMethod("injectInputEvent", InputEvent::class.java, Int::class.javaPrimitiveType)
+            val method = injectMethod ?: im.javaClass.getMethod("injectInputEvent", InputEvent::class.java, Int::class.javaPrimitiveType).also { injectMethod = it }
             method.invoke(im, event, INJECT_INPUT_EVENT_MODE_ASYNC)
         }.onFailure { Log.w(TAG, "injectInputEvent failed: ${it.message}") }
     }

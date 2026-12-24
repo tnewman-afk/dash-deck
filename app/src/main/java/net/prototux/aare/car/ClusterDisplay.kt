@@ -88,7 +88,7 @@ class ClusterDisplay(private val context: Context, private val runtime: CarRunti
         enc.start()
         encoder = enc
         // Assigned before show(), so that a failing show() still has stop() release the display.
-        val pd = ProjectionDisplay(context, w, h, dpi, enc.inputSurface) { Content() }
+        val pd = ProjectionDisplay(context, w, h, dpi, fps, enc.inputSurface) { Content() }
         display = pd
         pd.show()
     }

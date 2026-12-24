@@ -923,7 +923,7 @@ class CarSession(
         showLayout(layout, dpi, rightHandDrive)
         applyChrome(config)
         // Assigned before show(), so that a failing show() still has teardownVideo() release the display.
-        val pd = ProjectionDisplay(context, w, h, dpi, enc.inputSurface) {
+        val pd = ProjectionDisplay(context, w, h, dpi, fps, enc.inputSurface) {
             val d = LocalDensity.current
             val l = projectionLayout.value ?: layout
             Box(Modifier.fillMaxSize().background(Color.Black)) {

@@ -119,6 +119,8 @@ class VideoEncoder(
             int(MediaFormat.KEY_BITRATE_MODE, bitrateMode)
             // Keep frames flowing on a static screen so the head unit's decoder never stalls.
             if (MediaFormat.KEY_REPEAT_PREVIOUS_FRAME_AFTER !in dropped) setLong(MediaFormat.KEY_REPEAT_PREVIOUS_FRAME_AFTER, 1_000_000L / 5)
+            // KEY_FRAME_RATE is only a hint: without this every picture drawn is encoded and sent.
+            if (MAX_FPS !in dropped) setFloat(MAX_FPS, maxFps(fps))
             int(MediaFormat.KEY_PRIORITY, 0) // realtime
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) int(MediaFormat.KEY_LATENCY, 1)
             int(MediaFormat.KEY_MAX_B_FRAMES, 0)
@@ -145,7 +147,7 @@ class VideoEncoder(
                 listOf(MediaFormat.KEY_PREPEND_HEADER_TO_SYNC_FRAMES),
                 listOf(MediaFormat.KEY_LATENCY, MediaFormat.KEY_PRIORITY, MediaFormat.KEY_MAX_B_FRAMES),
                 listOf(MediaFormat.KEY_PROFILE, MediaFormat.KEY_LEVEL, MediaFormat.KEY_BITRATE_MODE),
-                listOf(MediaFormat.KEY_REPEAT_PREVIOUS_FRAME_AFTER),
+                listOf(MediaFormat.KEY_REPEAT_PREVIOUS_FRAME_AFTER, MAX_FPS),
             )
             var configured = false
             var lastError: Exception? = null
@@ -282,6 +284,18 @@ class VideoEncoder(
 
     companion object {
         private const val TAG = "AareVideoEnc"
+
+        /** MediaFormat.KEY_MAX_FPS_TO_ENCODER, a constant from Android 10 on, understood long before. */
+        private const val MAX_FPS = "max-fps-to-encoder"
+
+        /**
+         * The most frames a second to encode for a head unit that shows [fps]: a little under it,
+         * one frame less every 4 s. A Nissan Leaf acks each frame as it arrives, not as it shows it, so
+         * the ack window holds nothing back: a phone drawing at 120 Hz sent it 100 frames a second,
+         * it queued what it could not show, and the picture ran half a minute behind the touches.
+         * At exactly [fps] a queue that built up once (a stutter of the link) would never empty.
+         */
+        internal fun maxFps(fps: Int): Float = fps - 0.25f
 
         /**
          * From the clock the input surface stamps frames with (System.nanoTime, which stops in deep

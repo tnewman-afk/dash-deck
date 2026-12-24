@@ -14,7 +14,9 @@ import android.view.MotionEvent
 import android.view.KeyEvent
 import android.view.Surface
 import android.view.View
+import android.view.ViewTreeObserver
 import android.view.WindowManager
+import android.view.animation.AnimationUtils
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.OnBackPressedDispatcherOwner
 import androidx.activity.setViewTreeOnBackPressedDispatcherOwner
@@ -47,6 +49,8 @@ class ProjectionDisplay(
     val width: Int,
     val height: Int,
     val densityDpi: Int,
+    /** Frames a second the head unit shows: see [pace]. */
+    private val fps: Int,
     surface: Surface,
     private val content: @Composable () -> Unit,
 ) {
@@ -56,6 +60,8 @@ class ProjectionDisplay(
 
     init {
         val dm = context.getSystemService(DisplayManager::class.java)
+        // Not VirtualDisplayConfig.setRequestedRefreshRate(): asked for 30 Hz, a Xiaomi 17 Pro Max
+        // (Android 17) stopped drawing this display altogether. The encoder keeps the pace instead.
         display = dm.createVirtualDisplay(
             "AARE car", width, height, densityDpi, surface,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_PRESENTATION or DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY,
@@ -67,6 +73,42 @@ class ProjectionDisplay(
         val p = CarPresentation(context, display.display, content)
         p.show()
         presentation = p
+        p.window?.decorView?.viewTreeObserver?.let {
+            it.addOnPreDrawListener(pace)
+            it.addOnDrawListener(pace)
+        }
+    }
+
+    /**
+     * Draws no more often than the head unit shows. The phone's own refresh drives this window, up to
+     * 120 times a second, and the encoder would leave out what is too much ([VideoEncoder.maxFps])
+     * after all the work of drawing it. A draw refused here is asked for again at the next refresh,
+     * so nothing is lost, and the first one after a pause (a touch's answer) is never held back.
+     *
+     * The encoder still leaves out a frame now and then, the last one before the screen goes still
+     * among them: the car would keep the picture before it. So a screen just gone still is drawn once more.
+     */
+    private val pace = object : ViewTreeObserver.OnPreDrawListener, ViewTreeObserver.OnDrawListener, Runnable {
+        private var drawnAt = 0L
+        private var waiting = false
+        private var own = false
+
+        override fun onPreDraw(): Boolean = drawnAt == 0L || drawDue(AnimationUtils.currentAnimationTimeMillis() - drawnAt, fps)
+
+        override fun onDraw() {
+            drawnAt = AnimationUtils.currentAnimationTimeMillis()
+            if (own) { own = false; return }
+            if (!waiting) { waiting = true; main.postDelayed(this, SETTLE_MS) }
+        }
+
+        override fun run() {
+            val still = SystemClock.uptimeMillis() - drawnAt
+            if (still < SETTLE_MS) { main.postDelayed(this, SETTLE_MS - still); return }
+            waiting = false
+            val decor = presentation?.window?.decorView ?: return
+            own = true
+            decor.invalidate()
+        }
     }
 
     /** Swaps the target surface (e.g. after the encoder restarted). */
@@ -144,13 +186,23 @@ class ProjectionDisplay(
 
     fun release() {
         main.post {
+            main.removeCallbacks(pace)
             presentation?.dismissSafely()
             presentation = null
             display.release()
         }
     }
 
-    private companion object {
+    internal companion object {
+        /** Whether a window last drawn [sinceMs] ago draws again now, for a screen of [fps]. A refresh is let come a little early. */
+        fun drawDue(sinceMs: Long, fps: Int): Boolean = sinceMs < 0 || sinceMs + EARLY_MS >= 1_000 / fps
+
+        /** Less than half a refresh at 120 Hz: the refresh nearest to when a frame is due draws it. */
+        private const val EARLY_MS = 4L
+
+        /** No drawing for this long: the screen is still. Longer than a frame, shorter than anyone notices. */
+        private const val SETTLE_MS = 80L
+
         /** Keys that move or use focus, as in the platform's own check for leaving touch mode. */
         fun isNavigationKey(code: Int) = when (code) {
             KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT,

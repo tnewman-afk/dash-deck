@@ -45,6 +45,20 @@ It works. Up in under a second: protocol 1.3, TLS 1.2, 9 of 9 channels, 800x480 
 music at 48 kHz and guidance at 16 kHz, touch, the car's microphone and its GPS (to 7 m).
 The car's certificate is Nissan's own. It sometimes says "driving" while parked.
 
+## A slow picture and late touches, 24 December 2026, DashDeck 0.5.0
+
+Crossy Road ran behind, up to half a minute between a touch and its answer. The log: 75 to 103 frames a
+second sent to a screen that takes 30. The car acks a frame when it arrives, not when it shows it, so
+its ack window held nothing back and the frames queued up in the car.
+
+- `KEY_FRAME_RATE` is a hint, not a limit: the encoder now gets a real one (`VideoEncoder.maxFps`), and
+  the car screen draws no more often than the car shows (`ProjectionDisplay.pace`).
+- Measured with the desktop head unit on the same phone, in Crossy Road: 111 frames a second before,
+  29.5 after; DashDeck's own processor use 41% of a core before, 21% after. **Not yet tried in the car.**
+- `VirtualDisplayConfig.setRequestedRefreshRate` would be the obvious way, but the car's display froze
+  as the game opened once it was in use on this phone.
+- A game still running is brought over rather than restarted: Unity crashed on the restart.
+
 ## Connecting, parked the first time
 
 1. Check Shizuku is running, unlock the phone, open DashDeck, then plug it in once.
