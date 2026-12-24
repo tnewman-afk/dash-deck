@@ -1,6 +1,7 @@
 package net.prototux.aare.ui.car.aurora
 
 import android.graphics.Bitmap
+import android.os.Build
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
@@ -95,7 +96,7 @@ data class AuroraPalette(val hues: List<Float>, val saturation: Float) {
         }
 
         fun of(art: Bitmap): AuroraPalette? = runCatching {
-            val soft = if (art.config == Bitmap.Config.HARDWARE) art.copy(Bitmap.Config.ARGB_8888, false) else art
+            val soft = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && art.config == Bitmap.Config.HARDWARE) art.copy(Bitmap.Config.ARGB_8888, false) else art
             val small = Bitmap.createScaledBitmap(soft, SAMPLE, SAMPLE, true)
             val px = IntArray(SAMPLE * SAMPLE)
             small.getPixels(px, 0, SAMPLE, 0, 0, SAMPLE, SAMPLE)

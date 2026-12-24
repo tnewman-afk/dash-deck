@@ -312,7 +312,7 @@ private fun Song(
             }
         }
         Spacer(Modifier.height(if (low) 2.dp else 12.dp))
-        BoxWithConstraints(Modifier.fillMaxWidth()) {
+        BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             val play = if (low) 96.dp else 112.dp
             val slots = ((maxWidth - play - touch * 2) / touch).toInt().coerceAtLeast(0)
             val row = transportRow(state.actions, slots, state.canPrevious, state.canNext, state.reservePrevious, state.reserveNext)
@@ -431,7 +431,7 @@ private fun QueuePane(source: PlaybackSource, state: SourceState, driving: Boole
 
 // ---------------------------------------------------------------- the sound
 
-private const val BANDS = 28
+private const val BANDS = 18
 
 private fun level(db: Float) = ((db - Spectrum.FLOOR_DB) / -Spectrum.FLOOR_DB).coerceIn(0f, 1f)
 
@@ -465,12 +465,13 @@ private fun Horizon(frames: SpectrumFrames, aurora: AuroraAmbient, modifier: Mod
                 val edge = if (i < 0 || i == n) 0.4f else 1f
                 val x = size.width * (i + 1f) / (n + 1f)
                 val y = size.height - v * v * h * edge * 0.92f
-                if (i < 0) path.lineTo(0f, y) else path.cubicTo((px + x) / 2, py, (px + x) / 2, y, x, y)
+                // Each point only pulls the line towards it, and the line runs through the middles: round hills, no steps.
+                if (i < 0) path.lineTo(0f, y) else path.quadraticTo(px, py, (px + x) / 2, (py + y) / 2)
                 px = x; py = y
             }
             path.lineTo(size.width, size.height)
             path.close()
-            drawPath(path, Brush.verticalGradient(listOf(c.copy(alpha = 0.34f - layer * 0.07f), c.copy(alpha = 0.03f)), startY = size.height - h, endY = size.height))
+            drawPath(path, Brush.verticalGradient(listOf(c.copy(alpha = 0.50f - layer * 0.11f), c.copy(alpha = 0.04f)), startY = size.height - h, endY = size.height))
         }
     }
 }

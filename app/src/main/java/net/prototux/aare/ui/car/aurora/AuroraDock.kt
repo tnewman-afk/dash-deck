@@ -41,6 +41,7 @@ import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Navigation
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -294,7 +295,10 @@ private fun DockFace(state: CarUiState, compact: Boolean, horizontal: Boolean, o
             .carClickable(shape, onClick = onClick).padding(vertical = if (compact) 6.dp else 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 5.dp),
     ) {
-        if (state.chrome.clock || RailWidget.CLOCK in state.railWidgets)
+        // Without the time (the car shows its own, or the driver took it off) there is still a way to the deck.
+        if (!state.chrome.clock || RailWidget.CLOCK !in state.railWidgets)
+            Icon(Icons.Rounded.Tune, stringResource(R.string.aurora_deck), Modifier.size(30.dp), tint = fg)
+        else
             RollingText(time, MaterialTheme.typography.titleLarge.copy(fontSize = if (time.length > 4) 25.sp else 28.sp, lineHeight = 30.sp), fg)
         // The two take turns where there is no room for both.
         val both = !compact && !horizontal

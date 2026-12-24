@@ -32,8 +32,16 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
+import kotlin.math.PI
+import kotlin.math.exp
+import kotlin.math.sin
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import net.prototux.aare.Settings
+import net.prototux.aare.audio.PcmTap
 import net.prototux.aare.car.NextEvent
 import net.prototux.aare.car.Weather
 import net.prototux.aare.media.AuroraNowPlaying
@@ -137,12 +145,39 @@ class ShowcaseActivity : ComponentActivity() {
             arrow(), PhoneGuidance.Distance(300, "300 m", PhoneGuidance.DistanceUnit.METERS), "Harbour Road")
         ui.history += CarNotice("h", "Sam", "Running ten minutes late, see you there!", null, message = true)
         if (extra.getBooleanExtra("notice", false)) ui.notices += CarNotice("n", "Sam", "Running ten minutes late, see you there!", null, listOf("Read aloud" to {}), message = true)
+        beat?.cancel()
+        if (extra.getBooleanExtra("sound", false)) beat = lifecycleScope.launch(Dispatchers.Default) { drum() }
         if (!extra.getBooleanExtra("quiet", false)) player.start(extra.getIntExtra("song", 0))
         ui.screen = when (extra.getStringExtra("screen")) {
             "apps" -> CarScreen.Launcher
             null, "home" -> CarScreen.Dashboard
             else -> CarScreen.App(extra.getStringExtra("screen")!!)
         }
+    }
+
+    private var beat: Job? = null
+
+    /** A made-up beat, given to the visualizer as if it were going to the car: nothing is heard. */
+    private suspend fun drum() {
+        val rate = 48_000
+        PcmTap.open(this, PcmTap.Format(rate, 2))
+        try {
+            var n = 0L
+            val frames = rate / 50
+            val buf = ByteArray(frames * 4)
+            while (true) {
+                for (i in 0 until frames) {
+                    val t = (n + i) / rate.toDouble()
+                    val kick = (t % 0.5).let { sin(2 * PI * (52 + 60 * exp(-it * 30)) * it) * exp(-it * 9) }
+                    val chord = listOf(220.0, 277.0, 330.0, 440.0, 660.0, 990.0, 1_760.0, 3_300.0, 5_200.0).mapIndexed { k, f -> sin(2 * PI * f * t) * (0.5 + 0.5 * sin(t * (0.9 + k * 0.37) + k)) / (k + 2) }.sum()
+                    val v = ((kick * 0.62 + chord * 0.20).coerceIn(-1.0, 1.0) * 30_000).toInt()
+                    for (c in 0..1) { buf[i * 4 + c * 2] = v.toByte(); buf[i * 4 + c * 2 + 1] = (v shr 8).toByte() }
+                }
+                PcmTap.ring?.write(buf, 0, buf.size, SystemClock.elapsedRealtime())
+                n += frames
+                delay(20)
+            }
+        } finally { PcmTap.close(this) }
     }
 
     @Composable

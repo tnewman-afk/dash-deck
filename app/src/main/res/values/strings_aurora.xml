@@ -6,7 +6,6 @@
     <string name="aurora_good_morning" translatable="false">Good morning</string>
     <string name="aurora_good_afternoon" translatable="false">Good afternoon</string>
     <string name="aurora_good_evening" translatable="false">Good evening</string>
-    <string name="aurora_good_night" translatable="false">Good night</string>
     <string name="aurora_mood_album" translatable="false">Album</string>
     <string name="aurora_mood_sky" translatable="false">Sky</string>
     <string name="aurora_mood_borealis" translatable="false">Borealis</string>
@@ -29,6 +28,7 @@
     <string name="aurora_cruise_distance" translatable="false">This drive</string>
     <string name="aurora_cruise_time" translatable="false">Moving</string>
     <string name="aurora_cruise_average" translatable="false">Average</string>
+    <string name="aurora_deck" translatable="false">Control deck</string>
     <string name="aurora_tile_living" translatable="false">Living light</string>
     <string name="aurora_tile_calm" translatable="false">Less motion</string>
     <string name="aurora_tile_reactive" translatable="false">Move to music</string>

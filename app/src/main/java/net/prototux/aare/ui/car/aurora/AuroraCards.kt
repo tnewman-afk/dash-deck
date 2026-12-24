@@ -366,8 +366,8 @@ private fun Destination(event: NextEvent, actions: CarActions) {
 internal fun greeting(): String = stringResource(when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
     in 5..11 -> R.string.aurora_good_morning
     in 12..17 -> R.string.aurora_good_afternoon
-    in 18..22 -> R.string.aurora_good_evening
-    else -> R.string.aurora_good_night
+    // Also in the small hours: "good night" is a goodbye.
+    else -> R.string.aurora_good_evening
 })
 
 /**

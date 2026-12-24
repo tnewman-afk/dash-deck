@@ -248,7 +248,7 @@ private fun LazyListScope.pane(content: @Composable () -> Unit) = item {
     val scene = LocalGlassScene.current
     if (scene == null) { content(); return@item }
     val shape = MaterialTheme.shapes.large
-    Box(Modifier.fillMaxWidth().clip(shape).glass(scene, LocalGlassLight.current, shape, GlassTint.of(isNightScheme(), over = false)).padding(horizontal = 20.dp, vertical = 10.dp)) { content() }
+    Column(Modifier.fillMaxWidth().clip(shape).glass(scene, LocalGlassLight.current, shape, GlassTint.of(isNightScheme(), over = false)).padding(horizontal = 20.dp, vertical = 10.dp)) { content() }
 }
 
 /** A value changed in steps with - and + buttons rather than a slider: the knob and the D-pad press buttons. */

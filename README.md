@@ -7,6 +7,18 @@ unlocked bootloader. Shizuku gives it the few extra rights it uses.
 It is a modified version of [AARE](https://github.com/prototux/AARE) by prototux and contributors,
 who did the hard part. See [What's different](#whats-different-from-aare).
 
+## Aurora
+
+DashDeck's own car screen since 0.5: real glass over a living backdrop that takes its colours from the
+album art. It is what a new install starts with; any other look is under *Car screen > Style*.
+
+| | |
+|---|---|
+| ![Home](docs/screenshots/aurora/home.png) | ![Now playing](docs/screenshots/aurora/player.png) |
+| ![Cruise view](docs/screenshots/aurora/cruise.png) | ![Control deck](docs/screenshots/aurora/deck.png) |
+
+These show made-up apps, music and covers at 800 x 480. What it does and how: [docs/aurora.md](docs/aurora.md).
+
 ## Set up
 
 1. Install and start [Shizuku](https://shizuku.rikka.app/) (or a fork of it).

@@ -56,6 +56,15 @@ class AuroraLook(private val settings: Settings) {
         get() = lyricsState
         set(v) { lyricsState = v; settings.onlineLyrics = v }
 
+    fun reload() {
+        moodState = AuroraMood.byId(settings.auroraMood)
+        livingState = settings.auroraLiving
+        calmState = settings.auroraCalm
+        welcomeState = settings.auroraWelcome
+        reactiveState = settings.auroraReactive
+        lyricsState = settings.onlineLyrics
+    }
+
     companion object {
         @Volatile private var made: AuroraLook? = null
         fun of(context: Context): AuroraLook = made ?: synchronized(this) { made ?: AuroraLook(Settings(context.applicationContext)).also { made = it } }

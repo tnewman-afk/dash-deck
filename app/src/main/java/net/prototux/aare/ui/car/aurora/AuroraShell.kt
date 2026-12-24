@@ -17,6 +17,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -45,6 +46,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -125,7 +127,8 @@ internal fun AuroraShell(
     modifier: Modifier,
 ) {
     val context = LocalContext.current
-    val look = remember(context) { AuroraLook.of(context) }
+    // Read again for each car screen: a restored backup may have changed the settings.
+    val look = remember(context) { AuroraLook.of(context).also(AuroraLook::reload) }
     val engine = remember { AuroraEngine() }
     val backLayer = rememberGraphicsLayer()
     val overLayer = rememberGraphicsLayer()
@@ -276,6 +279,8 @@ private fun FollowHeading(state: CarUiState, light: GlassLight) {
         val turn = 2 * Math.PI.toFloat()
         // The short way round.
         val d = ((target - light.angle) % turn + turn * 1.5f) % turn - turn / 2
+        // A compass is never quite still, and each move redraws every pane.
+        if (kotlin.math.abs(d) < 0.06f) return@LaunchedEffect
         val from = light.angle
         repeat(8) { i -> light.angle = from + d * (i + 1) / 8f; delay(60) }
     }
@@ -297,7 +302,6 @@ private fun Stage(
     val focusEntry = remember { FocusRequester() }
     var focused by remember { mutableStateOf(false) }
     val inputMode = LocalInputModeManager.current.inputMode
-    LaunchedEffect(state.screen) { runCatching { focusEntry.requestFocus() } }
     LaunchedEffect(inputMode) { if (!focused) runCatching { focusEntry.requestFocus() } }
     LaunchedEffect(focused, state.screen, state.layoutPickerOpen) {
         if (focused || !CarFocusVisibility.rotary || state.layoutPickerOpen) return@LaunchedEffect
@@ -318,8 +322,15 @@ private fun Stage(
                 val r = blur * 14f * density
                 renderEffect = if (r > 0.5f) BlurEffect(r, r, TileMode.Decal) else null
             }
+            // The knob's focus goes into the new screen itself: asked of the stage, it could land on
+            // the old one, still on its way out, and fall off the screen with it.
+            val entry = remember { FocusRequester() }
+            val here = shown == state.screen
+            LaunchedEffect(here) {
+                if (here) for (i in 0 until FOCUS_TRIES) { withFrameNanos { }; if (runCatching { entry.requestFocus() }.getOrDefault(false)) break }
+            }
             CompositionLocalProvider(LocalSharedStage provides SharedStage(this@SharedTransitionLayout, this@AnimatedContent)) {
-                Box(Modifier.fillMaxSize().then(veil)) {
+                Box(Modifier.fillMaxSize().focusRequester(entry).focusGroup().then(veil)) {
                     when (shown) {
                         CarScreen.Dashboard -> Home(state, actions, navMap, rises)
                         CarScreen.Launcher -> AuroraLauncher(state, actions, Modifier.fillMaxSize())
@@ -339,6 +350,9 @@ private fun Stage(
         }
     }
 }
+
+/** Frames the knob's focus waits for a new screen to have something to land on. */
+private const val FOCUS_TRIES = 12
 
 private val PANE = RoundedCornerShape(28.dp)
 private val PANE_GAP = 8.dp

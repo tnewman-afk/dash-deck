@@ -68,6 +68,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -261,7 +262,7 @@ private fun Dark(deck: DeckState) {
     BackHandler { deck.dark = false }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
-    Box(Modifier.fillMaxSize().background(Color.Black).focusRequester(focus).carClickable(RectangleShape) { deck.dark = false }, contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().background(Color.Black).onPreviewKeyEvent { deck.dark = false; true }.focusRequester(focus).carClickable(RectangleShape) { deck.dark = false }, contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             RollingText(time, TextStyle(fontSize = 84.sp, lineHeight = 90.sp, fontWeight = FontWeight.Light, letterSpacing = (-2).sp), Color(0xFF5A5148))
             Spacer(Modifier.height(4.dp))
