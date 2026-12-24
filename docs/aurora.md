@@ -11,8 +11,11 @@ DashDeck's own car screen (`ui/car/aurora`): a layout and a theme, chosen like a
   by themselves. A saved layout from the layout editor is used instead of all this, with its cards in glass.
 - **Cruise view.** Swipe the home to the left: speed, heading, height, and the drive so far. The speed is
   the car's own sensor, else its GPS.
-- **Now playing.** Flick the cover for the next or previous song. Lyrics and the queue open beside it.
-  While parked, the sound itself moves along the bottom of the screen.
+- **Now playing.** Parked, it opens on the lyrics screen: the cover, the song and its controls on one
+  side, its words on the other with the line being sung lit, and the sound along the bottom, all in the
+  cover's light. A tap on a line goes there; dragged, the words come back to the song after a moment. The
+  note button changes to the plain player and back, and it opens the way it was left. Flick the cover for
+  the next or previous song.
 - **Control deck.** Tap the time, or pull down from the middle of the top edge: day or night, the
   backdrop's mood, less motion, passenger mode, screen off, editing the home, and home actions.
 
@@ -24,8 +27,16 @@ backdrop stands still.
 
 ## Lyrics
 
-Off until turned on. They come from [lrclib.net](https://lrclib.net), which is sent the song's title and
-artist (and sees the phone's internet address, as any site does). They are kept in memory only.
+They come from [lrclib.net](https://lrclib.net), which is sent the song's title and artist (and sees the
+phone's internet address, as any site does), only while the lyrics screen is open. A switch in the car's
+settings turns them off. They are kept in memory only. Times are only taken from a recording of the same
+length (within 4 s), as another cut's would drift; failing that the words are shown without times. The lit
+line follows what the car's speakers play, by the visualizer's model of how far they are behind the phone
+(`TapRing.leadMs`) and its delay setting.
+
+**Spotify** lets only Google's Android Auto connect to its library. Its player runs from Android's media
+session instead (song, cover, position, play, skip, seek), and the library button opens Spotify itself on
+the car screen, whose note button comes back (`MediaAppScreen`, `playerOnly`). So does any app that refuses.
 
 ## How it is drawn
 

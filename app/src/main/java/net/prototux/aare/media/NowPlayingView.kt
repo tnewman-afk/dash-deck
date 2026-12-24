@@ -84,7 +84,9 @@ import net.prototux.aare.ui.car.carClickable
  * opens it on the whole screen (parked, or in passenger mode: [driving] is false then).
  */
 @Composable
-internal fun NowPlayingView(hub: DefaultMediaHub, source: PlaybackSource, state: SourceState, driving: Boolean, floatingBar: Boolean = false, setView: (MediaView) -> Unit) {
+internal fun NowPlayingView(hub: DefaultMediaHub, source: PlaybackSource, state: SourceState, driving: Boolean, floatingBar: Boolean = false,
+    /** False when there is nothing to browse: no library, and the app itself can't be opened now. */
+    canBrowse: Boolean = true, setView: (MediaView) -> Unit) {
     // On a car with a knob, play/pause takes the focus when the track info is there, unless the knob
     // has moved since this opened (a few tries: the button comes in a frame or two later).
     val enteredAtMove = remember { CarFocusVisibility.knobMoves }
@@ -124,7 +126,7 @@ internal fun NowPlayingView(hub: DefaultMediaHub, source: PlaybackSource, state:
     val aurora = LocalAurora.current
     if (aurora != null) {
         val app = hub.connection.value?.app
-        if (app != null) { AuroraNowPlaying(hub, source, state, info, app, driving, aurora, playFocus, setView); return }
+        if (app != null) { AuroraNowPlaying(hub, source, state, info, app, driving, aurora, playFocus, library = if (canBrowse) ({ setView(MediaView.BROWSE) }) else null); return }
     }
     Box(Modifier.fillMaxSize()) {
         // a soft backdrop of the art, fading into the background

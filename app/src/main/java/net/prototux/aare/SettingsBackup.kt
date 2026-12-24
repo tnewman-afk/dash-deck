@@ -54,6 +54,7 @@ object SettingsBackup {
         "aurora_calm" to Type.BOOLEAN,
         "aurora_welcome" to Type.BOOLEAN,
         "aurora_reactive" to Type.BOOLEAN,
+        "aurora_stage" to Type.BOOLEAN,
         "show_weather" to Type.BOOLEAN,
         "wallpaper" to Type.STRING,
         "dark_bar" to Type.BOOLEAN,
@@ -190,7 +191,7 @@ object SettingsBackup {
         "car_audio_full_volume_left", // recovery state for an interrupted capture
         "obd_adapter_address", // a Bluetooth device paired with this phone
         "ble_knob_address", "ble_knob_name", // the same
-        "online_lyrics", // the driver's yes to asking lrclib.net: given on each phone, not carried over
+        "online_lyrics", // whether lrclib.net is asked: decided on each phone, not carried over
         "obd_simulated", // debug builds only
         "developer_mode", // writes log files on this phone
         "developer_log_privacy", // the developer log's privacy filter: switched off by hand only, like developer_mode on

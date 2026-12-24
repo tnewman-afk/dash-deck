@@ -112,30 +112,38 @@ import net.prototux.aare.ui.car.aurora.slideFade
 import net.prototux.aare.ui.car.carClickable
 import net.prototux.aare.ui.theme.LocalCarDimens
 
-/** What fills the player's side: the song, its words or what comes next. */
-private enum class Side { SONG, LYRICS, QUEUE }
+/** What fills the player's side: the song or what comes next. */
+private enum class Side { SONG, QUEUE }
 
 /**
  * Now playing in the Aurora look: the cover afloat on its own light, over the backdrop it coloured.
  * A flick on the cover changes the song, the line of its progress waves as it plays, and (parked)
- * the sound itself rolls along the bottom of the screen. Lyrics and the queue take the song's side.
+ * the sound itself rolls along the bottom of the screen. The queue takes the song's side; the words
+ * have a screen of their own, [LyricsStage].
  */
 @Composable
 internal fun AuroraNowPlaying(
     hub: DefaultMediaHub, source: PlaybackSource, state: SourceState, info: PlaybackInfo, app: MediaApp, driving: Boolean, aurora: AuroraAmbient,
-    playFocus: FocusRequester, setView: (MediaView) -> Unit,
+    playFocus: FocusRequester,
+    /** Opens the app's library, or the app itself where that is all there is; null when neither can be opened now. */
+    library: (() -> Unit)?,
 ) {
     var side by remember { mutableStateOf(Side.SONG) }
-    // Words to read are for a parked car, and a queue can empty.
-    if ((driving && side == Side.LYRICS) || (side == Side.QUEUE && state.queue.isEmpty())) side = Side.SONG
-    androidx.activity.compose.BackHandler(enabled = side != Side.SONG) { side = Side.SONG }
+    if (side == Side.QUEUE && state.queue.isEmpty()) side = Side.SONG
+    // Words to read are for a parked car.
+    val stage = aurora.look.stage && !driving
+    androidx.activity.compose.BackHandler(enabled = side != Side.SONG && !stage) { side = Side.SONG }
     val calm = LocalCalm.current
     val reactive = aurora.look.reactive && !driving && !calm
-    val frames = rememberSpectrumFrames(BANDS, stereo = false, running = reactive && info.playing && !hub.visualFullScreen,
+    val frames = rememberSpectrumFrames(if (stage) STAGE_BANDS else BANDS, stereo = false, running = reactive && info.playing && !hub.visualFullScreen,
         delayMs = { hub.settings.visualizerDelayMs }, verboseLog = false, fallDbPerSec = 60f)
     LaunchedEffect(frames, reactive) {
         // The bass moves the backdrop's light.
         try { snapshotFlow { frames.tick }.collect { aurora.engine.pulse += (bass(frames) - aurora.engine.pulse) * 0.35f } } finally { aurora.engine.pulse = 0f }
+    }
+    if (stage) {
+        LyricsStage(hub, source, state, info, app, aurora, frames, playFocus, library) { aurora.look.stage = false }
+        return
     }
     val now by rememberPosition(info)
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -148,8 +156,7 @@ internal fun AuroraNowPlaying(
                 (fadeIn(tween(260, 70)) + scaleIn(Motion.settle(), 0.94f)) togetherWith (fadeOut(tween(150)) + scaleOut(tween(200), 1.04f))
             }, label = "side") { shown ->
                 when (shown) {
-                    Side.SONG -> Song(hub, source, state, info, app, driving, low, { now }, playFocus, setView) { side = it.toSide() }
-                    Side.LYRICS -> LyricsPane(aurora, source, info, state.canSeek, { now }) { side = Side.SONG }
+                    Side.SONG -> Song(hub, source, state, info, app, driving, low, { now }, playFocus, library, { aurora.look.stage = true }) { side = Side.QUEUE }
                     Side.QUEUE -> QueuePane(source, state, driving) { side = Side.SONG }
                 }
             }
@@ -172,15 +179,13 @@ internal fun AuroraNowPlaying(
     }
 }
 
-private fun Int.toSide() = Side.entries[this]
-
 /** The song's position, between the player's reports. */
 @Composable
-private fun rememberPosition(info: PlaybackInfo) = produceState(positionNow(info), info) {
+internal fun rememberPosition(info: PlaybackInfo) = produceState(positionNow(info), info) {
     while (true) { value = positionNow(info); if (!info.playing) break; delay(200) }
 }
 
-private fun positionNow(info: PlaybackInfo): Long {
+internal fun positionNow(info: PlaybackInfo): Long {
     val raw = if (info.playing) info.positionMs + (SystemClock.elapsedRealtime() - info.sampledAtMs) else info.positionMs
     return if (info.durationMs > 0) raw.coerceIn(0, info.durationMs) else raw.coerceAtLeast(0)
 }
@@ -192,7 +197,7 @@ private fun positionNow(info: PlaybackInfo): Long {
  * previous song; paused, it settles back a little.
  */
 @Composable
-private fun Cover(hub: DefaultMediaHub, source: PlaybackSource, state: SourceState, info: PlaybackInfo, driving: Boolean, size: Dp) {
+internal fun Cover(hub: DefaultMediaHub, source: PlaybackSource, state: SourceState, info: PlaybackInfo, driving: Boolean, size: Dp, fullScreen: Boolean = true) {
     val scope = rememberCoroutineScope()
     val x = remember { Animatable(0f) }
     val rest by animateFloatAsState(if (info.playing) 1f else 0.90f, spring(dampingRatio = 0.6f, stiffness = 170f), label = "rest")
@@ -259,7 +264,7 @@ private fun Cover(hub: DefaultMediaHub, source: PlaybackSource, state: SourceSta
                     cornerRadius = androidx.compose.ui.geometry.CornerRadius(r), style = Stroke(2.dp.toPx()))
             }
         }
-        if (hub.settings.visualizerFullScreen && !driving && info.playing) Box(Modifier.align(Alignment.BottomEnd).padding(8.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.4f))) {
+        if (fullScreen && hub.settings.visualizerFullScreen && !driving && info.playing) Box(Modifier.align(Alignment.BottomEnd).padding(8.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.4f))) {
             IconKey(Icons.Rounded.Fullscreen, stringResource(R.string.visualizer_full_screen), Color.White, 64.dp) { hub.visualFullScreen = true }
         }
     }
@@ -270,7 +275,7 @@ private fun Cover(hub: DefaultMediaHub, source: PlaybackSource, state: SourceSta
 @Composable
 private fun Song(
     hub: DefaultMediaHub, source: PlaybackSource, state: SourceState, info: PlaybackInfo, app: MediaApp, driving: Boolean, low: Boolean, now: () -> Long,
-    playFocus: FocusRequester, setView: (MediaView) -> Unit, show: (Int) -> Unit,
+    playFocus: FocusRequester, library: (() -> Unit)?, lyrics: () -> Unit, queue: () -> Unit,
 ) {
     val ink = MaterialTheme.colorScheme.onSurface
     val soft = MaterialTheme.colorScheme.onSurfaceVariant
@@ -280,9 +285,9 @@ private fun Song(
             AppBadge(app, 30)
             Spacer(Modifier.width(10.dp))
             Text(app.label, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (!driving) RoundKey(Icons.Rounded.LyricsIcon, stringResource(R.string.aurora_lyrics)) { show(Side.LYRICS.ordinal) }
-            if (state.queue.isNotEmpty()) RoundKey(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.media_queue_title)) { show(Side.QUEUE.ordinal) }
-            RoundKey(Icons.Rounded.LibraryMusic, stringResource(R.string.media_action_browse)) { setView(MediaView.BROWSE) }
+            if (!driving) RoundKey(Icons.Rounded.LyricsIcon, stringResource(R.string.aurora_lyrics)) { lyrics() }
+            if (state.queue.isNotEmpty()) RoundKey(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.media_queue_title)) { queue() }
+            if (library != null) RoundKey(Icons.Rounded.LibraryMusic, stringResource(R.string.media_action_browse), library)
         }
         state.error?.let { ErrorCard(it, Modifier.fillMaxWidth().padding(vertical = 6.dp)) }
         Spacer(Modifier.height(if (low) 8.dp else 18.dp))
@@ -330,72 +335,6 @@ private fun Song(
 @Composable
 private fun RoundKey(icon: ImageVector, label: String, onClick: () -> Unit) = IconKey(icon, label, MaterialTheme.colorScheme.onSurface, 68.dp, onClick = onClick)
 
-// ---------------------------------------------------------------- the lyrics
-
-/** The song's words, the line being sung large and sharp, the others waiting out of focus. A tap on a line goes there. */
-@Composable
-private fun LyricsPane(aurora: AuroraAmbient, source: PlaybackSource, info: PlaybackInfo, canSeek: Boolean, now: () -> Long, close: () -> Unit) {
-    val ink = MaterialTheme.colorScheme.onSurface
-    val look = aurora.look
-    var tries by remember { mutableIntStateOf(0) }
-    val lyrics by produceState<Lyrics>(LyricsSource.cached(info) ?: Lyrics.Loading, info.title, info.artist, look.lyrics, tries) {
-        if (!look.lyrics) return@produceState
-        value = LyricsSource.cached(info) ?: Lyrics.Loading
-        value = LyricsSource.load(info)
-    }
-    Column(Modifier.fillMaxSize()) {
-        PaneTitle(stringResource(R.string.aurora_lyrics), close)
-        Box(Modifier.weight(1f).fillMaxWidth()) {
-            val l = lyrics
-            when {
-                !look.lyrics -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center) {
-                    Text(stringResource(R.string.aurora_lyrics_ask), style = MaterialTheme.typography.titleMedium, color = ink)
-                    Text(stringResource(R.string.aurora_lyrics_ask_text), Modifier.padding(top = 6.dp, bottom = 16.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Pill(stringResource(R.string.aurora_lyrics_turn_on), selected = true, onClick = { look.lyrics = true })
-                }
-                l is Lyrics.Synced -> LyricLines(l.lines, canSeek, now) { source.seekTo(it) }
-                l == Lyrics.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center).size(48.dp))
-                else -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center) {
-                    Text(stringResource(if (l == Lyrics.Failed) R.string.aurora_lyrics_failed else R.string.aurora_lyrics_none), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    if (l == Lyrics.Failed) Box(Modifier.padding(top = 14.dp)) { Pill(stringResource(R.string.media_action_retry), selected = true, onClick = { tries++ }) }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun LyricLines(lines: List<LyricLine>, canSeek: Boolean, now: () -> Long, seek: (Long) -> Unit) {
-    // A little early: the eye should be on the line as it starts.
-    val current = lineAt(lines, now() + 180)
-    val list = rememberLazyListState()
-    val calm = LocalCalm.current
-    LaunchedEffect(current) {
-        if (list.isScrollInProgress) return@LaunchedEffect
-        val to = current.coerceAtLeast(0)
-        val off = -(list.layoutInfo.viewportSize.height * 0.26f).toInt()
-        if (calm) list.scrollToItem(to, off) else list.animateScrollToItem(to, off)
-    }
-    val ink = MaterialTheme.colorScheme.onSurface
-    LazyColumn(Modifier.fillMaxSize().fadingEdges(), list, contentPadding = PaddingValues(top = 10.dp, bottom = 180.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        itemsIndexed(lines) { i, line ->
-            val away = abs(i - current)
-            val on by animateFloatAsState(if (i == current) 1f else 0f, spring(dampingRatio = 0.7f, stiffness = 200f), label = "line")
-            val haze by animateFloatAsState(if (calm || list.isScrollInProgress && away > 2) 0f else (away - 1).coerceIn(0, 4) * 0.9f, tween(400), label = "haze")
-            val shape = RoundedCornerShape(18.dp)
-            Text(line.text.ifEmpty { "♪" }, style = MaterialTheme.typography.headlineSmall.copy(lineHeight = 36.sp), color = ink,
-                modifier = Modifier.fillMaxWidth().clip(shape).carClickable(shape, enabled = canSeek) { seek(line.atMs) }.padding(horizontal = 6.dp, vertical = 9.dp).graphicsLayer {
-                    alpha = 0.40f + 0.60f * on.coerceIn(0f, 1f)
-                    val s = 0.90f + 0.10f * on
-                    scaleX = s; scaleY = s
-                    transformOrigin = TransformOrigin(0f, 0.5f)
-                    val r = haze * density
-                    renderEffect = if (r > 0.6f) BlurEffect(r, r, TileMode.Decal) else null
-                })
-        }
-    }
-}
-
 @Composable
 private fun PaneTitle(text: String, close: () -> Unit) = Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
     Text(text, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
@@ -437,8 +376,9 @@ private fun level(db: Float) = ((db - Spectrum.FLOOR_DB) / -Spectrum.FLOOR_DB).c
 
 private fun bass(f: SpectrumFrames): Float {
     var s = 0f
-    for (i in 0 until 4) s += level(f.bars[0][i])
-    return if (f.hasSound) (s / 4f).let { it * it } else 0f
+    val low = (f.bars[0].size / 4).coerceAtLeast(1)
+    for (i in 0 until low) s += level(f.bars[0][i])
+    return if (f.hasSound) (s / low).let { it * it } else 0f
 }
 
 /** The sound as a range of hills along the bottom, one behind the other, each in one of the cover's colours. */

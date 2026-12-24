@@ -64,6 +64,9 @@ class DefaultMediaHub(context: Context, scope: CoroutineScope) : MediaHub {
     /** False while we lack notification access, i.e. only our own connection is tracked. */
     val sessionAccess: StateFlow<Boolean> = tracker.available
 
+    /** What every app says it plays, through Android's media sessions. */
+    internal val sessions: StateFlow<List<SessionSource>> get() = tracker.sources
+
     override val playback: StateFlow<PlaybackInfo?> = _playback.asStateFlow()
 
     init {

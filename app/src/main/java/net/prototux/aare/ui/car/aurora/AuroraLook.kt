@@ -32,6 +32,7 @@ class AuroraLook(private val settings: Settings) {
     private var welcomeState by mutableStateOf(settings.auroraWelcome)
     private var reactiveState by mutableStateOf(settings.auroraReactive)
     private var lyricsState by mutableStateOf(settings.onlineLyrics)
+    private var stageState by mutableStateOf(settings.auroraStage)
 
     var mood: AuroraMood
         get() = moodState
@@ -51,10 +52,15 @@ class AuroraLook(private val settings: Settings) {
     var reactive: Boolean
         get() = reactiveState
         set(v) { reactiveState = v; settings.auroraReactive = v }
-    /** Lyrics from lrclib.net: the song's title, artist and length go there, so it is asked for. */
+    /** Lyrics from lrclib.net: the song's title and artist go there. */
     var lyrics: Boolean
         get() = lyricsState
         set(v) { lyricsState = v; settings.onlineLyrics = v }
+
+    /** Now playing opens on its lyrics screen (parked): as it was left. */
+    var stage: Boolean
+        get() = stageState
+        set(v) { stageState = v; settings.auroraStage = v }
 
     fun reload() {
         moodState = AuroraMood.byId(settings.auroraMood)
@@ -63,6 +69,7 @@ class AuroraLook(private val settings: Settings) {
         welcomeState = settings.auroraWelcome
         reactiveState = settings.auroraReactive
         lyricsState = settings.onlineLyrics
+        stageState = settings.auroraStage
     }
 
     companion object {

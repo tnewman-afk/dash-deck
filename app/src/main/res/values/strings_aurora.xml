@@ -42,7 +42,9 @@
     <string name="aurora_lyrics_ask" translatable="false">Show lyrics?</string>
     <string name="aurora_lyrics_ask_text" translatable="false">They come from lrclib.net. DashDeck sends it the song\'s title and artist, nothing else. Only while parked.</string>
     <string name="aurora_lyrics_turn_on" translatable="false">Turn on</string>
-    <string name="aurora_lyrics_none" translatable="false">No timed lyrics for this song</string>
+    <string name="aurora_lyrics_none" translatable="false">No lyrics for this one</string>
+    <string name="aurora_lyrics_instrumental" translatable="false">Instrumental</string>
+    <string name="aurora_lyrics_plain" translatable="false">Not timed to the music</string>
     <string name="aurora_lyrics_failed" translatable="false">Couldn\'t reach the lyrics library</string>
     <string name="aurora_lyrics_setting" translatable="false">Lyrics from lrclib.net (sends title and artist)</string>
 </resources>

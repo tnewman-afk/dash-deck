@@ -245,9 +245,14 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("aurora_reactive", true)
         set(v) = prefs.edit { putBoolean("aurora_reactive", v) }
 
-    /** Lyrics from lrclib.net, which is sent the song's title and artist: off until the driver turns it on. */
+    /** Now playing opens on its lyrics screen while parked, rather than on the player. */
+    var auroraStage: Boolean
+        get() = prefs.getBoolean("aurora_stage", true)
+        set(v) = prefs.edit { putBoolean("aurora_stage", v) }
+
+    /** Lyrics from lrclib.net, which is sent the song's title and artist. Only asked while the lyrics screen is open. */
     var onlineLyrics: Boolean
-        get() = prefs.getBoolean("online_lyrics", false)
+        get() = prefs.getBoolean("online_lyrics", true)
         set(v) = prefs.edit { putBoolean("online_lyrics", v) }
 
     /** The car screen's text size, an id from `CarTextSize`: default, larger or largest. */

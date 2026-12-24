@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.FullscreenExit
+import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SkipNext
@@ -98,7 +99,9 @@ internal fun MediaVideoScreen(runtime: CarRuntime, app: MediaApp, driving: Boole
                 CoverArt(np, app, Modifier.fillMaxSize().carBackdrop().background(MaterialTheme.colorScheme.background))
             } else if (fullScreen) {
                 Box(Modifier.align(Alignment.TopEnd).padding(12.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.5f))) {
-                    RoundIcon(Icons.Rounded.FullscreenExit, stringResource(R.string.media_video_exit_full_screen), filled = false) { fullScreen = false }
+                    // The app's own screen, opened from the player: back to that, its lyrics and all.
+                    if (ownApp && np != null) RoundIcon(Icons.Rounded.MusicNote, stringResource(R.string.media_now_playing_label), filled = false) { open = false; ownApp = false }
+                    else RoundIcon(Icons.Rounded.FullscreenExit, stringResource(R.string.media_video_exit_full_screen), filled = false) { fullScreen = false }
                 }
             }
         }

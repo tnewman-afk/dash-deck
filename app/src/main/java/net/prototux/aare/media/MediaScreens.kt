@@ -69,6 +69,7 @@ import androidx.media3.common.MediaItem
 import net.prototux.aare.R
 import net.prototux.aare.ui.theme.LocalCarDimens
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import net.prototux.aare.ui.car.CarFocusVisibility
 import net.prototux.aare.ui.car.aurora.LocalAurora
 import net.prototux.aare.ui.car.carClickable
@@ -91,7 +92,23 @@ internal fun MediaAppScreen(hub: DefaultMediaHub, app: MediaApp, driving: Boolea
     }
     val ui = remember(connection) { hub.uiFor(connection) }
     val status by connection.status.collectAsState()
-    val source by connection.state.collectAsState()
+    val own by connection.state.collectAsState()
+    // An app that turns AARE away (Spotify lets only Google's Android Auto connect) still tells Android
+    // what it plays, and takes play, skip and seek from there: enough for the whole player.
+    val sessions by hub.sessions.collectAsState()
+    val session = sessions.firstOrNull { it.packageName == app.packageName }
+    val told by remember(session) { session?.state ?: MutableStateFlow(SourceState()) }.collectAsState()
+    val refused = (status as? MediaConnection.Status.Failed)?.refused == true
+    val following = session != null && own.info == null && !told.info?.title.isNullOrBlank() && status !is MediaConnection.Status.Ready
+    val source = if (following) told else own
+    val player: PlaybackSource = if (following) session!! else connection
+    // It has no library to show then, only itself.
+    val playerOnly = following && refused
+    val openOwn = LocalOpenOwnApp.current
+    val view = if (playerOnly) MediaView.NOW_PLAYING else ui.view
+    // Here and not on the page it leaves empty: that one is still there for a moment as the player comes in.
+    val auto = LocalAutoOpenOwnApp.current
+    LaunchedEffect(refused, following, auto != null) { if (refused && !following) auto?.invoke() }
 
     LaunchedEffect(status) { (status as? MediaConnection.Status.Ready)?.let(ui::onReady) }
     // subscribe to the levels the user can see, so lists refresh when the app changes them
@@ -139,15 +156,15 @@ internal fun MediaAppScreen(hub: DefaultMediaHub, app: MediaApp, driving: Boolea
             runCatching { screenFocus.requestFocus() }
         }
     }
-    BackHandler(enabled = ui.canGoBack) { ui.back() }
+    BackHandler(enabled = ui.canGoBack && !playerOnly) { ui.back() }
 
     // With a visualizer, now playing takes the whole screen: the bar's two buttons float over it.
     // Not while driving: the visual is off then, and the usual top bar is back.
     @Suppress("UNUSED_EXPRESSION") hub.visualSettings // recompose when they change
     // Aurora's player has these buttons itself, once there is a song to play.
     val aurora = LocalAurora.current != null
-    val bare = aurora && ui.view == MediaView.NOW_PLAYING && source.info != null
-    val floating = !aurora && ui.view == MediaView.NOW_PLAYING && NowPlayingVisuals.onNowPlaying(hub.settings.nowPlayingVisual, driving) != null
+    val bare = aurora && view == MediaView.NOW_PLAYING && source.info != null
+    val floating = !aurora && !playerOnly && view == MediaView.NOW_PLAYING && NowPlayingVisuals.onNowPlaying(hub.settings.nowPlayingVisual, driving) != null
     Box(
         modifier
             .background(MaterialTheme.colorScheme.background)
@@ -160,13 +177,15 @@ internal fun MediaAppScreen(hub: DefaultMediaHub, app: MediaApp, driving: Boolea
         if (!floating && !bare) TopBar(app, ui, status, source, onShowVideo)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             AnimatedContent(
-                targetState = ui.view,
+                targetState = view,
                 transitionSpec = { fadeIn(tween(160)) togetherWith fadeOut(tween(120)) },
                 label = "media-view",
-            ) { view ->
-                when (view) {
+            ) { shown ->
+                when (shown) {
                     MediaView.BROWSE -> BrowseBody(hub, ui, status, source)
-                    MediaView.NOW_PLAYING -> NowPlayingView(hub, connection, source, driving, floatingBar = floating) { ui.view = it }
+                    MediaView.NOW_PLAYING -> NowPlayingView(hub, player, source, driving, floatingBar = floating, canBrowse = !playerOnly || openOwn != null) {
+                        if (!playerOnly) ui.view = it else if (it == MediaView.BROWSE) openOwn?.invoke()
+                    }
                     MediaView.QUEUE -> QueueView(connection, source) { ui.view = MediaView.NOW_PLAYING }
                     MediaView.SEARCH -> SearchView(ui, driving)
                 }
@@ -270,8 +289,6 @@ private fun BrowseBody(hub: DefaultMediaHub, ui: MediaUi, status: MediaConnectio
     Column(Modifier.fillMaxSize()) {
         val error = (status as? MediaConnection.Status.Failed)?.error ?: source.error
         val refused = (status as? MediaConnection.Status.Failed)?.refused == true
-        val auto = LocalAutoOpenOwnApp.current
-        androidx.compose.runtime.LaunchedEffect(refused, auto != null) { if (refused) auto?.invoke() }
         if (error != null) {
             ErrorCard(
                 error,
