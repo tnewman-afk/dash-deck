@@ -189,6 +189,16 @@ class CarRuntime(
     /** The car's screen takes touch (false for cars with only a knob or a touchpad), from its input service. */
     var touchscreen by mutableStateOf(true)
     @Volatile override var carLocation: Location? = null
+        set(v) {
+            field = v
+            // For the car screen's own use (Aurora's cruise view and light): on the main thread, like all of [ui].
+            if (v != null) main.post {
+                if (v.hasSpeed()) { ui.gpsSpeed = v.speed; ui.gpsAtMs = v.time }
+                // A standing car's bearing is noise.
+                if (v.hasBearing() && (!v.hasSpeed() || v.speed > 1.5f)) ui.heading = v.bearing
+                if (v.hasAltitude()) ui.altitudeM = v.altitude
+            }
+        }
     @Volatile override var carHeading: Float? = null
     // From the setting at once: an app asking before the car's first sensor batch must get the right answer.
     @Volatile override var carLocationShared: Boolean = settings.carGpsForPhone
@@ -532,7 +542,7 @@ class CarRuntime(
         ui.splitScreenSetting = settings.splitScreen
         // Turned off (or switched to a layout split doesn't support): close an active split rather
         // than leave a pane the setting no longer allows opening another one into.
-        if (!ui.splitScreenSetting || ui.layout != CarLayout.TASKBAR) ui.secondaryAppId = null
+        if (!ui.splitScreenSetting || (ui.layout != CarLayout.TASKBAR && ui.layout != CarLayout.AURORA)) ui.secondaryAppId = null
     }
 
     private var clockFaceId: String? = null

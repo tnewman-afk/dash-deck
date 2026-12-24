@@ -49,6 +49,7 @@ import net.prototux.aare.media.Pill
 import net.prototux.aare.ui.car.AppIcon
 import net.prototux.aare.ui.car.CarAppEntry
 import net.prototux.aare.ui.car.CarUiState
+import net.prototux.aare.ui.car.aurora.floatingSurface
 import net.prototux.aare.ui.car.carClickable
 import net.prototux.aare.ui.car.barTucked
 import net.prototux.aare.ui.theme.LocalCarDimens
@@ -88,8 +89,7 @@ internal fun AssistantBar(
 
     Box(modifier.then(assistantBarPadding(runtime.ui)).rotaryArea(floating = true)) {
         Column(
-            Modifier.widthIn(max = 960.dp).fillMaxWidth().clip(MaterialTheme.shapes.large)
-                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            Modifier.widthIn(max = 960.dp).fillMaxWidth().floatingSurface(MaterialTheme.shapes.large)
                 .carClickable(MaterialTheme.shapes.large, onClick = onExpand).padding(horizontal = 20.dp, vertical = 16.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -138,8 +138,7 @@ internal fun PhoneAssistantBar(shown: PhoneAssistantShown, runtime: CarRuntime, 
     // Its own knob area, floating over the screen like the car app assistant's bar: a tilt reaches Stop.
     Box(modifier.then(assistantBarPadding(runtime.ui)).rotaryArea(floating = true)) {
         Row(
-            Modifier.widthIn(max = 960.dp).fillMaxWidth().clip(MaterialTheme.shapes.large)
-                .background(MaterialTheme.colorScheme.surfaceContainerHighest).padding(horizontal = 20.dp, vertical = 16.dp),
+            Modifier.widthIn(max = 960.dp).fillMaxWidth().floatingSurface(MaterialTheme.shapes.large).padding(horizontal = 20.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             ListeningRing(listening) {

@@ -73,6 +73,7 @@ import kotlinx.coroutines.delay
 import net.prototux.aare.R
 import net.prototux.aare.ui.theme.LocalCarDimens
 import net.prototux.aare.ui.car.CarFocusVisibility
+import net.prototux.aare.ui.car.aurora.LocalAurora
 import net.prototux.aare.ui.car.carAdjustable
 import net.prototux.aare.ui.car.carClickable
 
@@ -119,6 +120,11 @@ internal fun NowPlayingView(hub: DefaultMediaHub, source: PlaybackSource, state:
             }
         }
         return
+    }
+    val aurora = LocalAurora.current
+    if (aurora != null) {
+        val app = hub.connection.value?.app
+        if (app != null) { AuroraNowPlaying(hub, source, state, info, app, driving, aurora, playFocus, setView); return }
     }
     Box(Modifier.fillMaxSize()) {
         // a soft backdrop of the art, fading into the background
@@ -410,7 +416,7 @@ internal fun knobSeekTarget(fromMs: Long, step: Int, durationMs: Long): Long =
 
 /** An app-defined button: its icon (tinted like ours) or, failing that, a short label. */
 @Composable
-private fun ActionButton(hub: DefaultMediaHub, action: CustomAction) {
+internal fun ActionButton(hub: DefaultMediaHub, action: CustomAction) {
     val d = LocalCarDimens.current
     val icon = rememberIcon(hub.art, action.icon, 96)
     Box(

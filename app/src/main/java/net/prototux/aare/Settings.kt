@@ -209,15 +209,46 @@ class Settings(context: Context) {
      * ("car_style"): CarPlay's keeps its look, everyone else gets AARE's.
      */
     var carThemeId: String
-        get() = prefs.getString("style_theme", null) ?: if (legacyCarPlay) "carplay" else "dashdeck"
+        get() = prefs.getString("style_theme", null) ?: if (legacyCarPlay) "carplay" else "aurora"
         set(v) = prefs.edit { putString("style_theme", v) }
 
     /** The car screen's layout, an id from `CarLayout`: [carThemeId]'s rule for the old setting. */
     var carLayoutId: String
-        get() = prefs.getString("style_layout", null) ?: if (legacyCarPlay) "dock" else "taskbar"
+        get() = prefs.getString("style_layout", null) ?: if (legacyCarPlay) "dock" else "aurora"
         set(v) = prefs.edit { putString("style_layout", v) }
 
     private val legacyCarPlay: Boolean get() = prefs.getString("car_style", null) == "carplay"
+
+    // The Aurora look (ui/car/aurora), read and written through AuroraLook.
+    /** Where the backdrop's colours come from, an id from `AuroraMood`. */
+    var auroraMood: String
+        get() = prefs.getString("aurora_mood", null) ?: "album"
+        set(v) = prefs.edit { putString("aurora_mood", v) }
+
+    /** The backdrop moves. */
+    var auroraLiving: Boolean
+        get() = prefs.getBoolean("aurora_living", true)
+        set(v) = prefs.edit { putBoolean("aurora_living", v) }
+
+    /** Less movement: things fade rather than fly, and the backdrop stands still. */
+    var auroraCalm: Boolean
+        get() = prefs.getBoolean("aurora_calm", false)
+        set(v) = prefs.edit { putBoolean("aurora_calm", v) }
+
+    /** The greeting when the car screen comes up. */
+    var auroraWelcome: Boolean
+        get() = prefs.getBoolean("aurora_welcome", true)
+        set(v) = prefs.edit { putBoolean("aurora_welcome", v) }
+
+    /** Now playing moves with the sound, while parked. */
+    var auroraReactive: Boolean
+        get() = prefs.getBoolean("aurora_reactive", true)
+        set(v) = prefs.edit { putBoolean("aurora_reactive", v) }
+
+    /** Lyrics from lrclib.net, which is sent the song's title and artist: off until the driver turns it on. */
+    var onlineLyrics: Boolean
+        get() = prefs.getBoolean("online_lyrics", false)
+        set(v) = prefs.edit { putBoolean("online_lyrics", v) }
 
     /** The car screen's text size, an id from `CarTextSize`: default, larger or largest. */
     var carTextSize: String

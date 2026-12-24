@@ -34,7 +34,10 @@ enum class CarLayout(
     DOCK("dock"),
 
     /** A bar along the bottom and the app grid as the home screen, like Android Auto's from 2019 to 2022. */
-    CLASSIC("classic");
+    CLASSIC("classic"),
+
+    /** A floating glass dock over a living backdrop, a home of its own and screens that move in depth (`ui/car/aurora`). */
+    AURORA("aurora");
 
     companion object {
         fun byId(id: String?): CarLayout = entries.firstOrNull { it.id == id } ?: TASKBAR
@@ -46,6 +49,7 @@ data class CarStyle(val themeId: String, val layout: CarLayout)
 
 object CarStyles {
     val all: List<CarStyle> = listOf(
+        CarStyle("aurora", CarLayout.AURORA),
         CarStyle("dashdeck", CarLayout.TASKBAR),
         CarStyle("aare", CarLayout.TASKBAR),
         CarStyle("android_auto", CarLayout.TASKBAR),
@@ -120,6 +124,7 @@ internal fun StyleChoices(
         CarLayout.TASKBAR.id to stringResource(R.string.setup_layout_taskbar),
         CarLayout.DOCK.id to stringResource(R.string.setup_layout_dock),
         CarLayout.CLASSIC.id to stringResource(R.string.setup_layout_classic),
+        CarLayout.AURORA.id to stringResource(R.string.setup_layout_aurora),
     ), layout.id) { onChange(theme.id, it) }
     Spacer(Modifier.height(12.dp))
     val accents = listOf(CarAccents.THEME to stringResource(R.string.accent_theme)) +

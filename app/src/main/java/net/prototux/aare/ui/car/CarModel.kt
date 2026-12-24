@@ -6,6 +6,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -269,6 +270,11 @@ class CarUiState {
     var splitScreenSetting by mutableStateOf(false)
     /** The app sharing the screen with the current one, when split; null for one pane. */
     var secondaryAppId by mutableStateOf<String?>(null)
+    /** Which way the car points (degrees), how fast its GPS says it goes (m/s, read at [gpsAtMs]) and how high it is; null: not told. */
+    var heading by mutableStateOf<Float?>(null)
+    var gpsSpeed by mutableStateOf<Float?>(null)
+    var gpsAtMs by mutableLongStateOf(0L)
+    var altitudeM by mutableStateOf<Double?>(null)
     /** The primary pane's share of the content width while split; one of [snapSplitRatio]'s rest points. */
     var splitRatio by mutableStateOf(0.5f)
     /** Which pane the rotary/D-pad knob is in, while split: where a physical back key applies. */

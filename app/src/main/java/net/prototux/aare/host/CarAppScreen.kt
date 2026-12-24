@@ -2,8 +2,11 @@ package net.prototux.aare.host
 
 import android.graphics.Bitmap
 import android.graphics.Rect
+import android.graphics.SurfaceTexture
 import android.view.SurfaceHolder
+import android.view.Surface
 import android.view.SurfaceView
+import android.view.TextureView
 import androidx.car.app.model.Alert
 import androidx.car.app.model.AlertCallback
 import androidx.car.app.model.CarIcon
@@ -70,6 +73,7 @@ import net.prototux.aare.host.templates.RenderTemplate
 import net.prototux.aare.host.templates.TemplateHost
 import net.prototux.aare.ui.car.LocalCardOutline
 import net.prototux.aare.ui.car.carClickable
+import net.prototux.aare.ui.car.aurora.LocalGlassScene
 
 /**
  * One hosted car app on the car screen: its current template, its alerts, and loading/error
@@ -290,6 +294,9 @@ private class ConnectionTemplateHost(val conn: CarAppConnection, val runtime: Ca
     private fun SizedMapSurface(modifier: Modifier) {
         val owner = remember { Any() }
         val dpi = runtime.densityDpi
+        // In the Aurora look the map is part of the picture: it moves and fades with its pane, has
+        // round corners, and the glass over it blurs it. A SurfaceView, behind everything, can't.
+        if (LocalGlassScene.current != null) { TextureMapSurface(owner, dpi, modifier); return }
         AndroidView(
             // Clipped: up to Android 10 a SurfaceView punches its hole by clearing the whole canvas
             // clip, which without this erases everything drawn before it (a bar on the left, the
@@ -307,6 +314,33 @@ private class ConnectionTemplateHost(val conn: CarAppConnection, val runtime: Ca
                 }
             },
         )
+        DisposableEffect(owner) { onDispose { conn.surfaceDestroyed(owner) } }
+    }
+
+    @Composable
+    private fun TextureMapSurface(owner: Any, dpi: Int, modifier: Modifier) {
+        AndroidView(modifier = modifier, factory = { ctx ->
+            TextureView(ctx).apply {
+                surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+                    private var surface: Surface? = null
+                    override fun onSurfaceTextureAvailable(st: SurfaceTexture, width: Int, height: Int) {
+                        val s = Surface(st)
+                        surface = s
+                        conn.surfaceAvailable(owner, s, width, height, dpi)
+                    }
+                    override fun onSurfaceTextureSizeChanged(st: SurfaceTexture, width: Int, height: Int) {
+                        surface?.let { conn.surfaceAvailable(owner, it, width, height, dpi) }
+                    }
+                    override fun onSurfaceTextureDestroyed(st: SurfaceTexture): Boolean {
+                        conn.surfaceDestroyed(owner)
+                        surface?.release()
+                        surface = null
+                        return true
+                    }
+                    override fun onSurfaceTextureUpdated(st: SurfaceTexture) = Unit
+                }
+            }
+        })
         DisposableEffect(owner) { onDispose { conn.surfaceDestroyed(owner) } }
     }
 

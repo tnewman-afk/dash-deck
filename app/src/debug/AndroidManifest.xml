@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- The car screen with made-up content, to look at its design (started with adb). -->
+        <activity
+            android:name="net.prototux.aare.showcase.ShowcaseActivity"
+            android:configChanges="orientation|screenSize|screenLayout|density|smallestScreenSize|uiMode"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="unspecified"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+    </application>
+</manifest>

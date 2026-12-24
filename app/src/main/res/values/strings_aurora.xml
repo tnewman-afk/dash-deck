@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Aurora look (ui/car/aurora). A file of its own, so that upstream's strings.xml merges cleanly. -->
+<resources>
+    <string name="theme_aurora" translatable="false">Aurora</string>
+    <string name="setup_layout_aurora" translatable="false">Aurora</string>
+    <string name="aurora_good_morning" translatable="false">Good morning</string>
+    <string name="aurora_good_afternoon" translatable="false">Good afternoon</string>
+    <string name="aurora_good_evening" translatable="false">Good evening</string>
+    <string name="aurora_good_night" translatable="false">Good night</string>
+    <string name="aurora_mood_album" translatable="false">Album</string>
+    <string name="aurora_mood_sky" translatable="false">Sky</string>
+    <string name="aurora_mood_borealis" translatable="false">Borealis</string>
+    <string name="aurora_mood_ocean" translatable="false">Ocean</string>
+    <string name="aurora_mood_ember" translatable="false">Ember</string>
+    <string name="aurora_mood_neon" translatable="false">Neon</string>
+    <string name="aurora_mood_forest" translatable="false">Forest</string>
+    <string name="aurora_mood_graphite" translatable="false">Graphite</string>
+    <string name="aurora_sky_clear" translatable="false">Clear</string>
+    <string name="aurora_sky_partly" translatable="false">Partly cloudy</string>
+    <string name="aurora_sky_cloudy" translatable="false">Cloudy</string>
+    <string name="aurora_sky_fog" translatable="false">Fog</string>
+    <string name="aurora_sky_drizzle" translatable="false">Drizzle</string>
+    <string name="aurora_sky_rain" translatable="false">Rain</string>
+    <string name="aurora_sky_snow" translatable="false">Snow</string>
+    <string name="aurora_sky_storm" translatable="false">Storm</string>
+    <string name="aurora_event_all_day" translatable="false">Today</string>
+    <string name="aurora_event_in" translatable="false">In %1$d min</string>
+    <string name="aurora_cruise_heading" translatable="false">Heading</string>
+    <string name="aurora_cruise_distance" translatable="false">This drive</string>
+    <string name="aurora_cruise_time" translatable="false">Moving</string>
+    <string name="aurora_cruise_average" translatable="false">Average</string>
+    <string name="aurora_tile_living" translatable="false">Living light</string>
+    <string name="aurora_tile_calm" translatable="false">Less motion</string>
+    <string name="aurora_tile_reactive" translatable="false">Move to music</string>
+    <string name="aurora_tile_passenger" translatable="false">Passenger mode</string>
+    <string name="aurora_tile_dark" translatable="false">Screen off</string>
+    <string name="aurora_tile_edit" translatable="false">Edit home</string>
+    <string name="aurora_tile_messages" translatable="false">Messages</string>
+    <string name="aurora_dark_hint" translatable="false">Tap to wake</string>
+    <string name="aurora_welcome" translatable="false">Welcome when the car starts</string>
+    <string name="aurora_lyrics" translatable="false">Lyrics</string>
+    <string name="aurora_lyrics_ask" translatable="false">Show lyrics?</string>
+    <string name="aurora_lyrics_ask_text" translatable="false">They come from lrclib.net. DashDeck sends it the song\'s title and artist, nothing else. Only while parked.</string>
+    <string name="aurora_lyrics_turn_on" translatable="false">Turn on</string>
+    <string name="aurora_lyrics_none" translatable="false">No timed lyrics for this song</string>
+    <string name="aurora_lyrics_failed" translatable="false">Couldn\'t reach the lyrics library</string>
+    <string name="aurora_lyrics_setting" translatable="false">Lyrics from lrclib.net (sends title and artist)</string>
+</resources>

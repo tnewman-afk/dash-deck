@@ -19,6 +19,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -46,6 +49,12 @@ import net.prototux.aare.media.CircleButton
 import net.prototux.aare.media.NowPlayingVisuals
 import net.prototux.aare.faces.FaceStore
 import net.prototux.aare.media.Pill
+import net.prototux.aare.ui.car.aurora.AuroraLook
+import net.prototux.aare.ui.car.aurora.GlassTint
+import net.prototux.aare.ui.car.aurora.LocalGlassLight
+import net.prototux.aare.ui.car.aurora.LocalGlassScene
+import net.prototux.aare.ui.car.aurora.glass
+import net.prototux.aare.ui.car.aurora.isNightScheme
 import net.prototux.aare.ui.theme.LocalCarDimens
 
 /**
@@ -92,20 +101,20 @@ internal fun CarSettingsScreen(
     LazyColumn(
         modifier.background(MaterialTheme.colorScheme.background),
         contentPadding = PaddingValues(horizontal = 32.dp, vertical = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
+        verticalArrangement = Arrangement.spacedBy(if (LocalGlassScene.current == null) 20.dp else 10.dp),
     ) {
         item { Text(stringResource(R.string.setup_app_entry_settings), style = MaterialTheme.typography.headlineSmall) }
-        item {
+        pane {
             Choice(stringResource(R.string.setup_choice_colors), listOf(Settings.THEME_AUTO to stringResource(R.string.setup_choice_colors_auto), Settings.THEME_DARK to stringResource(R.string.setup_choice_dark), Settings.THEME_LIGHT to stringResource(R.string.setup_choice_light)), theme) {
                 theme = it; settings.carTheme = it
             }
         }
-        item {
+        pane {
             CarSelect(stringResource(R.string.setup_choice_bar), listOf(Settings.RAIL_AUTO to stringResource(R.string.setup_choice_bar_auto), Settings.RAIL_LEFT to stringResource(R.string.setup_choice_left), Settings.RAIL_RIGHT to stringResource(R.string.setup_choice_right), Settings.RAIL_BOTTOM to stringResource(R.string.setup_choice_bottom)), rail) {
                 rail = it; settings.railPosition = it
             }
         }
-        item {
+        pane {
             StyleChoices(
                 themeId, layoutId, accent,
                 choice = { title, options, selected, onSelect -> Choice(title, options, selected, onSelect) },
@@ -114,28 +123,36 @@ internal fun CarSettingsScreen(
                 onAccent = { accent = it; settings.carAccent = it },
             )
         }
-        item { SwitchRow(stringResource(R.string.setup_switch_dark_bar), darkBar) { darkBar = it; settings.darkBar = it } }
-        item { SwitchRow(stringResource(R.string.setup_switch_hide_bar), hideBar) { hideBar = it; settings.hideBar = it } }
-        item {
+        if (layoutId == CarLayout.AURORA.id) pane {
+            // The rest of Aurora's settings are on its control deck (a tap on the clock).
+            val look = AuroraLook.of(androidx.compose.ui.platform.LocalContext.current)
+            Column {
+                SwitchRow(stringResource(R.string.aurora_welcome), look.welcome) { look.welcome = it }
+                SwitchRow(stringResource(R.string.aurora_lyrics_setting), look.lyrics) { look.lyrics = it }
+            }
+        }
+        pane { SwitchRow(stringResource(R.string.setup_switch_dark_bar), darkBar) { darkBar = it; settings.darkBar = it } }
+        pane { SwitchRow(stringResource(R.string.setup_switch_hide_bar), hideBar) { hideBar = it; settings.hideBar = it } }
+        pane {
             RailWidgetsEditor(railWidgets, LocalCarDimens.current.touchTarget) { railWidgets = it; settings.railWidgets = it.map(RailWidget::id) }
         }
-        item {
+        pane {
             DashboardCardsEditor(cards, LocalCarDimens.current.touchTarget, available = DashCard.entries.filter { it != DashCard.CAR || settings.obdAdapter }, own = ownCards,
                 mapBig = mapBig, takeTurns = takeTurns) {
                 cards = it; settings.dashboardCards = it.map(DashItem::id)
             }
         }
-        item { SwitchRow(stringResource(R.string.dash_map_big_title), mapBig) { mapBig = it; settings.dashboardMapBig = it } }
-        item { SwitchRow(stringResource(R.string.dash_take_turns_title), takeTurns) { takeTurns = it; settings.dashboardTakeTurns = it } }
-        if (takeTurns) item {
+        pane { SwitchRow(stringResource(R.string.dash_map_big_title), mapBig) { mapBig = it; settings.dashboardMapBig = it } }
+        pane { SwitchRow(stringResource(R.string.dash_take_turns_title), takeTurns) { takeTurns = it; settings.dashboardTakeTurns = it } }
+        if (takeTurns) pane {
             CarSelect(stringResource(R.string.dash_rotate_title), rotateOptions(rotate), rotate.toString()) { rotate = it.toInt(); settings.dashboardRotateSeconds = rotate }
         }
-        item {
+        pane {
             Choice(stringResource(R.string.setup_choice_agenda_count), (1..5).map { it.toString() to it.toString() }, agendaCount.toString()) {
                 agendaCount = it.toInt(); settings.calendarAgendaCount = it.toInt()
             }
         }
-        if (layoutEditorShown) item {
+        if (layoutEditorShown) pane {
             Row(
                 Modifier.fillMaxWidth().heightIn(min = LocalCarDimens.current.touchTarget)
                     .carClickable(RoundedCornerShape(16.dp), enabled = layoutEditorAllowed, onClick = onPersonalizeLayout),
@@ -149,11 +166,11 @@ internal fun CarSettingsScreen(
                 }
             }
         }
-        item { SwitchRow(stringResource(R.string.setup_switch_passenger), passenger) { passenger = it; settings.ignoreDriving = it } }
-        item { SwitchRow(stringResource(R.string.setup_switch_message_notifications), banners) { banners = it; settings.messageBanners = it } }
-        item { SwitchRow(stringResource(R.string.msg_toggle_read_aloud_title), aloud) { aloud = it; settings.readMessagesAloud = it } }
-        item { SwitchRow(stringResource(R.string.setup_switch_audio_next_connection), audio) { audio = it; settings.carAudio = it } }
-        item {
+        pane { SwitchRow(stringResource(R.string.setup_switch_passenger), passenger) { passenger = it; settings.ignoreDriving = it } }
+        pane { SwitchRow(stringResource(R.string.setup_switch_message_notifications), banners) { banners = it; settings.messageBanners = it } }
+        pane { SwitchRow(stringResource(R.string.msg_toggle_read_aloud_title), aloud) { aloud = it; settings.readMessagesAloud = it } }
+        pane { SwitchRow(stringResource(R.string.setup_switch_audio_next_connection), audio) { audio = it; settings.carAudio = it } }
+        pane {
             EntryRow(stringResource(R.string.visuals_title),
                 if (!settings.visualizerAnywhere) stringResource(R.string.visuals_entry_off) else stringResource(R.string.visuals_entry_on, stringResource(R.string.visualizer_toggle_title))) { visuals = true }
         }
@@ -176,47 +193,47 @@ private fun CarVisualsSettings(settings: Settings, modifier: Modifier) {
     LazyColumn(
         modifier.background(MaterialTheme.colorScheme.background),
         contentPadding = PaddingValues(horizontal = 32.dp, vertical = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
+        verticalArrangement = Arrangement.spacedBy(if (LocalGlassScene.current == null) 20.dp else 10.dp),
     ) {
         item { Text(stringResource(R.string.visuals_title), style = MaterialTheme.typography.headlineSmall) }
-        item {
+        pane {
             SwitchRow(stringResource(R.string.setup_switch_visualizer), visualizer) {
                 visualizer = it; settings.nowPlayingVisual = if (it) Settings.VISUAL_SPECTRUM else Settings.VISUAL_OFF
             }
         }
         // Each on its own: off on now playing can still be on full screen or the dashboard.
-        item { SwitchRow(stringResource(R.string.setup_switch_visualizer_full_screen), full) { full = it; settings.visualizerFullScreen = it } }
-        item { SwitchRow(stringResource(R.string.visualizer_on_card), onCard) { onCard = it; settings.visualizerOnCard = it } }
+        pane { SwitchRow(stringResource(R.string.setup_switch_visualizer_full_screen), full) { full = it; settings.visualizerFullScreen = it } }
+        pane { SwitchRow(stringResource(R.string.visualizer_on_card), onCard) { onCard = it; settings.visualizerOnCard = it } }
         if (!visualizer && !full && !onCard) return@LazyColumn
-        item { SwitchRow(stringResource(R.string.visualizer_art_background), art) { art = it; settings.visualizerArtBackground = it } }
-        item {
+        pane { SwitchRow(stringResource(R.string.visualizer_art_background), art) { art = it; settings.visualizerArtBackground = it } }
+        pane {
             Choice(stringResource(R.string.visualizer_bars_title), listOf(
                 Settings.VISUAL_BARS_ROUNDED to stringResource(R.string.visualizer_bars_rounded),
                 Settings.VISUAL_BARS_SQUARE to stringResource(R.string.visualizer_bars_square),
             ), bars) { bars = it; settings.visualizerBars = it }
         }
-        item {
+        pane {
             Choice(stringResource(R.string.visualizer_colors_title), listOf(
                 Settings.VISUAL_COLORS_SPECTRAL to stringResource(R.string.visualizer_colors_spectral),
                 Settings.VISUAL_COLORS_SYSTEM to stringResource(R.string.visualizer_colors_system),
             ), colors) { colors = it; settings.visualizerColors = it }
         }
-        item { SwitchRow(stringResource(R.string.visualizer_peaks), peaks) { peaks = it; settings.visualizerPeaks = it } }
-        item {
+        pane { SwitchRow(stringResource(R.string.visualizer_peaks), peaks) { peaks = it; settings.visualizerPeaks = it } }
+        pane {
             Choice(stringResource(R.string.visualizer_fall_title), listOf(
                 Settings.VISUAL_FALL_SLOW to stringResource(R.string.visualizer_fall_slow),
                 Settings.VISUAL_FALL_NORMAL to stringResource(R.string.visualizer_fall_normal),
                 Settings.VISUAL_FALL_FAST to stringResource(R.string.visualizer_fall_fast),
             ), fall) { fall = it; settings.visualizerFall = it }
         }
-        item {
+        pane {
             StepRow(stringResource(R.string.visualizer_opacity_title), stringResource(R.string.visualizer_opacity_value, opacity),
                 stringResource(R.string.visualizer_opacity_less), stringResource(R.string.visualizer_opacity_more),
                 canLess = opacity > Settings.VISUAL_OPACITY_MIN, canMore = opacity < 100,
                 less = { settings.visualizerOpacityPct = opacity - 10; opacity = settings.visualizerOpacityPct },
                 more = { settings.visualizerOpacityPct = opacity + 10; opacity = settings.visualizerOpacityPct })
         }
-        item {
+        pane {
             StepRow(stringResource(R.string.visualizer_delay_title), stringResource(R.string.visualizer_delay_value, delay),
                 stringResource(R.string.visualizer_delay_less), stringResource(R.string.visualizer_delay_more),
                 canLess = delay > Settings.VISUAL_DELAY_MIN_MS, canMore = delay < Settings.VISUAL_DELAY_MAX_MS,
@@ -224,6 +241,14 @@ private fun CarVisualsSettings(settings: Settings, modifier: Modifier) {
                 more = { settings.visualizerDelayMs = delay + Settings.VISUAL_DELAY_STEP_MS; delay = settings.visualizerDelayMs })
         }
     }
+}
+
+/** One entry of the settings: on a pane of glass in the Aurora look, on the plain background elsewhere. */
+private fun LazyListScope.pane(content: @Composable () -> Unit) = item {
+    val scene = LocalGlassScene.current
+    if (scene == null) { content(); return@item }
+    val shape = MaterialTheme.shapes.large
+    Box(Modifier.fillMaxWidth().clip(shape).glass(scene, LocalGlassLight.current, shape, GlassTint.of(isNightScheme(), over = false)).padding(horizontal = 20.dp, vertical = 10.dp)) { content() }
 }
 
 /** A value changed in steps with - and + buttons rather than a slider: the knob and the D-pad press buttons. */

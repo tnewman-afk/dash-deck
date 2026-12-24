@@ -515,7 +515,7 @@ internal fun BoxScope.EditorOverlay(editor: DashEditor, geometry: DashGeometry, 
         }
         // Wraps onto a second line on a narrow screen, so Done always stays on it.
         FlowRow(
-            Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(36.dp)).padding(8.dp),
+            Modifier.background(toolbarColor(), RoundedCornerShape(36.dp)).padding(8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -612,7 +612,7 @@ private fun CardPicker(editor: DashEditor, onPick: (String) -> Unit, onCancel: (
     Column(
         modifier
             .widthIn(max = 640.dp)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(28.dp))
+            .background(toolbarColor(), RoundedCornerShape(28.dp))
             .pointerInput(Unit) { detectTapGestures { } }
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -693,3 +693,8 @@ internal fun cardLabel(cardId: String): Int = when (cardId) {
     DashCard.VISUALIZER.id -> R.string.dash_card_visualizer
     else -> R.string.dash_layout_pick_card
 }
+
+/** The editor's own bars: solid over glass cards, whose text would show through a translucent one. */
+@Composable
+private fun toolbarColor(): Color =
+    if (net.prototux.aare.ui.car.aurora.LocalGlassScene.current != null) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainerHigh

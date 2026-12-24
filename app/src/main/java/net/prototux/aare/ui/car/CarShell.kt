@@ -110,6 +110,13 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import net.prototux.aare.ui.car.aurora.AuroraShell
+import net.prototux.aare.ui.car.aurora.GlassTint
+import net.prototux.aare.ui.car.aurora.LocalGlassLight
+import net.prototux.aare.ui.car.aurora.LocalGlassScene
+import net.prototux.aare.ui.car.aurora.bouncy
+import net.prototux.aare.ui.car.aurora.glass
+import net.prototux.aare.ui.car.aurora.isNightScheme
 import net.prototux.aare.ui.theme.OverMap
 import net.prototux.aare.R
 import net.prototux.aare.car.CarData
@@ -146,6 +153,7 @@ fun CarShell(
     when (state.layout) {
         CarLayout.DOCK -> { DockShell(state, actions, appContent, navMap, overlay, modifier.rotaryWrap()); return }
         CarLayout.CLASSIC -> { ClassicShell(state, actions, appContent, navMap, overlay, modifier.rotaryWrap()); return }
+        CarLayout.AURORA -> { AuroraShell(state, actions, appContent, navMap, overlay, modifier); return }
         CarLayout.TASKBAR -> Unit
     }
     Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().carBackdrop()) {
@@ -259,7 +267,7 @@ internal fun ContentArea(
  * every drag frame, which would otherwise tear it down and rebuild it dozens of times a second).
  */
 @Composable
-private fun SplitPane(
+internal fun SplitPane(
     primary: CarAppEntry,
     secondary: CarAppEntry,
     state: CarUiState,
@@ -737,7 +745,7 @@ internal fun snapSpan(startDp: Float, lengthDp: Float, density: Float): Pair<Int
 
 /** One dashboard card in its slot ([modifier] sizes it); [compact] for a thin strip. */
 @Composable
-private fun DashSlot(
+internal fun DashSlot(
     cardId: String,
     /** The first map card: it shows the navigation app (there is one map surface); another shows a plain tile. */
     primaryMap: Boolean,
@@ -837,6 +845,10 @@ internal fun Card(modifier: Modifier, onClick: (() -> Unit)? = null, content: @C
     val ownBorder = LocalCardBorder.current
     val picture = remember(image) { image?.let(::BitmapPainter) }
     val editing = LocalDashEditing.current
+    // Aurora's cards are glass over its backdrop, unless the layout editor gave this one a look of its own.
+    val glass = LocalGlassScene.current?.takeIf { own == null && picture == null }
+    val glassLight = LocalGlassLight.current
+    val glassTint = GlassTint.of(isNightScheme(), over = false)
     var focusState by remember { mutableStateOf(CardFocusState()) }
     var expiredGlowId by remember { mutableIntStateOf(0) }
     LaunchedEffect(focusState.glowId, CarFocusVisibility.keyInput, editing) {
@@ -865,6 +877,7 @@ internal fun Card(modifier: Modifier, onClick: (() -> Unit)? = null, content: @C
     CompositionLocalProvider(LocalCardGlowing provides glowing) {
         Box(
             modifier
+                .let { if (glass != null && onClick != null) it.bouncy(0.03f) else it }
                 .onFocusChanged {
                     focusState = nextCardFocusState(
                         current = focusState,
@@ -879,8 +892,8 @@ internal fun Card(modifier: Modifier, onClick: (() -> Unit)? = null, content: @C
                 .rotaryArea()
                 .clip(shape)
                 .let { if (picture != null) it.paint(picture, sizeToIntrinsics = false, contentScale = ContentScale.Crop) else it }
-                .background(own ?: MaterialTheme.colorScheme.surfaceContainer)
-                .let { if (border > 0.dp && ownBorder == null) it.border(border, MaterialTheme.colorScheme.outline, shape) else it }
+                .let { if (glass != null) it.glass(glass, glassLight, shape, glassTint) else it.background(own ?: MaterialTheme.colorScheme.surfaceContainer) }
+                .let { if (glass == null && border > 0.dp && ownBorder == null) it.border(border, MaterialTheme.colorScheme.outline, shape) else it }
                 .carClickable(shape, card = true, onClick = onClick)
                 .drawWithContent {
                     drawContent()

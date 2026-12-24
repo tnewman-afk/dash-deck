@@ -70,6 +70,7 @@ import net.prototux.aare.R
 import net.prototux.aare.ui.theme.LocalCarDimens
 import kotlinx.coroutines.delay
 import net.prototux.aare.ui.car.CarFocusVisibility
+import net.prototux.aare.ui.car.aurora.LocalAurora
 import net.prototux.aare.ui.car.carClickable
 
 /**
@@ -96,6 +97,12 @@ internal fun MediaAppScreen(hub: DefaultMediaHub, app: MediaApp, driving: Boolea
     // subscribe to the levels the user can see, so lists refresh when the app changes them
     val watched = ui.watched
     LaunchedEffect(connection, watched) { connection.watch(watched) }
+    // In Aurora the cover flies from the home's card to the player, so the player has to be there from
+    // the first frame when something plays: no library for a moment first.
+    if (LocalAurora.current != null && !ui.opened && ui.view == MediaView.BROWSE && source.info?.playing == true && !CarFocusVisibility.rotary) {
+        ui.opened = true
+        ui.view = MediaView.NOW_PLAYING
+    }
     // Opening the app: Now playing if it's playing. On a car with a knob, also for a paused track
     // (its play/pause takes the focus, see NowPlayingView), so the track info is waited for, up to
     // OPEN_NOW_PLAYING_MS, unless the knob moves first. Without a knob, decided at once, as before.
@@ -137,7 +144,10 @@ internal fun MediaAppScreen(hub: DefaultMediaHub, app: MediaApp, driving: Boolea
     // With a visualizer, now playing takes the whole screen: the bar's two buttons float over it.
     // Not while driving: the visual is off then, and the usual top bar is back.
     @Suppress("UNUSED_EXPRESSION") hub.visualSettings // recompose when they change
-    val floating = ui.view == MediaView.NOW_PLAYING && NowPlayingVisuals.onNowPlaying(hub.settings.nowPlayingVisual, driving) != null
+    // Aurora's player has these buttons itself, once there is a song to play.
+    val aurora = LocalAurora.current != null
+    val bare = aurora && ui.view == MediaView.NOW_PLAYING && source.info != null
+    val floating = !aurora && ui.view == MediaView.NOW_PLAYING && NowPlayingVisuals.onNowPlaying(hub.settings.nowPlayingVisual, driving) != null
     Box(
         modifier
             .background(MaterialTheme.colorScheme.background)
@@ -147,7 +157,7 @@ internal fun MediaAppScreen(hub: DefaultMediaHub, app: MediaApp, driving: Boolea
     // First for the knob (a turn either way reaches the screen below), drawn on top.
     if (floating) FloatingBar(ui, Modifier.zIndex(1f))
     Column(Modifier.fillMaxSize()) {
-        if (!floating) TopBar(app, ui, status, source, onShowVideo)
+        if (!floating && !bare) TopBar(app, ui, status, source, onShowVideo)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             AnimatedContent(
                 targetState = ui.view,

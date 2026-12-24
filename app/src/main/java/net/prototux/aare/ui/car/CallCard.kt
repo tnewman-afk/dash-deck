@@ -50,6 +50,7 @@ import kotlin.math.roundToInt
 import net.prototux.aare.R
 import net.prototux.aare.Settings
 import net.prototux.aare.car.Calls
+import net.prototux.aare.ui.car.aurora.floatingSurface
 import net.prototux.aare.ui.theme.LocalCarColors
 import net.prototux.aare.ui.theme.LocalCarDimens
 
@@ -74,8 +75,7 @@ private fun Ringing(call: CarCall, actions: CarActions, modifier: Modifier) {
     LaunchedEffect(Unit) { runCatching { answer.requestFocus() } }
     Row(
         // Over the screen like a banner: a tilt up reaches it from anywhere.
-        modifier.rotaryArea(floating = true, upFirst = true).padding(16.dp).widthIn(max = 760.dp).clip(MaterialTheme.shapes.extraLarge)
-            .background(MaterialTheme.colorScheme.surfaceContainerHighest).padding(24.dp),
+        modifier.rotaryArea(floating = true, upFirst = true).padding(16.dp).widthIn(max = 760.dp).floatingSurface(MaterialTheme.shapes.extraLarge).padding(24.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(64.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
