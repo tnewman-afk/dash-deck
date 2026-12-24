@@ -196,9 +196,11 @@ internal fun AuroraShell(
                         }
                     }
                     CompositionLocalProvider(LocalOverScene provides over) {
-                        Box(Modifier.fillMaxSize().then(modifier)) {
-                            val bar: @Composable () -> Unit = { AuroraDock(state, actions, deck, over, side, area, spill = !tucked && spills(state)) }
-                            if (tucked) HiddenBar(state, actions, area, barButtonDefaultX(side == DockSide.BOTTOM, side == DockSide.END), dockAlignment(side)) { bar() }
+                        BoxWithConstraints(Modifier.fillMaxSize().then(modifier)) {
+                            // Inside the head unit's margins (or the phone's status bar): what the dock really has.
+                            val visible = DpSize(maxWidth, maxHeight)
+                            val bar: @Composable () -> Unit = { AuroraDock(state, actions, deck, over, side, visible, spill = !tucked && spills(state)) }
+                            if (tucked) HiddenBar(state, actions, visible, barButtonDefaultX(side == DockSide.BOTTOM, side == DockSide.END), dockAlignment(side)) { bar() }
                             else AnimatedVisibility(
                                 !welcoming, Modifier.align(dockAlignment(side)),
                                 enter = slideInVertically(Motion.settle()) { it / 6 } + fadeIn(tween(300)) + scaleIn(Motion.settle(), 0.86f), exit = fadeOut(tween(150)),
@@ -207,7 +209,7 @@ internal fun AuroraShell(
                             overlay(Modifier.align(Alignment.BottomCenter))
                             NoticePill(state, actions, Modifier.align(Alignment.TopCenter))
                             CallOverlay(state, actions, Modifier.align(Alignment.TopCenter))
-                            ControlDeck(deck, state, actions, look, area, Modifier.fillMaxSize())
+                            ControlDeck(deck, state, actions, look, visible, Modifier.fillMaxSize())
                         }
                         if (!greeted) Welcome(state, engine, back, compact, over = !welcoming, onHome = { if (welcoming) { welcoming = false; rises++ } }) { greeted = true }
                     }

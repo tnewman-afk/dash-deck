@@ -455,7 +455,8 @@ internal fun NowCard(state: CarUiState, modifier: Modifier) = GlassCard(modifier
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center) {
             RollingText(time, TextStyle(fontSize = size.sp, lineHeight = (size * 1.04f).sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.03f * size).sp), MaterialTheme.colorScheme.onSurface)
             Text(date, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            state.weather?.let { w ->
+            // Left out whole on a low card, rather than cut.
+            state.weather?.takeIf { this@BoxWithConstraints.maxHeight >= 118.dp }?.let { w ->
                 Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(weatherIcon(w), null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.width(6.dp))
