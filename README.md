@@ -10,7 +10,7 @@
 [![Based on AARE](https://img.shields.io/badge/based%20on-AARE-FF5D8F?style=flat-square&labelColor=141A2E)](https://github.com/prototux/AARE)
 [![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--or--later-8FB4FF?style=flat-square&labelColor=141A2E)](LICENSE)
 
-**[Aurora](#aurora)** · **[Set up](#set-up)** · **[What's different](#whats-different-from-aare)** · **[Cars](#cars)** · **[Build](#build)**
+**[Download](../../releases/latest)** · **[Aurora](#aurora)** · **[Set up](#set-up)** · **[What's different](#whats-different-from-aare)** · **[Cars](#cars)** · **[Build](#build)**
 
 </div>
 
@@ -42,14 +42,10 @@ The text stays readable over any cover: every hue is held to WCAG AA contrast, a
 you drive, the backdrop slows down and the lyrics are off. How it is drawn: [docs/aurora.md](docs/aurora.md).
 Prefer another look? AARE's styles are all still there, under *Car screen > Style*.
 
-> [!NOTE]
-> Aurora and lyrics are new in **0.5**. If the [latest release](../../releases/latest) is still 0.4,
-> [build 0.5 from source](#build) to get them.
-
 ## Set up
 
 1. Install and start [Shizuku](https://shizuku.rikka.app/) (or a fork of it).
-2. Install and open DashDeck. Shizuku asks whether to allow it: choose **Always allow**. Missed it?
+2. Install DashDeck from the [latest release](../../releases/latest) and open it. Shizuku asks whether to allow it: choose **Always allow**. Missed it?
    Tap **Allow DashDeck in Shizuku** on the home screen.
 3. Tap **Set up everything**. Through Shizuku it allows permissions, notification access, Xiaomi's
    background switches and battery limit, location all the time, Do Not Disturb, touch from the car
