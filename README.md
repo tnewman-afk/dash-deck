@@ -1,24 +1,39 @@
 <div align="center">
 
-<img src="docs/screenshots/banner.svg" width="100%" alt="DashDeck: Android Auto for the phones Google's app won't run on.">
+<img src="docs/screenshots/banner.svg" width="100%" alt="DashDeck: Android Auto, built for China ROMs. Works on every other Android phone too.">
 
 <br>
 
 [![Release](https://img.shields.io/github/v/release/tnewman-afk/dash-deck?style=flat-square&labelColor=141A2E&color=FF9F43&label=release)](../../releases/latest)
+![Built for China ROMs](https://img.shields.io/badge/built%20for-China%20ROMs-FF5D8F?style=flat-square&labelColor=141A2E)
 ![Android 7+](https://img.shields.io/badge/Android-7%2B-2BE0B5?style=flat-square&labelColor=141A2E)
 ![No root](https://img.shields.io/badge/root-not%20needed-7A5CFF?style=flat-square&labelColor=141A2E)
-[![Based on AARE](https://img.shields.io/badge/based%20on-AARE-FF5D8F?style=flat-square&labelColor=141A2E)](https://github.com/prototux/AARE)
+[![Based on AARE](https://img.shields.io/badge/based%20on-AARE-FF9F43?style=flat-square&labelColor=141A2E)](https://github.com/prototux/AARE)
 [![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--or--later-8FB4FF?style=flat-square&labelColor=141A2E)](LICENSE)
 
 **[Download](../../releases/latest)** · **[Aurora](#aurora)** · **[Set up](#set-up)** · **[What's different](#whats-different-from-aare)** · **[Cars](#cars)** · **[Build](#build)**
 
 </div>
 
-Some phones can't run Google's Android Auto at all, Xiaomi's China ROMs first of all. DashDeck speaks
-the phone's side of the Android Auto protocol itself, so it needs no system app, no root and no
-unlocked bootloader. [Shizuku](https://shizuku.rikka.app/) gives it the few extra rights it uses.
+**Android Auto, built for China ROMs.** Google's app has to be part of the phone's system, and China
+ROMs usually ship without it, so installing it yourself isn't enough. DashDeck doesn't need it. It
+speaks the phone's side of the Android Auto protocol itself: plug in or connect wirelessly, and your
+maps, music and messages are on the car's screen.
 
-It is a modified version of **[AARE](https://github.com/prototux/AARE)** by prototux and contributors,
+- **No root, no unlocked bootloader and no Google Play services.** [Shizuku](https://shizuku.rikka.app/)
+  gives it the few extra rights it uses.
+- **Made for how China ROMs behave.** They like to stop apps in the background and block them from
+  starting each other. DashDeck [works around that](#whats-different-from-aare).
+- **Chinese map apps count as navigation.** Amap, Baidu Maps and Tencent Maps stay up on the car screen
+  while you drive.
+
+**Not on a China ROM? It works on every other phone too,** from Android 7 up. The China ROM fixes
+only switch on where they're needed.
+
+> **中文：** 为国行 ROM 打造的 Android Auto。无需 Root，无需解锁 Bootloader，无需谷歌服务，配合 Shizuku 使用。
+> 其他 Android 7 及以上的手机同样可用。
+
+DashDeck is a modified version of **[AARE](https://github.com/prototux/AARE)** by prototux and contributors,
 who did the hard part.
 
 ## Aurora
@@ -67,7 +82,7 @@ Remove or disable AARE and Google's Android Auto: only one app can answer a car.
 AARE's apps, styles and car support, plus:
 
 <details open>
-<summary><b>On Xiaomi phones</b></summary>
+<summary><b>On China ROMs</b></summary>
 
 - **HyperOS and MIUI:** Xiaomi's own background switches are detected, listed in the setup, and
   turned on through Shizuku. With them off, the app isn't started by the car and its USB and trust
