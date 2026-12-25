@@ -1,23 +1,50 @@
-# DashDeck
+<div align="center">
 
-Android Auto for phones Google's app won't run on: Xiaomi China ROMs first of all. DashDeck speaks
-the phone side of the Android Auto protocol itself, so it needs no system app, no root and no
-unlocked bootloader. Shizuku gives it the few extra rights it uses.
+<img src="docs/screenshots/banner.svg" width="100%" alt="DashDeck: Android Auto for the phones Google's app won't run on.">
 
-It is a modified version of [AARE](https://github.com/prototux/AARE) by prototux and contributors,
-who did the hard part. See [What's different](#whats-different-from-aare).
+<br>
+
+[![Release](https://img.shields.io/github/v/release/tnewman-afk/dash-deck?style=flat-square&labelColor=141A2E&color=FF9F43&label=release)](../../releases/latest)
+![Android 7+](https://img.shields.io/badge/Android-7%2B-2BE0B5?style=flat-square&labelColor=141A2E)
+![No root](https://img.shields.io/badge/root-not%20needed-7A5CFF?style=flat-square&labelColor=141A2E)
+[![Based on AARE](https://img.shields.io/badge/based%20on-AARE-FF5D8F?style=flat-square&labelColor=141A2E)](https://github.com/prototux/AARE)
+[![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0--or--later-8FB4FF?style=flat-square&labelColor=141A2E)](LICENSE)
+
+**[Aurora](#aurora)** · **[Set up](#set-up)** · **[What's different](#whats-different-from-aare)** · **[Cars](#cars)** · **[Build](#build)**
+
+</div>
+
+Some phones can't run Google's Android Auto at all, Xiaomi's China ROMs first of all. DashDeck speaks
+the phone's side of the Android Auto protocol itself, so it needs no system app, no root and no
+unlocked bootloader. [Shizuku](https://shizuku.rikka.app/) gives it the few extra rights it uses.
+
+It is a modified version of **[AARE](https://github.com/prototux/AARE)** by prototux and contributors,
+who did the hard part.
 
 ## Aurora
 
-DashDeck's own car screen since 0.5: real glass over a living backdrop that takes its colours from the
-album art. It is what a new install starts with; any other look is under *Car screen > Style*.
+DashDeck's own car screen: real glass over a living backdrop that takes its colours from the album art.
+
+<p align="center"><img src="docs/screenshots/aurora/wide.png" width="100%" alt="Aurora on a wide car screen: the map, the music, the time and the next appointment"></p>
 
 | | |
 |---|---|
 | ![Home](docs/screenshots/aurora/home.png) | ![Now playing](docs/screenshots/aurora/player.png) |
-| ![Cruise view](docs/screenshots/aurora/cruise.png) | ![Control deck](docs/screenshots/aurora/deck.png) |
+| **Home.** The road ahead, the music, and your next appointment one tap away | **Now playing.** Lit by the cover. While parked, lyrics follow the song |
+| ![Directions](docs/screenshots/aurora/directions.png) | ![Cruise view](docs/screenshots/aurora/cruise.png) |
+| **Directions.** The next turn comes to the front by itself | **Cruise.** Swipe left for speed, heading, height and the drive so far |
+| ![Control deck](docs/screenshots/aurora/deck.png) | ![By day](docs/screenshots/aurora/day.png) |
+| **Control deck.** Tap the time for moods, passenger mode and screen off | **By day.** Follows the car between day and night |
 
-These show made-up apps, music and covers at 800 x 480. What it does and how: [docs/aurora.md](docs/aurora.md).
+<p align="center"><sub>Made-up apps, music and covers. All but the first at 800 x 480.</sub></p>
+
+The text stays readable over any cover: every hue is held to WCAG AA contrast, and a test checks it. While
+you drive, the backdrop slows down and the lyrics are off. How it is drawn: [docs/aurora.md](docs/aurora.md).
+Prefer another look? AARE's styles are all still there, under *Car screen > Style*.
+
+> [!NOTE]
+> Aurora and lyrics are new in **0.5**. If the [latest release](../../releases/latest) is still 0.4,
+> [build 0.5 from source](#build) to get them.
 
 ## Set up
 
@@ -41,18 +68,46 @@ Remove or disable AARE and Google's Android Auto: only one app can answer a car.
 
 ## What's different from AARE
 
+AARE's apps, styles and car support, plus:
+
+<details open>
+<summary><b>On Xiaomi phones</b></summary>
+
 - **HyperOS and MIUI:** Xiaomi's own background switches are detected, listed in the setup, and
   turned on through Shizuku. With them off, the app isn't started by the car and its USB and trust
   screens never appear, with no error anywhere.
 - **Apps HyperOS kept from starting:** nearly every media and car app "did not accept the connection",
   because HyperOS lets no app start another without *Autostart*. DashDeck wakes the one app you open,
   when you open it, through Shizuku. No app's Autostart is changed, and nothing starts by itself.
+- **Not ended by a swipe:** HyperOS ends an app swiped out of the recent ones. DashDeck isn't listed there
+  while a car is connected. *Clear all* still ends it.
+
+</details>
+
+<details>
+<summary><b>Apps on the car screen</b></summary>
+
 - **Apps that only accept Google's Android Auto** (Spotify, YouTube, Telegram...) can be opened
   themselves on the car screen while parked; driving, their sound goes on with DashDeck's controls.
+- **Apps that only accept Google's Android Auto** (YouTube, Spotify, Telegram, Stremio and others) open as the
+  phone apps they are, on the car screen, through Shizuku.
 - **Google Maps and Waze:** set up in one tap, running on a car-sized display of their own. They stay
   up while driving and don't need the phone unlocked.
 - **Waze no longer comes up as "Could not start Waze":** the version that refuses every host but
   Google's gives way to the one that works.
+- **Two fingers on hosted apps:** pinch to zoom the map from the car screen. Only one finger was sent on.
+- **Halo and other assistants with a voice screen** open from the car's voice button: on the car screen, or on
+  the phone, by voice, while driving.
+- **"I'm parked":** some cars say "driving" while they stand. The button on every screen that is off while
+  driving turns on Passenger mode, which stays on until you turn it off in Settings. The gear and the
+  handbrake are believed over the driving signal, where the car sends them. The driver must not use the
+  screen while driving.
+
+</details>
+
+<details>
+<summary><b>Cars that wouldn't connect</b></summary>
+
 - **"USB device not supported":** some cars (a 2020 Nissan Leaf) only ask a phone for Android Auto while
   its USB is on file transfer. When a car ignores the phone, DashDeck turns that on for that one
   connection. It never touches *Default USB configuration*: anything but *No data transfer* there
@@ -60,27 +115,33 @@ Remove or disable AARE and Google's Android Auto: only one app can answer a car.
 - **Cars that speak only once (Nissan):** they start talking within a moment of the link coming up, and
   not again. A link the car stays silent on for 8 seconds, stops halfway on, or was refused on before you
   tapped **Trust** is restarted for you, as if the cable had been replugged.
-- **Apps that only accept Google's Android Auto** (YouTube, Spotify, Telegram, Stremio and others) open as the
-  phone apps they are, on the car screen, through Shizuku.
-- **"I'm parked":** some cars say "driving" while they stand. The button on every screen that is off while
-  driving turns on Passenger mode, which stays on until you turn it off in Settings. The gear and the
-  handbrake are believed over the driving signal, where the car sends them. The driver must not use the
-  screen while driving.
-- **Halo and other assistants with a voice screen** open from the car's voice button: on the car screen, or on
-  the phone, by voice, while driving.
-- **Not ended by a swipe:** HyperOS ends an app swiped out of the recent ones. DashDeck isn't listed there
-  while a car is connected. *Clear all* still ends it.
 - **Cars that ask first (Nissan and others over USB):** a car just plugged in gets a minute to start
   talking instead of 15 seconds, and tapping **Trust** connects at once instead of at the next replug.
 - **Car audio can't be set to a method the phone doesn't have.** *Root* could be picked without root,
   and then nothing played, with a message to set up car audio.
-- **Two fingers on hosted apps:** pinch to zoom the map from the car screen. Only one finger was sent on.
+
+</details>
+
+<details>
+<summary><b>Setup and the rest</b></summary>
+
 - **Shizuku is asked for on the first start**, and again from the home screen, which also says when it
   isn't running. It was a setting three taps deep.
 - **One button sets up everything** Shizuku can, checks with Android that it worked, and guides you
   through the rest.
 - A new look on the phone and in the car (the original is still there, as the *AARE* style).
 - AARE's update check is off, since its releases can't update this app.
+
+</details>
+
+## Cars
+
+| Car | Connection | |
+|---|---|---|
+| 2020 Nissan Leaf | USB | Works since 0.3.3. [How it was made to](docs/nissan-leaf-2020.md), message by message |
+
+AARE keeps a longer [list of tested cars](https://github.com/prototux/AARE/wiki/Tested-head-units), a good
+place to look yours up. Tried it with DashDeck? [Tell us how it went](../../issues/new/choose).
 
 ## Build
 
@@ -100,8 +161,6 @@ To bring in AARE's changes: `git remote add upstream https://github.com/prototux
 `net.prototux.aare`, and most of DashDeck's text is in `strings_dashdeck.xml`, to keep that easy.
 
 ## Documentation
-
-Works in: [2020 Nissan Leaf](docs/nissan-leaf-2020.md), over USB.
 
 AARE's documentation applies: [its README](docs/AARE-README.md), its
 [wiki](https://github.com/prototux/AARE/wiki/Home) (tested cars, car audio, troubleshooting), and
