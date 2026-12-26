@@ -1,3 +1,7 @@
+// Copyright (C) 2026 Thomas Newman (https://javalsta.com)
+// Part of DashDeck: https://github.com/tnewman-afk/dash-deck
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package net.prototux.aare.aap
 
 import aap_protobuf.service.control.message.ServiceDiscoveryResponseOuterClass.ServiceDiscoveryResponse

@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Thomas Newman (https://javalsta.com)
+     Part of DashDeck: https://github.com/tnewman-afk/dash-deck
+     SPDX-License-Identifier: GPL-3.0-or-later -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <!-- The car screen with made-up content, to look at its design (started with adb). -->

@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Thomas Newman (https://javalsta.com)
+     Part of DashDeck: https://github.com/tnewman-afk/dash-deck
+     SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- What DashDeck adds to AARE. A file of its own, so that upstream's strings.xml merges cleanly. -->
 <resources>
     <string name="dashdeck_credit" translatable="false">DashDeck is a modified version of AARE by prototux and its contributors, thanked below. Licensed under GPL-3.0-or-later, like AARE. The Project links below are to the original project: please don\'t report DashDeck\'s bugs there.</string>

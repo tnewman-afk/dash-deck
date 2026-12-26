@@ -182,3 +182,13 @@ the rest of [docs](docs).
 
 GPL-3.0-or-later, like AARE: see [LICENSE](LICENSE). Not affiliated with Google. Android Auto is a
 trademark of Google LLC.
+
+AARE is copyright its contributors. DashDeck's changes to it, made since December 2026, are
+Copyright (C) 2026 Thomas Newman ([javalsta.com](https://javalsta.com)): the files with that notice at the
+top, DashDeck's changes to AARE's own files, and DashDeck's pictures.
+
+**If you use them, credit them.** An additional term under section 7(b) of the GPL-3.0, for those parts
+only: anything you share that contains them, changed or not, must keep their copyright notices, and must
+keep this credit in its legal notices (the About screen, if it has one):
+
+> Based on DashDeck by Thomas Newman (https://javalsta.com), https://github.com/tnewman-afk/dash-deck

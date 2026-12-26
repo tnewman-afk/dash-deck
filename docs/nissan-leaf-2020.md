@@ -1,3 +1,7 @@
+<!-- Copyright (C) 2026 Thomas Newman (https://javalsta.com)
+     Part of DashDeck: https://github.com/tnewman-afk/dash-deck
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+
 # 2020 Nissan Leaf (USB)
 
 **Works since DashDeck 0.3.3.** Phone: Xiaomi 17 Pro Max, HyperOS 4 / Android 17, China ROM.

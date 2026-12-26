@@ -1,3 +1,7 @@
+<!-- Copyright (C) 2026 Thomas Newman (https://javalsta.com)
+     Part of DashDeck: https://github.com/tnewman-afk/dash-deck
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+
 # Aurora
 
 DashDeck's own car screen (`ui/car/aurora`): a layout and a theme, chosen like any other under *Style*.
