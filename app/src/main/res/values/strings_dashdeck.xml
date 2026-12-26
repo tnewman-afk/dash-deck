@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What DashDeck adds to AARE. A file of its own, so that upstream's strings.xml merges cleanly. -->
 <resources>
-    <string name="dashdeck_credit" translatable="false">DashDeck is a modified version of AARE by prototux and its contributors, thanked below. Licensed under GPL-3.0-or-later, like AARE. The links here are to the original project: please don\'t report DashDeck\'s bugs there.</string>
+    <string name="dashdeck_credit" translatable="false">DashDeck is a modified version of AARE by prototux and its contributors, thanked below. Licensed under GPL-3.0-or-later, like AARE. The Project links below are to the original project: please don\'t report DashDeck\'s bugs there.</string>
+    <string name="about_maker_title" translatable="false">Who made it</string>
+    <string name="about_maker_text" translatable="false">DashDeck is made by Javalsta, on top of AARE by prototux and its contributors. Questions and bugs in DashDeck go here:</string>
+    <string name="about_maker_github" translatable="false">GitHub</string>
+    <string name="about_maker_website" translatable="false">Website</string>
+    <string name="about_maker_email" translatable="false">Email</string>
     <string name="shizuku_start_title" translatable="false">Start Shizuku</string>
     <string name="shizuku_start_subtitle" translatable="false">It isn\'t running, as after every restart of the phone. Car sound, Google Maps and Waze need it</string>
     <string name="shizuku_allow_title" translatable="false">Allow DashDeck in Shizuku</string>
