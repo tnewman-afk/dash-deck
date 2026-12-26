@@ -672,6 +672,7 @@ class CarRuntime(
 
     fun stop() {
         stopped = true
+        hostedApps.close()
         running.remove(this)
         phoneAssistant.disconnect()
         HomeHub.stop(this)
@@ -914,6 +915,9 @@ class CarRuntime(
      * app's display once it's up (see StandaloneAppScreen). Main thread.
      */
     val standaloneViews = mutableStateMapOf<String, String>()
+
+    /** The launched navigation apps, which keep running while another screen shows. */
+    internal val hostedApps = net.prototux.aare.launch.HostedApps()
 
     /** Opens the launched phone app [entry] full screen and has it open [uri] there. */
     private fun viewStandalone(entry: CarAppEntry, uri: String) {

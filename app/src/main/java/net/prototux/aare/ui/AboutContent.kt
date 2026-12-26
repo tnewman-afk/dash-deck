@@ -12,6 +12,20 @@ object AboutLinks {
     fun profile(handle: String) = "https://github.com/$handle"
 }
 
+/** Who makes DashDeck, and where to reach them. */
+object AboutMaker {
+    const val GITHUB = "tnewman-afk"
+    const val WEBSITE = "javalsta.com"
+    const val EMAIL = "contact@javalsta.com"
+
+    /** A row's label, what it shows and what a tap opens. */
+    val LINKS = listOf(
+        Triple(R.string.about_maker_github, "@$GITHUB", AboutLinks.profile(GITHUB)),
+        Triple(R.string.about_maker_website, WEBSITE, "https://$WEBSITE"),
+        Triple(R.string.about_maker_email, EMAIL, "mailto:$EMAIL"),
+    )
+}
+
 /** One heading of the About screen's Thanks list, and the GitHub handles under it. */
 data class ThanksGroup(val titleRes: Int, val handles: List<String>)
 

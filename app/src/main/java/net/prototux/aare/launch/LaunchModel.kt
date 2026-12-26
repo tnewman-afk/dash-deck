@@ -40,4 +40,10 @@ internal class LaunchModel {
         send(LaunchEvent.SurfaceShown)
         return current.surface
     }
+
+    /** Surface [number] leaves the screen: no news when another has taken its place already. */
+    @Synchronized
+    fun hide(number: Int) {
+        if (number == current.surface) send(LaunchEvent.SurfaceGone)
+    }
 }

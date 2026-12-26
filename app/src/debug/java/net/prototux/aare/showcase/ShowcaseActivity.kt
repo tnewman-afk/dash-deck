@@ -16,6 +16,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -45,6 +46,7 @@ import net.prototux.aare.audio.PcmTap
 import net.prototux.aare.car.NextEvent
 import net.prototux.aare.car.Weather
 import net.prototux.aare.media.AuroraNowPlaying
+import net.prototux.aare.media.CardLights
 import net.prototux.aare.media.DefaultMediaHub
 import net.prototux.aare.media.MediaApp
 import net.prototux.aare.media.MediaHub
@@ -63,6 +65,7 @@ import net.prototux.aare.ui.car.CarScreen
 import net.prototux.aare.ui.car.CarSettingsScreen
 import net.prototux.aare.ui.car.CarShell
 import net.prototux.aare.ui.car.CarUiState
+import net.prototux.aare.ui.car.LocalMediaCardBackdrop
 import net.prototux.aare.ui.car.NotificationsScreen
 import net.prototux.aare.ui.car.NowPlaying
 import net.prototux.aare.ui.car.aurora.AuroraLook
@@ -160,7 +163,9 @@ class ShowcaseActivity : ComponentActivity() {
     /** A made-up beat, given to the visualizer as if it were going to the car: nothing is heard. */
     private suspend fun drum() {
         val rate = 48_000
-        PcmTap.open(this, PcmTap.Format(rate, 2))
+        // Its own name: the beat of the scene before, ending late, mustn't close this one.
+        val who = Any()
+        PcmTap.open(who, PcmTap.Format(rate, 2))
         try {
             var n = 0L
             val frames = rate / 50
@@ -177,12 +182,13 @@ class ShowcaseActivity : ComponentActivity() {
                 n += frames
                 delay(20)
             }
-        } finally { PcmTap.close(this) }
+        } finally { PcmTap.close(who) }
     }
 
     @Composable
     private fun Screen() {
-        CarTheme(night = ui.night, theme = ui.theme) {
+        val lights = remember<@Composable (Modifier) -> Unit> { { m -> if (!ui.drivingRestricted) CardLights(hub, ui.nowPlaying?.playing == true, m) } }
+        CompositionLocalProvider(LocalMediaCardBackdrop provides lights) { CarTheme(night = ui.night, theme = ui.theme) {
             CarShell(ui, actions, appContent = { app, m ->
                 when (app.kind) {
                     CarAppKind.MEDIA -> Player(app, m)
@@ -191,7 +197,7 @@ class ShowcaseActivity : ComponentActivity() {
                     else -> StreetMap(ui.night, m)
                 }
             }, navMap = { _, m -> StreetMap(ui.night, m) })
-        }
+        } }
     }
 
     @Composable

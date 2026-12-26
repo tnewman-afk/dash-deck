@@ -34,7 +34,8 @@ data class LaunchState(
             // than a restart, which would end a video, or the sound of an "audio only" app. (Today
             // the screen's caller has "audio only" off again by the time the surface is back, so
             // such an app is restarted all the same: see the test.)
-            if (started && (event.resumeAfterDrive || event.audioOnly)) effects(LaunchEffect.Resize)
+            if (started && event.kept) effects(LaunchEffect.Resume(event.surface))
+            else if (started && (event.resumeAfterDrive || event.audioOnly)) effects(LaunchEffect.Resize)
             else retried(event.surface)
         LaunchEvent.SurfaceResized -> effects(LaunchEffect.Resize)
         LaunchEvent.SurfaceDestroyed -> effects()
@@ -84,7 +85,11 @@ data class LaunchState(
 /** What happened to a launched app's screen. Main thread, but for the three a worker sends. */
 sealed interface LaunchEvent {
     /** Surface number [surface] has its picture to draw into, with the caller's wishes as they are now. */
-    data class SurfaceAvailable(val surface: Int, val resumeAfterDrive: Boolean = false, val audioOnly: Boolean = false) : LaunchEvent
+    data class SurfaceAvailable(
+        val surface: Int, val resumeAfterDrive: Boolean = false, val audioOnly: Boolean = false,
+        /** The app outlives its screens ([HostedApps]), and may have closed itself or gone to the phone's screen meanwhile. */
+        val kept: Boolean = false,
+    ) : LaunchEvent
     data object SurfaceResized : LaunchEvent
     data object SurfaceDestroyed : LaunchEvent
     /** The worker of [LaunchEffect.SpawnWorker] runs (worker thread). */
@@ -119,6 +124,8 @@ sealed interface LaunchEffect {
     data class Start(val surface: Int) : LaunchEffect
     /** Hand the surface to the display the app is on. */
     data object Resize : LaunchEffect
+    /** [Resize] where the app is still on its display, else [Start]: the worker looks. */
+    data class Resume(val surface: Int) : LaunchEffect
     /** Open the place in the app, and send [LaunchEvent.ViewResult]. */
     data class View(val uri: String) : LaunchEffect
     /** Tell the driver the place was not opened. */

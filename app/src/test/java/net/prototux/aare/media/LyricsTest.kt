@@ -59,6 +59,42 @@ class LyricsTest {
         assertFalse(LyricsSource.sameSong(song("Starboy Remix", "The Weeknd"), "Starboy", "The Weeknd"))
     }
 
+    private fun upload(title: String, by: String, app: String = "com.soundcloud.android") = PlaybackInfo(app, title, by, "", null, true, 0, 200_000, 0)
+
+    @Test
+    fun readsTheArtistOutOfASoundCloudTitle() {
+        fun first(title: String, by: String = "some uploader") = songsOf(upload(title, by)).first().let { it.artist to it.title }
+        assertEquals("Juice WRLD" to "Lucid Dreams", first("Juice WRLD - Lucid Dreams (prod. Nick Mira) [FREE DL]"))
+        assertEquals("Lil Peep" to "Star Shopping", first("Lil Peep | Star Shopping"))
+        assertEquals("A" to "Song", first("🔥 PREMIERE: A x B — Song ft. C 🔥"))
+        assertEquals("Jay-Z" to "99 Problems", first("Jay-Z - 99 Problems (Official Audio)"))
+        assertEquals("XXXTENTACION" to "Look At Me!", first("Look At Me! (prod. Rojas & Jimmy Duval)", by = "XXXTENTACION"))
+        assertEquals("Freedom", uploadTitle("Freedom"))
+        assertEquals("Music Sounds Better", uploadTitle("Music Sounds Better"))
+    }
+
+    /** A player that knows the artist is believed first. */
+    @Test
+    fun anOrdinaryPlayersNamesComeFirst() =
+        assertEquals(SongName("Song - Part Two", "Band"), songsOf(upload("Song - Part Two", "Band", "com.spotify.music")).first())
+
+    @Test
+    fun anotherCutIsAskedForItsWordsLast() {
+        val songs = songsOf(upload("Artist - Song (Sped Up)", "uploader"))
+        assertEquals("Song (Sped Up)", songs.first().title)
+        assertEquals(SongName("Song", "Artist", guessed = true, otherCut = true), songs.last())
+        assertTrue(songsOf(upload("Artist - Song", "uploader")).none { it.otherCut })
+    }
+
+    @Test
+    fun aTitleAloneWillDoOnlyWhenItIsOneSong() {
+        fun song(artist: String, seconds: Int, title: String = "Star Shopping") = JSONObject().put("trackName", title).put("artistName", artist).put("duration", seconds)
+        assertEquals(1, LyricsSource.onlySong(listOf(song("Lil Peep", 142), song("Else", 200)), "Star Shopping", 142).size)
+        assertEquals(0, LyricsSource.onlySong(listOf(song("Lil Peep", 142), song("Else", 143)), "Star Shopping", 142).size)
+        assertEquals(0, LyricsSource.onlySong(listOf(song("Lil Peep", 142, "Intro")), "Intro", 142).size)
+        assertEquals(0, LyricsSource.onlySong(listOf(song("Lil Peep", 142)), "Star Shopping", 0).size)
+    }
+
     @Test
     fun showsLongRestsAndTheIntroOnly() {
         val lines = listOf(LyricLine(8_000, "a"), LyricLine(10_000, ""), LyricLine(11_000, "b"), LyricLine(13_000, ""), LyricLine(14_000, ""), LyricLine(30_000, "c"), LyricLine(33_000, ""))

@@ -129,7 +129,7 @@ internal fun LyricsStage(
         CoverLight(info.art, aurora)
         // With no words to show, the sound has the stage.
         val rise by animateDpAsState(area * (if (worded) 0.30f else 0.58f), tween(700), label = "rise")
-        Bars(frames, aurora, Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(rise))
+        CoverBars(frames, aurora, Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(rise))
         if (maxHeight > maxWidth) Column(Modifier.fillMaxSize().padding(24.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(132.dp)) { Cover(hub, source, state, info, driving = false, size = 132.dp, fullScreen = false) }
@@ -420,17 +420,21 @@ internal fun washed(px: IntArray, n: Int) {
 
 private const val BLUR = 4
 
-/** The sound as a row of lights along the bottom, low notes in the middle, in the cover's colours. */
+/**
+ * The sound as a row of lights along the bottom, low notes in the middle, in the cover's colours.
+ * [pale]: how far towards white, for standing on the cover itself rather than on its dark wash.
+ * [bend]: how much quiet sound is held down; lower lifts it, for a small place.
+ */
 @Composable
-private fun Bars(frames: SpectrumFrames, aurora: AuroraAmbient, modifier: Modifier) {
+internal fun CoverBars(frames: SpectrumFrames, aurora: AuroraAmbient, modifier: Modifier, pale: Float = 0f, opacity: Float = 1f, bend: Float = 1.7f) {
     val shown by animateFloatAsState(if (frames.hasSound) 1f else 0f, tween(700), label = "bars")
     if (shown <= 0.01f) return
     // Fuller than the cover itself where it has any colour: thin lights look paler than they are.
-    val colors = remember(aurora.palette) {
+    val colors = remember(aurora.palette, pale) {
         val p = aurora.palette
-        List(3) { i -> hsv(p.hues[i % p.hues.size], if (p.saturation < 0.18f) p.saturation else (p.saturation * 1.15f).coerceIn(0.50f, 0.85f), 1f) }
+        List(3) { i -> hsv(p.hues[i % p.hues.size], if (p.saturation < 0.18f) p.saturation else (p.saturation * 1.15f).coerceIn(0.50f, 0.85f), 1f).let { androidx.compose.ui.graphics.lerp(it, Color.White, pale) } }
     }
-    Canvas(modifier.graphicsLayer { alpha = shown }) {
+    Canvas(modifier.graphicsLayer { alpha = shown * opacity }) {
         @Suppress("UNUSED_EXPRESSION") frames.tick
         val bars = frames.bars[0]
         val n = bars.size
@@ -440,11 +444,11 @@ private fun Bars(frames: SpectrumFrames, aurora: AuroraAmbient, modifier: Modifi
         for (s in 0 until slots) {
             val band = abs(s - (n - 1))
             val v = ((bars[band] - Spectrum.FLOOR_DB) / -Spectrum.FLOOR_DB).coerceIn(0f, 1f)
-            val h = max(w, v.pow(1.7f) * size.height * 0.94f)
+            val h = max(w, v.pow(bend) * size.height * 0.94f)
             val f = band / (n - 1f)
             val c = if (f < 0.5f) androidx.compose.ui.graphics.lerp(colors[0], colors[1], f * 2) else androidx.compose.ui.graphics.lerp(colors[1], colors[2], f * 2 - 1)
             val top = size.height - h
-            drawRoundRect(Brush.verticalGradient(listOf(c.copy(alpha = 0.95f), c.copy(alpha = 0.22f)), startY = top, endY = size.height),
+            drawRoundRect(Brush.verticalGradient(listOf(c.copy(alpha = 0.95f), c.copy(alpha = 0.22f + 0.5f * pale)), startY = top, endY = size.height),
                 Offset(s * pitch + (pitch - w) / 2, top), Size(w, h + w), CornerRadius(w / 2))
         }
     }

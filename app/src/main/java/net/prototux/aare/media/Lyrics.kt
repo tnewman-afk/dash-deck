@@ -49,7 +49,7 @@ internal object LyricsSource {
         val found = withContext(Dispatchers.IO) {
             var answer: Lyrics = Lyrics.Failed
             for (attempt in 1..TRIES) {
-                try { answer = ask(cleanTitle(info.title), firstArtist(info.artist), info.durationMs / 1_000); break } catch (e: CancellationException) { throw e } catch (e: Exception) {
+                try { answer = find(info); break } catch (e: CancellationException) { throw e } catch (e: Exception) {
                     Log.i(TAG, "lyrics: ${e.javaClass.simpleName}")
                     if (attempt < TRIES) delay(1_500)
                 }
@@ -60,10 +60,32 @@ internal object LyricsSource {
         return found
     }
 
-    /** By title and artist first; asked more loosely when that knows no timed words. */
-    private fun ask(title: String, artist: String, seconds: Long): Lyrics {
+    /**
+     * Asks for each song [info] may be ([songsOf]), until one has timed words; else the first plain
+     * ones. Last, for an upload under a name the library doesn't know, by its title and length alone.
+     */
+    private fun find(info: PlaybackInfo): Lyrics {
+        val seconds = info.durationMs / 1_000
+        val songs = songsOf(info)
+        var best: Lyrics = Lyrics.NoneFound
+        for (song in songs) {
+            val found = ask(song.title, song.artist, seconds, song.guessed)
+            if (found is Lyrics.Synced && !song.otherCut) return found
+            if (best is Lyrics.Plain) continue
+            // Another cut of the song (sped up, a remix) has its words, at other times.
+            if (found is Lyrics.Synced) best = Lyrics.Plain(found.lines.map { it.text }.filter(String::isNotEmpty))
+            else if (found is Lyrics.Plain || found == Lyrics.Instrumental && !song.otherCut) best = found
+        }
+        if (best == Lyrics.NoneFound && info.packageName in UPLOAD_APPS) songs.firstOrNull { !it.otherCut }?.let { song ->
+            return pick(onlySong(search("track_name" to song.title), song.title, seconds), seconds)
+        }
+        return best
+    }
+
+    /** By title and artist first; asked more loosely when that knows no timed words. [guessed]: only the same song will do in both. */
+    private fun ask(title: String, artist: String, seconds: Long, guessed: Boolean): Lyrics {
         if (title.isBlank() || artist.isBlank()) return Lyrics.NoneFound
-        val exact = search("track_name" to title, "artist_name" to artist)
+        val exact = search("track_name" to title, "artist_name" to artist).filter { !guessed || sameSong(it, title, artist) }
         (pick(exact, seconds) as? Lyrics.Synced)?.let { return it }
         val loose = search("q" to "$title $artist").filter { sameSong(it, title, artist) }
         return pick(exact + loose, seconds)
@@ -103,15 +125,78 @@ internal object LyricsSource {
 
     private fun JSONObject.words(key: String): String = if (isNull(key)) "" else optString(key, "")
 
+    private fun plain(s: String) = s.lowercase().filter(Char::isLetterOrDigit)
+
     /** The loose search finds words anywhere in a song's data: only the same title by the same artist will do. */
     internal fun sameSong(r: JSONObject, title: String, artist: String): Boolean {
-        fun plain(s: String) = s.lowercase().filter(Char::isLetterOrDigit)
         val t = plain(cleanTitle(r.words("trackName")))
         return t.isNotEmpty() && t == plain(title) && plain(artist).let { it.isNotEmpty() && it in plain(r.words("artistName")) }
     }
 
+    /**
+     * The recordings in [results] called [title] and as long as this one, when they are all by the
+     * same artist: with two to choose from, nothing says which was uploaded.
+     */
+    internal fun onlySong(results: List<JSONObject>, title: String, seconds: Long): List<JSONObject> {
+        if (seconds <= 0 || plain(title).length < MIN_TITLE) return emptyList()
+        val same = results.filter { plain(cleanTitle(it.words("trackName"))) == plain(title) && off(it, seconds) <= SAME_LENGTH_S }
+        return if (same.distinctBy { plain(firstArtist(it.words("artistName"))) }.size == 1) same else emptyList()
+    }
+
     private const val MAX_OFF_S = 4.0
+    private const val SAME_LENGTH_S = 2.0
+    /** Shorter titles ("Intro", "Home") are too many songs'. */
+    private const val MIN_TITLE = 7
 }
+
+/** Players of what people upload: the "artist" is whoever uploaded it, and the title often names the real one. */
+private val UPLOAD_APPS = setOf("com.soundcloud.android", "com.google.android.youtube")
+
+/**
+ * A song to ask for. [guessed]: read out of an upload's title, so only an answer that is the same
+ * song counts. [otherCut]: the upload is another cut of it, whose words are the same but not their times.
+ */
+internal data class SongName(val title: String, val artist: String, val guessed: Boolean = false, val otherCut: Boolean = false)
+
+/**
+ * The songs [info] may be, likeliest first. SoundCloud calls a song "Artist - Title (prod. Someone)
+ * [FREE DL]" by its uploader; the other way round, "Title - Artist", is as good as unheard of but cheap to ask.
+ */
+internal fun songsOf(info: PlaybackInfo): List<SongName> {
+    val asGiven = SongName(cleanTitle(info.title), firstArtist(info.artist))
+    val title = uploadTitle(info.title)
+    val parts = title.split(DASH, limit = 2).map(String::trim).filter(String::isNotEmpty)
+    val guessed = buildList {
+        if (parts.size == 2) {
+            add(SongName(parts[1], uploadArtist(parts[0]), guessed = true))
+            add(SongName(parts[0], uploadArtist(parts[1]), guessed = true))
+        } else add(SongName(title, uploadArtist(info.artist), guessed = true))
+    }
+    val songs = if (info.packageName in UPLOAD_APPS) guessed + asGiven else listOf(asGiven) + guessed
+    val otherCuts = guessed.take(1).mapNotNull { s -> OTHER_CUT.replace(s.title, "").trim().takeIf { it.isNotEmpty() && it != s.title }?.let { s.copy(title = it, otherCut = true) } }
+    return (songs + otherCuts).filter { it.title.isNotBlank() && it.artist.isNotBlank() }.distinctBy { Triple(it.title.lowercase(), it.artist.lowercase(), it.otherCut) }
+}
+
+/** The dash between an artist and a title: with spaces, as "Jay-Z" has one of his own. */
+private val DASH = Regex("""\s+[-–—|]\s+|\s*[–—]\s*""")
+
+/** What uploaders add in brackets, or after the title, that isn't part of it. */
+private val UPLOAD_NOTE = Regex("""\s*[(\[{][^)\]}]*\b(?:prod|produced|free|dl|download|out now|premiere|official|lyrics?|audio|video|visuali[sz]er|music|explicit|clean|hq|hd|snippet|leak(?:ed)?|unreleased|exclusive|repost|full song|cdq)\b[^)\]}]*[)\]}]""", RegexOption.IGNORE_CASE)
+private val UPLOAD_TAIL = Regex("""\s+(?:\(?prod(?:\.|uced)?(?:\s+by)?|feat\.?|ft\.?|free (?:dl|download)|out now)(?:\s.*)?$""", RegexOption.IGNORE_CASE)
+private val UPLOAD_HEAD = Regex("""^\s*(?:premiere|exclusive|free (?:dl|download)|new)\s*[:|]\s*""", RegexOption.IGNORE_CASE)
+/** Emoji and other decoration. */
+private val DECORATION = Regex("""[\p{So}\p{Cs}\p{Sk}\x{FE0F}\x{200D}*~]+""")
+private val OTHER_CUT = Regex("""\s*[(\[][^)\]]*\b(?:remix|edit|flip|bootleg|sped up|speed up|slowed|reverb|nightcore|cover|live|acoustic|mashup|vip|version|mix)\b[^)\]]*[)\]]|\s+(?:sped up|slowed(?:\s*(?:\+|and|&|n)\s*reverb)?|nightcore)\s*$""", RegexOption.IGNORE_CASE)
+
+/** [title] as its uploader would have written it with nothing to add. */
+internal fun uploadTitle(title: String): String {
+    var t = title.replace(DECORATION, " ").replace(UPLOAD_HEAD, "").replace(UPLOAD_NOTE, "")
+    t = cleanTitle(t).replace(UPLOAD_TAIL, "")
+    return t.trim().trim('"', '“', '”', '\'').replace(Regex("\\s{2,}"), " ").trim()
+}
+
+/** The first of an upload's artists, who are also written "A x B". */
+private fun uploadArtist(artist: String): String = firstArtist(artist.replace(DECORATION, " ").trim()).split(Regex("""\s+[xX×]\s+""")).first().trim()
 
 /** A rest worth showing: long enough to count down to the next line. */
 private const val REST_MS = 3_500L

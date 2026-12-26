@@ -2584,6 +2584,12 @@ private fun AboutScreen() {
         Text(stringResource(R.string.dashdeck_credit), style = MaterialTheme.typography.bodyMedium)
     }
     Spacer(Modifier.height(16.dp))
+    Section(stringResource(R.string.about_maker_title)) {
+        Text(stringResource(R.string.about_maker_text), style = MaterialTheme.typography.bodyMedium)
+        Spacer(Modifier.height(6.dp))
+        AboutMaker.LINKS.forEach { (label, shown, link) -> LinkRow(stringResource(label), shown, link) }
+    }
+    Spacer(Modifier.height(16.dp))
     Section(stringResource(R.string.about_section_links_title)) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Pill(stringResource(R.string.about_link_repository), Icons.Rounded.Code) {
@@ -2621,16 +2627,21 @@ private fun AboutScreen() {
 
 /** One open-source component's name and licence; tapping it opens its project or licence page. */
 @Composable
-private fun OssComponentRow(component: OssComponent) {
+private fun OssComponentRow(component: OssComponent) = LinkRow(component.name, component.licence, component.url)
+
+/** A name with a short text beside it; tapping it opens [link], a page or (mailto:) a new email. */
+@Composable
+private fun LinkRow(name: String, text: String, link: String) {
     val ctx = LocalContext.current
+    val uri = Uri.parse(link)
     Row(
-        Modifier.fillMaxWidth().clickable { ctx.startSafely(Intent(Intent.ACTION_VIEW, Uri.parse(component.url))) }
+        Modifier.fillMaxWidth().clickable { ctx.startSafely(Intent(if (uri.scheme == "mailto") Intent.ACTION_SENDTO else Intent.ACTION_VIEW, uri)) }
             .padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(component.name, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        Text(name, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
         Text(
-            component.licence,
+            text,
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)

@@ -38,6 +38,12 @@ class AboutContentTest {
         assertEquals("https://github.com/dustfeather", AboutLinks.profile("dustfeather"))
     }
 
+    @Test
+    fun theMakersLinksOpenWhatTheyShow() = assertEquals(
+        listOf("https://github.com/tnewman-afk", "https://javalsta.com", "mailto:contact@javalsta.com"),
+        AboutMaker.LINKS.map { it.third },
+    )
+
     /** A blank name, licence or a non-https URL would show broken credit or dead-end a tap. */
     @Test
     fun everyOssComponentHasANameALicenceAndAnHttpsUrl() {

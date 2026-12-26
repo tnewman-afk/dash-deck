@@ -104,6 +104,7 @@ AARE's apps, styles and car support, plus:
   phone apps they are, on the car screen, through Shizuku.
 - **Google Maps and Waze:** set up in one tap, running on a car-sized display of their own. They stay
   up while driving and don't need the phone unlocked.
+- **Your route stays:** going home or to another app and back leaves Waze or Google Maps running as it was.
 - **Waze no longer comes up as "Could not start Waze":** the version that refuses every host but
   Google's gives way to the one that works.
 - **Two fingers on hosted apps:** pinch to zoom the map from the car screen. Only one finger was sent on.

@@ -73,6 +73,12 @@ interface ILaunchHost {
     /** Whether an app still has a window on the display: false once the one opened there closed itself. */
     boolean showsApp() = 23;
 
+    /**
+     * The app's screen closed, but the app stays: its display keeps running with nothing to draw
+     * into, and the phone may sleep again. [resize] gives it a surface back.
+     */
+    void park() = 24;
+
     /** Turns the phone's location on or off, as the shell may. False if it can't. */
     boolean setLocationEnabled(boolean on) = 15;
 

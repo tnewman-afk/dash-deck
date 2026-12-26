@@ -72,6 +72,9 @@ class LaunchSessionTest {
         override fun startAssistant(surface: Surface, width: Int, height: Int, dpi: Int, pkg: String): Int = start(surface, width, height, dpi, pkg, false)
         override fun keyboardInCar(inCar: Boolean) = note("keyboardInCar $inCar")
         override fun resize(surface: Surface, width: Int, height: Int, dpi: Int) = note("resize ${width}x$height")
+        var showsApp = true
+        override fun park() = note("park")
+        override fun showsApp() = showsApp
         override fun touch(downTime: Long, eventTime: Long, action: Int, x: Float, y: Float, pointerId: Int) = note("touch $action@$eventTime")
         override fun pinch(downTime: Long, eventTime: Long, action: Int, xy: FloatArray) = note("pinch $action@$eventTime")
         override fun key(eventTime: Long, action: Int, keyCode: Int) = note("key $action")
@@ -118,9 +121,9 @@ class LaunchSessionTest {
         fun picture(width: Int = 800, height: Int = 480) = Picture(Surface(SurfaceTexture(0)), width, height)
 
         /** A surface comes on screen with its picture. */
-        fun show(picture: Picture = picture(), resumeAfterDrive: Boolean = false) {
+        fun show(picture: Picture = picture(), resumeAfterDrive: Boolean = false, kept: Boolean = false) {
             session.surfaceAvailable(
-                LaunchEvent.SurfaceAvailable(model.show(), resumeAfterDrive), picture, DPI,
+                LaunchEvent.SurfaceAvailable(model.show(), resumeAfterDrive, kept = kept), picture, DPI,
                 start = { helper, p -> helper.keyboardInCar(true); helper.start(p.surface, p.width, p.height, DPI, "org.example", false) },
                 onStarted = { started += it },
             )
@@ -176,6 +179,76 @@ class LaunchSessionTest {
         assertEquals(listOf("a connect null"), calls)
         assertEquals(listOf(false), a.started)
         assertEquals(LaunchFailure.NO_HELPER, a.model.failure)
+    }
+
+    /** Home and back again: Waze keeps its display, and so its route. */
+    @Test
+    fun aNavigationAppIsParkedAndComesBackWithoutAStart() {
+        val a = Screen("a")
+        val hosted = HostedApps()
+        val app = hosted.acquire(KEY) { HostedApps.App(a.model, a.session) }
+        val first = a.picture()
+        a.show(first, kept = true)
+        calls.clear()
+        a.model.send(LaunchEvent.SurfaceGone)
+        hosted.release(KEY, app)
+        assertEquals(listOf("a park"), calls)
+        assertEquals(listOf(first.surface), a.released)
+
+        assertSame(app, hosted.acquire(KEY) { error("kept") })
+        a.show(kept = true)
+        assertEquals(listOf("a park", "a resize 800x480"), calls)
+        assertEquals(LaunchPhase.STARTED, a.model.phase)
+
+        hosted.close()
+        assertEquals(listOf("a stop", "a unbind"), calls.takeLast(2))
+    }
+
+    /** It was opened on the phone meanwhile, or closed itself: its display is empty. */
+    @Test
+    fun aParkedAppThatLeftItsDisplayIsStartedAgain() {
+        val a = Screen("a")
+        a.show(kept = true)
+        a.model.send(LaunchEvent.SurfaceGone)
+        a.session.park()
+        a.helper.showsApp = false
+        calls.clear()
+        a.show(kept = true)
+        assertEquals(listOf("a keyboardInCar true", "a start 800x480"), calls)
+        assertEquals(listOf(true, true), a.started)
+    }
+
+    /** The next screen is composed before the last one goes. */
+    @Test
+    fun aScreenThatReplacesAnotherKeepsTheAppRunning() {
+        val a = Screen("a")
+        val hosted = HostedApps()
+        val app = hosted.acquire(KEY) { HostedApps.App(a.model, a.session) }
+        val number = a.model.show()
+        a.show(kept = true)
+        calls.clear()
+        hosted.acquire(KEY) { error("kept") }
+        a.model.hide(number)
+        hosted.release(KEY, app)
+        a.show(kept = true)
+        assertEquals(listOf("a resize 800x480"), calls)
+        assertTrue(a.session.connected)
+    }
+
+    @Test
+    fun aNavigationAppThatNeverStartedOrWhoseHelperDiedIsNotKept() {
+        val hosted = HostedApps()
+        val a = Screen("a")
+        val app = hosted.acquire(KEY) { HostedApps.App(a.model, a.session) }
+        hosted.release(KEY, app)
+        val b = Screen("b")
+        val next = hosted.acquire(KEY) { HostedApps.App(b.model, b.session) }
+        assertSame(b.session, next.session)
+        b.show(kept = true)
+        hosted.release(KEY, next)
+        hosted.died(KEY, next)
+        val c = Screen("c")
+        assertSame(c.session, hosted.acquire(KEY) { HostedApps.App(c.model, c.session) }.session)
     }
 
     @Test

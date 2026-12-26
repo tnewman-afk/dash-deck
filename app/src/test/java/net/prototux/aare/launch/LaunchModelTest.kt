@@ -48,4 +48,16 @@ class LaunchModelTest {
         assertEquals(LaunchPhase.STARTING, model.phase)
         assertEquals(null, model.failure)
     }
+
+    /** Two screens of a kept app overlap for a moment: the old one leaving doesn't hide the new one's surface. */
+    @Test
+    fun aSurfaceReplacedBeforeItLeftHidesNothing() {
+        val model = LaunchModel()
+        val old = model.show()
+        val new = model.show()
+        model.hide(old)
+        assertEquals(listOf(LaunchEffect.Connect(new)), model.send(LaunchEvent.WorkerStarted(new)))
+        model.hide(new)
+        assertEquals(listOf(LaunchEffect.Release), model.send(LaunchEvent.WorkerStarted(new)))
+    }
 }
