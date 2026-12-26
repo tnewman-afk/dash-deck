@@ -28,13 +28,13 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -90,6 +90,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import java.util.Calendar
 import java.util.Date
 import kotlin.math.PI
@@ -123,10 +124,18 @@ internal fun MusicCard(state: CarUiState, actions: CarActions, modifier: Modifie
             val low = maxHeight < 210.dp
             val touch = LocalCarDimens.current.touchTarget
             Crossfade(np.art, Modifier.fillMaxSize(), animationSpec = tween(700), label = "cover") { art -> if (art != null) FrostedArt(art, Modifier.sharedArt().clip(MaterialTheme.shapes.large)) }
-            LocalMediaCardBackdrop.current?.let { bars -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) { bars(Modifier.fillMaxWidth().fillMaxHeight(0.5f)) } }
+            // The sound, and darker ground for it to stand on, while something plays.
+            val lights = LocalMediaCardBackdrop.current?.takeIf { !low && !state.drivingRestricted }
+            val ground by animateFloatAsState(if (lights != null && np.playing) 0.42f else 0f, tween(700), label = "ground")
+            Box(Modifier.fillMaxSize().drawWithContent { drawRect(Brush.verticalGradient(0f to Color.Black.copy(alpha = ground * 0.35f), 0.42f to Color.Black.copy(alpha = ground), 1f to Color.Transparent)) })
             Column(Modifier.fillMaxSize().padding(start = 18.dp, end = 18.dp, bottom = if (low) 4.dp else 8.dp, top = 16.dp)) {
-                if (!low) media?.let { DockIcon(it, 34.dp) }
-                Spacer(Modifier.weight(1f))
+                if (!low) media?.let { Box(Modifier.zIndex(1f)) { DockIcon(it, 34.dp) } }
+                // The sound stands on the song's title, clear of the words and the buttons; a low card has no room for it.
+                // It may rise past the app's icon, almost to the card's top.
+                BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
+                    val rise = minOf(maxHeight + 40.dp, 190.dp)
+                    lights?.invoke(Modifier.fillMaxWidth().wrapContentHeight(Alignment.Bottom, unbounded = true).height(rise).padding(bottom = 6.dp))
+                }
                 AnimatedContent(np.title to np.subtitle, transitionSpec = { slideFade() }, label = "song") { (title, artist) ->
                     Column {
                         val shade = if (np.art != null) Shadow(Color.Black.copy(alpha = 0.45f), blurRadius = 14f) else null

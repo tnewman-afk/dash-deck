@@ -685,6 +685,22 @@ test, not in a composable.
   (release, open on the phone) when the start fails, which the diagnostic log notes with the same
   line as a launched app's.
 
+## Launched apps: a navigation app outlives its screen
+
+Leaving a launched app's screen released its display, and opening it again started the app with
+CLEAR_TASK: a route set in Waze was gone after one look at the home screen. Now a launched
+navigation app is kept by `launch/HostedApps.kt` for as long as the car is connected.
+
+- When its last screen closes it is parked (`ILaunchHost.park`): the display stays with no surface,
+  the phone gets its focus back and may sleep. The next screen's surface goes to the same display
+  (`LaunchEffect.Resume`). Other launched apps close with their screen, as before.
+- An app no longer on its display (opened on the phone, or it closed itself) is started again. A
+  navigation app's start brings its running task over, as a game's does, and only clears it when that fails.
+- Two screens of one app overlap during a transition: they share the app, and `LaunchModel.hide` ignores
+  the old one's surface leaving.
+- Checked on a Xiaomi 17 Pro Max with Waze guiding: home and back, quick hops, and a new connection
+  all kept the route and the same activity. Not driven with yet.
+
 ## Launched apps: a helper per app
 
 Each launched app's screen binds a helper of its own: `AppLauncher` takes a key per role and

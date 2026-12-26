@@ -23,6 +23,8 @@ interface LaunchHelper {
     fun pinch(downTime: Long, eventTime: Long, action: Int, xy: FloatArray)
     fun key(eventTime: Long, action: Int, keyCode: Int)
     fun view(uri: String, pkg: String): Boolean
+    /** Keeps the app on its display, with nothing to draw into, until the next [resize]. */
+    fun park() {}
     /** False once the app on the display closed itself. */
     fun showsApp(): Boolean = true
     /** Gives up a [connect] that waits, which returns false now, as those after it do. A bound helper stays. Does not block. */
@@ -95,6 +97,13 @@ internal class LaunchSession(
         var taken = false
         for (effect in send(event)) when (effect) {
             LaunchEffect.Resize -> { resize(picture, dpi); taken = true }
+            is LaunchEffect.Resume -> {
+                handOver(picture) {
+                    if (helper.showsApp()) helper.resize(picture.surface, picture.width, picture.height, dpi)
+                    else steps(listOf(LaunchEffect.Start(effect.surface)), picture, start, onStarted)
+                }
+                taken = true
+            }
             is LaunchEffect.SpawnWorker -> {
                 handOver(picture) { steps(send(LaunchEvent.WorkerStarted(effect.surface)), picture, start, onStarted) }
                 taken = true
@@ -108,6 +117,15 @@ internal class LaunchSession(
     /** The surface changed size: the display follows, if [send] says so. */
     fun surfaceResized(picture: Picture, dpi: Int) {
         if (LaunchEffect.Resize in send(LaunchEvent.SurfaceResized)) resize(picture, dpi) else releaseSurface(picture.surface)
+    }
+
+    /** The screen closed and the app stays, see [HostedApps]: its display lets go of the last surface. */
+    fun park() {
+        post(HelperCall.Step {
+            helper.park()
+            held?.let(releaseSurface)
+            held = null
+        })
     }
 
     fun keyboardInCar(inCar: Boolean) {

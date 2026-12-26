@@ -37,6 +37,7 @@ import net.prototux.aare.host.Assistants
 import net.prototux.aare.host.CarRuntime
 import net.prototux.aare.launch.AppLauncher
 import net.prototux.aare.launch.FingerGesture
+import net.prototux.aare.launch.HostedApps
 import net.prototux.aare.launch.LaunchEffect
 import net.prototux.aare.launch.LaunchEvent
 import net.prototux.aare.launch.LaunchFailure
@@ -85,12 +86,24 @@ internal fun StandaloneAppScreen(
     helperKey: String = AppLauncher.appKey(packageName),
 ) {
     val context = LocalContext.current
-    val model = remember(packageName) { LaunchModel() }
     // The helper died under the app: its display is gone, so the screen says so rather than show a
     // frozen picture. A new surface (parking again, reopening) connects a new helper.
     val latestRuntime by rememberUpdatedState(runtime)
+    // A navigation app outlives this screen, so its route does too: see HostedApps.
+    val hosted = remember(packageName) { runtime.hostedApps.takeIf { runtime.ui.app(appId)?.isNavigation == true } }
+    val lease = remember(packageName) { hosted?.let { apps ->
+        HostedApps.Lease(apps, helperKey) {
+            val model = LaunchModel()
+            lateinit var app: HostedApps.App
+            app = HostedApps.App(model, LaunchSession.open(context, helperKey, packageName, model::send,
+                onHelperDied = { apps.died(helperKey, app) },
+                onDestinationLost = { runtime.noticeDestinationNotOpened() }))
+            app
+        }
+    } }
+    val model = remember(packageName) { lease?.app?.model ?: LaunchModel() }
     val session = remember(packageName) {
-        LaunchSession.open(context, helperKey, packageName, model::send,
+        lease?.app?.session ?: LaunchSession.open(context, helperKey, packageName, model::send,
             onHelperDied = { model.send(LaunchEvent.HelperDied) },
             onDestinationLost = { latestRuntime.noticeDestinationNotOpened() })
     }
@@ -112,7 +125,7 @@ internal fun StandaloneAppScreen(
             runtime.unregisterScreenBack(appId, back)
             // A place that never made it (no launcher) mustn't come back on the next, unrelated open.
             runtime.standaloneViews.remove(packageName)
-            if (LaunchEffect.Release in model.send(LaunchEvent.Disposed)) session.release()
+            if (lease == null && LaunchEffect.Release in model.send(LaunchEvent.Disposed)) session.release()
         }
     }
 
@@ -150,7 +163,7 @@ internal fun StandaloneAppScreen(
             CursorPane(Modifier.fillMaxSize()) {
                 LaunchedAppSurface(model, session, packageName, runtime.densityDpi, Modifier.fillMaxSize(),
                     start = { helper, surface, w, h -> helper.keyboardInCar(!runtime.ui.drivingRestricted); helper.start(surface, w, h, runtime.densityDpi, packageName, runtime.settings.standaloneKeepScreenAwake) },
-                    resumeAfterDrive = resumeAfterDrive, audioOnly = audioOnly)
+                    resumeAfterDrive = resumeAfterDrive, audioOnly = audioOnly, kept = lease != null)
             }
             // A quiet reminder that this isn't an Android Auto app, until the app has been read once: it
             // lies over the app's top edge, where a map has its search. Not over a navigation app at
@@ -217,12 +230,14 @@ internal fun LaunchedAppSurface(
     /** Hand a new surface to the app already running on its display instead of starting it again. */
     resumeAfterDrive: Boolean = false,
     audioOnly: Boolean = false,
+    /** The app is one of [HostedApps]: it may be running already, and is then given this surface. */
+    kept: Boolean = false,
 ) {
     // This surface's number: what a view that outlived it sends still belongs to it, not to the next.
     val number = remember(model) { AtomicInteger() }
     DisposableEffect(model) {
         number.set(model.show())
-        onDispose { model.send(LaunchEvent.SurfaceGone) }
+        onDispose { model.hide(number.get()) }
     }
     val latestStart by rememberUpdatedState(start)
     val latestOnStarted by rememberUpdatedState(onStarted)
@@ -236,7 +251,7 @@ internal fun LaunchedAppSurface(
                     // A new Surface at each callback: the session releases it when the next one replaces it.
                     override fun onSurfaceTextureAvailable(st: SurfaceTexture, w: Int, h: Int) {
                         session.surfaceAvailable(
-                            LaunchEvent.SurfaceAvailable(number.get(), latestResumeAfterDrive, latestAudioOnly),
+                            LaunchEvent.SurfaceAvailable(number.get(), latestResumeAfterDrive, latestAudioOnly, kept),
                             Picture(Surface(st), w, h), latestDpi,
                             start = { helper, picture -> latestStart(helper, picture.surface, picture.width, picture.height) },
                             onStarted = { latestOnStarted(it) },

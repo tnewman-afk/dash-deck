@@ -53,6 +53,9 @@ class LaunchHostService : ILaunchHost.Stub {
     /** Input with no display to take it was logged, once until the next display. */
     @Volatile private var droppedLogged = false
     @Volatile private var keyboardInCar = false
+    /** What [start] was asked, for the display's return from [park]. */
+    @Volatile private var keepAwake = false
+    @Volatile private var parked = false
     @Volatile private var displayWakeLock: PowerManager.WakeLock? = null
     private var screenOffReceiver: BroadcastReceiver? = null
     private var receiverContext: Context? = null
@@ -88,6 +91,7 @@ class LaunchHostService : ILaunchHost.Stub {
         val vd = createDisplay(ctx, surface, width, height, dpi) ?: return LaunchCode.NO_DISPLAY
         shown(vd, width, height)
         keyboard(displayId, keyboardInCar)
+        keepAwake = keepDisplayAwake
         if (keepDisplayAwake) enableKeepAwakeFallback(ctx, displayId)
         if (!launch(ctx, packageName, displayId)) {
             // No empty display, which the car would show as a black screen: the caller says why instead.
@@ -120,6 +124,17 @@ class LaunchHostService : ILaunchHost.Stub {
         runCatching { vd.surface = surface }
         this.width = width
         this.height = height
+        if (!parked) return
+        parked = false
+        if (keepAwake) callerContext()?.let { enableKeepAwakeFallback(it, displayId) }
+    }
+
+    override fun park() {
+        val vd = display ?: return dropped("park")
+        parked = true
+        letSleep()
+        focusPhone(displayId)
+        runCatching { vd.surface = null }.onFailure { Log.w(TAG, "display $displayId keeps its surface: ${it.message}") }
     }
 
     override fun touch(downTime: Long, eventTime: Long, action: Int, x: Float, y: Float, pointerId: Int) {
@@ -219,7 +234,8 @@ class LaunchHostService : ILaunchHost.Stub {
         displayId.takeIf { display != null && it >= 0 }?.let { keyboard(it, inCar) }
     }
 
-    override fun stop() {
+    /** Ends what [enableKeepAwakeFallback] holds. */
+    private fun letSleep() {
         screenOffReceiver?.let { receiver ->
             receiverContext?.let { context -> runCatching { context.unregisterReceiver(receiver) } }
         }
@@ -227,6 +243,12 @@ class LaunchHostService : ILaunchHost.Stub {
         receiverContext = null
         displayWakeLock?.let { lock -> runCatching { if (lock.isHeld) lock.release() } }
         displayWakeLock = null
+    }
+
+    override fun stop() {
+        letSleep()
+        parked = false
+        keepAwake = false
         display?.let { focusPhone(displayId); runCatching { it.release() } }
         display = null
         displayId = -1
@@ -414,13 +436,17 @@ class LaunchHostService : ILaunchHost.Stub {
     private fun isGame(ctx: Context, pkg: String): Boolean =
         runCatching { ctx.packageManager.getApplicationInfo(pkg, 0).category == ApplicationInfo.CATEGORY_GAME }.getOrDefault(false)
 
+    private fun isNavigation(ctx: Context, pkg: String): Boolean =
+        runCatching { isNavigationApp(ctx.packageManager.getApplicationInfo(pkg, 0)) }.getOrDefault(false)
+
     /** Launch [pkg]'s main activity onto [onDisplay]. */
     @SuppressLint("QueryPermissionsNeeded")
     private fun launch(ctx: Context, pkg: String, onDisplay: Int): Boolean = runCatching {
         val intent = ctx.packageManager.getLaunchIntentForPackage(pkg)?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) ?: return false
         // A game still running is brought over as it is. Cleared, its new screen starts in the process
         // of the old one, which Unity's engine can't take: Crossy Road crashed when opened again.
-        if (isGame(ctx, pkg) && startOn(ctx, Intent(intent), onDisplay(onDisplay)) && showsApp()) return true
+        // A navigation app would lose its route.
+        if ((isGame(ctx, pkg) || isNavigation(ctx, pkg)) && startOn(ctx, Intent(intent), onDisplay(onDisplay)) && showsApp()) return true
         startOn(ctx, intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK), onDisplay(onDisplay))
     }.onFailure { Log.w(TAG, "startActivity($pkg) failed: ${it.message}") }.getOrDefault(false)
 

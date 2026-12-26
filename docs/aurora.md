@@ -16,6 +16,9 @@ DashDeck's own car screen (`ui/car/aurora`): a layout and a theme, chosen like a
   cover's light. A tap on a line goes there; dragged, the words come back to the song after a moment. The
   note button changes to the plain player and back, and it opens the way it was left. Flick the cover for
   the next or previous song.
+- **The sound on the home card.** The music card's visualizer is the lyrics screen's row of lights: in the
+  cover's colours, standing on the song's title, clear of the words and buttons. A visualizer card without
+  colours of its own looks the same. It follows the opacity setting, not the bars' colours, shape and fall.
 - **Control deck.** Tap the time, or pull down from the middle of the top edge: day or night, the
   backdrop's mood, less motion, passenger mode, screen off, editing the home, and home actions.
 
@@ -33,6 +36,11 @@ settings turns them off. They are kept in memory only. Times are only taken from
 length (within 4 s), as another cut's would drift; failing that the words are shown without times. The lit
 line follows what the car's speakers play, by the visualizer's model of how far they are behind the phone
 (`TapRing.leadMs`) and its delay setting.
+
+**SoundCloud** (and YouTube) name the uploader as the artist, and often the real one in the title: "Artist -
+Title (prod. Someone) [FREE DL]". `songsOf` reads the song out of that and asks for it first. Failing that, a
+title alone will do when the library has one artist's song of that name and length. A sped up, slowed or
+remixed upload gets the song's words without their times.
 
 **Spotify** lets only Google's Android Auto connect to its library. Its player runs from Android's media
 session instead (song, cover, position, play, skip, seek), and the library button opens Spotify itself on
