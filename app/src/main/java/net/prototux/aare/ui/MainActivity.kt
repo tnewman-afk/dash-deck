@@ -1937,7 +1937,7 @@ private fun CertificatesCard(certs: CertificateStore, state: ProjectionService.S
         else { pickCert = uri; keyPicker.launch(arrayOf("*/*")) }
     }
     Section(stringResource(R.string.cert_section_title)) {
-        Text(stringResource(R.string.cert_hint),
+        Text(stringResource(if (certs.bundledVersion != null) R.string.cert_hint_bundled else R.string.cert_hint),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(8.dp))
         entries.forEach { e ->

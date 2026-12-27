@@ -951,11 +951,12 @@ class Settings(context: Context) {
         get() = prefs.getString("instance_id", null) ?: UUID.randomUUID().toString().also { prefs.edit { putString("instance_id", it) } }
 
     /**
-     * Replace the downloaded certificate when a newer one is published (see CertificateUpdates).
-     * Off by default: it means a daily request to a third-party repository.
+     * Download a newer phone certificate when one is published (see CertificateUpdates). On by
+     * default in DashDeck (off in AARE): the one the app came with expires within months, and most
+     * factory head units then refuse the phone. It means a daily request to a third-party repository.
      */
     var certAutoUpdate: Boolean
-        get() = prefs.getBoolean("cert_auto_update", false)
+        get() = prefs.getBoolean("cert_auto_update", true)
         set(v) = prefs.edit { putBoolean("cert_auto_update", v) }
 
     // Certificate-update state (see CertificateUpdates): when the repository was last asked, and

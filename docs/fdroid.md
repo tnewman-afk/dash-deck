@@ -12,7 +12,8 @@ submits it, and for each release after that.
   in each release commit. The release workflow refuses a tag that doesn't match them.
 - **No update check:** build with `-Paare.updateCheck=false`; F-Droid updates the app itself. The
   check's settings section is hidden too.
-- **Nothing secret in the build:** no built-in certificate since 2.0; dependencies come from Google's
+- **Nothing secret in the build:** no built-in certificate since 2.0 (DashDeck has one again, downloaded by
+  the build: use `-Pdashdeck.bundleCert=false`); dependencies come from Google's
   Maven, Maven Central and the Gradle plugin portal only. Licence GPL-3.0-or-later.
 
 ## Suggested recipe

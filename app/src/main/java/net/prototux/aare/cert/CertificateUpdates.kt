@@ -20,15 +20,15 @@ import kotlin.concurrent.thread
 /**
  * Keeps the Google-issued certificate usable, for head units that accept no other.
  *
- * A downloaded certificate comes from an Android Auto build and expires a few months later. With
- * automatic updates on (Advanced > Phone certificates; off by default, as it means a request to a
- * third-party repository), the repository's version is checked at most once a day and never while
+ * The certificate the app comes with, or a downloaded one, is from an Android Auto build and expires
+ * a few months later. With automatic updates on (Advanced > Phone certificates; on by default in
+ * DashDeck, off in AARE), the repository's version is checked at most once a day and never while
  * a car is connected: a newer certificate replaces the downloaded one and is offered first.
  *
  * Either way, when the Google-issued certificate that lasts longest expires within [WARN_DAYS]
  * days, the home screen warns and one notification says so, with a Download action; another comes
- * once it has expired. Phones without a Google-issued certificate get neither: the head units they
- * connect to don't need one.
+ * once it has expired. Phones without a Google-issued certificate (a build without one, and nothing
+ * downloaded) get neither: the head units they connect to don't need one.
  */
 object CertificateUpdates {
     private const val TAG = "AareCertUpdate"
@@ -83,7 +83,7 @@ object CertificateUpdates {
         runCatching {
             val latest = CertificateDownload.latestVersion()
             settings.certUpdateLastCheckMs = System.currentTimeMillis()
-            if (latest == certs.downloadedVersion()) return
+            if (latest == certs.downloadedVersion() || latest == certs.bundledVersion) return
             val download = CertificateDownload.fetch()
             val longest = certs.entries().filter { it.isGoogleIssued }.maxOfOrNull { it.notAfter }
             if (!replaces(CertificateDownload.notAfter(download.certPem), longest)) {

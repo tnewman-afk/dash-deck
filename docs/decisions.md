@@ -45,6 +45,8 @@ in a car session (not the on-phone preview), sits outside the user's app order, 
 
 ## Downloading Android Auto's certificate
 
+*DashDeck decided otherwise since: see "Google's certificate comes with the app" at the end.*
+
 *Advanced > Phone certificates > Download certificate* fetches `android-auto/latest/` from
 github.com/iscle/android-auto-certificates (raw.githubusercontent.com), only on tap: no background
 check, so AARE contacts that host only when the user asks. That repository is a third party, so the
@@ -2186,3 +2188,27 @@ that `isEncrypted()` (a system API, called by reflection; if it can't be called 
 dropped, and the log says so once): Android doesn't encrypt a link to a bonded LE device unless the device asks,
 so a device that copies the knob's address would otherwise get its keys through. The template
 firmware asks for encryption as the phone connects and sends nothing before. See `knob/`.
+
+## Google's certificate comes with the app, and keeps itself current (DashDeck, 2026-12-27)
+
+The owner's decision, against AARE's (*Downloading Android Auto's certificate*, *F-Droid groundwork*):
+most factory head units refuse the phone without it, and a first connection that fails for a reason three
+taps deep looks like an app that doesn't work.
+
+- **The build downloads it, git never has it.** `fetchPhoneCertificate` asks on every build, so a release
+  always carries the current one and nobody has to remember. A key committed to a public repository would
+  be stale within months and set off secret scanners.
+- **A bad one stops the build**, a debug build included: not signed by the pinned CA, another key, or
+  under 14 days left (`CertificateUpdates.WARN_DAYS`; the app would warn from its first start). No network
+  is only a warning while the last good copy is still good. The finished APK is opened and checked too,
+  as packaging is where an asset gets lost.
+- **Its test is a head unit, not a parser.** `BundledCertificateTest` runs the app's own TLS code against
+  one that trusts nothing but Google Automotive Link, and has it refuse the generated certificate.
+- **Automatic updates are on by default**, also for those who update the app and never touched the switch;
+  an explicit *off* stays off. With the built-in one current, that is one small request a day and no
+  download. It stays out of settings backups: a file can't switch it back on.
+- **A download that the built-in one outlasts isn't offered any more.** Otherwise the first connection
+  after an app update still tries last season's certificate.
+- **The risk is the owner's:** the key is Google's, the same in every Android Auto install and published by
+  that repository, but an APK that carries it can be the subject of a takedown. `-Pdashdeck.bundleCert=false`
+  is the way back; the download then works as before.

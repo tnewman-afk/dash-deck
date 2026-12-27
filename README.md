@@ -67,10 +67,12 @@ Prefer another look? AARE's styles are all still there, under *Car screen > Styl
    (an accessibility service), videos and screen capture. Whatever couldn't be allowed is listed with
    its steps and a button to the right settings page. The button stays under *Advanced*.
 4. Tap **Turn on** under *Maps & Waze in the car*.
-5. Most factory head units only accept a certificate issued by Google:
-   **Advanced > Phone certificates > Download certificate**.
-6. Pair the car over Bluetooth for wireless, or plug in USB. A new USB car has to be trusted once:
+5. Pair the car over Bluetooth for wireless, or plug in USB. A new USB car has to be trusted once:
    tap **Trust** on the phone, then reconnect.
+
+Most factory head units only accept a certificate issued by Google. DashDeck comes with the one from
+Google's Android Auto app and downloads the next one before it expires, so there is nothing to set up. The
+switch is under **Advanced > Phone certificates**.
 
 Try it **parked** first. Shizuku has to be started again after a reboot: DashDeck's home screen says
 when it isn't running.
@@ -129,6 +131,8 @@ AARE's apps, styles and car support, plus:
   tapped **Trust** is restarted for you, as if the cable had been replugged.
 - **Cars that ask first (Nissan and others over USB):** a car just plugged in gets a minute to start
   talking instead of 15 seconds, and tapping **Trust** connects at once instead of at the next replug.
+- **Cars that only accept Google's certificate** work from the first connection: it is in the app and
+  [keeps itself current](docs/certificates.md). AARE has you download it, and again every few months.
 - **Car audio can't be set to a method the phone doesn't have.** *Root* could be picked without root,
   and then nothing played, with a message to set up car audio.
 
@@ -165,6 +169,9 @@ JDK 17 to 21 and the Android SDK (platform 37).
 ./gradlew :aap:test :app:testFullDebugUnitTest
 ```
 
+Every build downloads the current phone certificate and puts it in the app, and stops if it isn't genuine
+or has less than two weeks left. `-Pdashdeck.bundleCert=false` builds without it.
+
 On Windows, clone into a short path: the source tree is deep and the build tools stop at 260
 characters.
 
@@ -181,7 +188,8 @@ the rest of [docs](docs).
 ## Licence
 
 GPL-3.0-or-later, like AARE: see [LICENSE](LICENSE). Not affiliated with Google. Android Auto is a
-trademark of Google LLC.
+trademark of Google LLC. The phone certificate and key in the app come from Google's Android Auto: they
+aren't part of this source, and the licence doesn't cover them.
 
 AARE is copyright its contributors. DashDeck's changes to it, made since December 2026, are
 Copyright (C) 2026 Thomas Newman ([javalsta.com](https://javalsta.com)): the files with that notice at the

@@ -69,4 +69,5 @@
     <string name="nav_setup_title" translatable="false">%1$s in the car</string>
     <string name="nav_setup_subtitle" translatable="false">These only accept Google\'s Android Auto. DashDeck runs them on a car-sized screen of their own through Shizuku instead, also while driving and with the phone locked</string>
     <string name="nav_setup_action" translatable="false">Turn on</string>
+    <string name="cert_hint_bundled" translatable="false">Head units check the phone\'s certificate, and most cars only accept one issued by Google. DashDeck comes with the one from Google\'s Android Auto app, so there is nothing to do here. Newer ones come from github.com/iscle/android-auto-certificates. You can also import one you have the right to use (PEM certificate + PKCS#8 key, or PKCS#12).</string>
 </resources>

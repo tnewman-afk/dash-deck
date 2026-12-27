@@ -18,14 +18,15 @@ import java.util.Date
  * The phone certificates offered to head units, in order.
  *
  * Head units built on Google's receiver library only accept a phone certificate issued by
- * Google; open-source and some OEM head units accept any. We always have a generated self-signed
- * one, and the user may import others (PEM certificate chain + PKCS#8 key, or a PKCS#12 file).
+ * Google; open-source and some OEM head units accept any. The app comes with Google's (put in by the
+ * build, see app/build.gradle.kts), we always have a generated self-signed one, and the user may
+ * import others (PEM certificate chain + PKCS#8 key, or a PKCS#12 file).
  * When a head unit rejects the certificate during the handshake, the next connection offers the
  * next one, the way a TLS server can't know in advance what a client trusts.
  */
 class CertificateStore(private val context: Context) {
 
-    class Entry(val name: String, val identity: PhoneIdentity, val removable: Boolean = true) {
+    class Entry(val name: String, val identity: PhoneIdentity, val removable: Boolean = true, val downloaded: Boolean = false) {
         val subject: String get() = identity.certificate.subjectX500Principal.name
         val notAfter get() = identity.certificate.notAfter
         val selfSigned: Boolean get() = identity.certificate.subjectX500Principal == identity.certificate.issuerX500Principal
@@ -36,18 +37,34 @@ class CertificateStore(private val context: Context) {
     private val dir = File(context.filesDir, "certs").apply { mkdirs() }
 
     /**
-     * All usable identities: imported ones first (they're the reason to import), then the generated
-     * one, which always works.
+     * All usable identities: imported ones first (they're the reason to import), then the one the
+     * app came with, then the generated one, which always works.
      */
     fun entries(): List<Entry> {
         val imported = dir.listFiles { f -> f.isDirectory && f.name != "_generated" }.orEmpty().sortedBy { it.name }.mapNotNull { load(it) }
-        return imported + Entry(GENERATED, generated(), removable = false)
+        return arrange(imported, bundled, Entry(GENERATED, generated(), removable = false))
     }
 
-    /** Whether a Google-issued certificate (downloaded or imported) is available to offer. */
-    fun hasGoogleCertificate(): Boolean = entries().any { it.isGoogleIssued }
+    /** Whether a Google-issued certificate that hasn't expired is available to offer. */
+    fun hasGoogleCertificate(now: Date = Date()): Boolean = entries().any { it.isGoogleIssued && it.notAfter.after(now) }
 
-    /** AARE's own certificate, from the release build's assets; null in builds made without it. */
+    /** The Android Auto version the app's own certificate is from; null in builds made without one. */
+    val bundledVersion: String? by lazy {
+        runCatching { asset("version.txt").trim() }.getOrNull()?.ifEmpty { null }
+    }
+
+    /** The certificate the app came with. */
+    private val bundled: Entry? by lazy {
+        val version = bundledVersion ?: return@lazy null
+        runCatching {
+            val chain = CertificateFactory.getInstance("X.509")
+                .generateCertificates(asset("certificate.pem").byteInputStream()).map { it as X509Certificate }
+            Entry("$DOWNLOADED_PREFIX$version$BUNDLED_SUFFIX", PhoneIdentity(chain.first(), parsePkcs8(asset("private-key.pem")), chain.drop(1)), removable = false)
+        }.getOrNull()
+    }
+
+    private fun asset(name: String): String = context.assets.open("$BUNDLED_DIR/$name").bufferedReader().use { it.readText() }
+
     /** Identity to offer for attempt [index] (wraps around). */
     fun pick(index: Int, now: Date = Date()): Entry {
         val usable = offerable(now)
@@ -93,11 +110,11 @@ class CertificateStore(private val context: Context) {
      * Stores a certificate from [CertificateDownload], replacing any earlier download: only the
      * latest is worth offering, and an older one would be tried first (entries sort by name).
      */
-    fun importDownloaded(d: CertificateDownload.Downloaded): Entry {
+    fun importDownloaded(d: CertificateDownload.Downloaded): Entry = synchronized(DOWNLOAD_LOCK) {
         dir.listFiles().orEmpty().filter { File(it, DOWNLOADED_MARKER).exists() }.forEach { it.deleteRecursively() }
         val saved = savePem(DOWNLOADED_PREFIX + d.version, d.certPem, d.keyPem)
         File(saved, DOWNLOADED_MARKER).writeText(CertificateDownload.SOURCE)
-        return load(saved)!!
+        load(saved)!!
     }
 
     /** The repository version of the certificate [importDownloaded] saved, or null if there is none. */
@@ -139,7 +156,8 @@ class CertificateStore(private val context: Context) {
         val chain = CertificateFactory.getInstance("X.509")
             .generateCertificates(File(d, "chain.pem").inputStream()).map { it as X509Certificate }
         val key = parsePkcs8(File(d, "key.pem").readText())
-        Entry(if (d.name == "_generated") GENERATED else d.name, PhoneIdentity(chain.first(), key, chain.drop(1)), removable = d.name != "_generated")
+        Entry(if (d.name == "_generated") GENERATED else d.name, PhoneIdentity(chain.first(), key, chain.drop(1)),
+            removable = d.name != "_generated", downloaded = File(d, DOWNLOADED_MARKER).exists())
     }.getOrNull()
 
     companion object {
@@ -147,6 +165,22 @@ class CertificateStore(private val context: Context) {
         /** Marks a certificate directory written by [importDownloaded]. */
         private const val DOWNLOADED_MARKER = "downloaded"
         private const val DOWNLOADED_PREFIX = "Android Auto "
+        /** Where the build puts the app's own certificate, in the assets. */
+        private const val BUNDLED_DIR = "phone_identity"
+        private const val BUNDLED_SUFFIX = " (built in)"
+        /** The daily check and a tap on Download can end at the same moment, each with a store of its own. */
+        private val DOWNLOAD_LOCK = Any()
+
+        /**
+         * The order of [entries]. The app's own certificate gives way to an imported copy of itself,
+         * and a download it outlasts gives way to it: an app update brings a newer one than was
+         * downloaded before, and offering both costs a strict car a refused connection.
+         */
+        internal fun arrange(imported: List<Entry>, bundled: Entry?, generated: Entry): List<Entry> {
+            if (bundled == null) return imported + generated
+            if (imported.any { it.identity.certificate == bundled.identity.certificate }) return imported + generated
+            return imported.filterNot { it.downloaded && it.notAfter.before(bundled.notAfter) } + bundled + generated
+        }
 
         fun pem(type: String, der: ByteArray) =
             "-----BEGIN $type-----\n" + Base64.encodeToString(der, Base64.NO_WRAP).chunked(64).joinToString("\n") + "\n-----END $type-----\n"

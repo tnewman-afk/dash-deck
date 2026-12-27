@@ -168,7 +168,7 @@ object SettingsBackup {
         "location_off_always",
         "companion_wifi_shizuku",
         "standalone_driving_rules", // which phone apps show while driving
-        "cert_auto_update", // a daily request to a third-party repository, replacing the certificate
+        "cert_auto_update", // a daily request to a third-party repository: on by default, and a file can't undo an opt-out
         "jellyfin_allow_lan_http", // permits plain unencrypted http:// on the home network: opt-in on this phone only
     )
 

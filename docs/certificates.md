@@ -80,30 +80,39 @@ check, so not every factory head unit does. Reports from real cars are welcome (
 
 ## What AARE does
 
+- **Google's certificate, built in (DashDeck):** every build downloads the current one from
+  [iscle/android-auto-certificates](https://github.com/iscle/android-auto-certificates) and puts it in the
+  APK (`fetchPhoneCertificate` in `app/build.gradle.kts`), so a car that checks accepts the phone from the
+  first connection. The build stops unless Google Automotive Link's pinned CA signed it, the key matches
+  and it has two weeks left; `check…ApkPhoneCertificate` then checks it once more inside the finished APK,
+  and `BundledCertificateTest` has a simulated head unit that trusts only that CA accept it. It is never in
+  git. Without a network a build keeps the last good one; `-Pdashdeck.bundleCert=false` leaves it out, and
+  the app is then as AARE is. AARE itself doesn't ship Google's certificate or key.
 - **Its own certificate:**
   - On first launch AARE **generates a self-signed certificate** and key on the phone, and offers
-    it after any imported one. (Releases up to 1.6 also carried a built-in self-signed certificate,
+    it after any imported one and the built-in one. (Releases up to 1.6 also carried a built-in self-signed certificate,
     meant for a vendor or CA to sign one day; it was dropped for 2.0, as head units that accept one
     accept the other.)
   - Head units that don't check the phone accept it; Google-library head units refuse it.
 - **Importing a certificate:** under *Advanced > Phone certificates* you can import a certificate
-  chain and key (PEM, or a PKCS#12 file) that you are entitled to use. AARE doesn't ship Google's
-  certificate or key. *Download certificate* fetches the ones extracted from the latest Android
-  Auto app from [iscle/android-auto-certificates](https://github.com/iscle/android-auto-certificates)
-  (the files under `android-auto/latest/`), only when you tap it. That repository is a third party,
+  chain and key (PEM, or a PKCS#12 file) that you are entitled to use. *Download certificate* fetches
+  the ones extracted from the latest Android Auto app from the same repository
+  (the files under `android-auto/latest/`). That repository is a third party,
   so AARE keeps the download only if its chain contains the Google Automotive Link CA (pinned by
   SHA-256 `49e52efc…c4ad17f`), the CA signed the leaf, and the key signs data the leaf's public key
   verifies. A new download replaces the previous one; certificates you imported stay.
   [extract_key.py](../extract_key.py) gets the same files from an Android Auto APK.
-- **Keeping it current:** a downloaded certificate expires a few months after the Android Auto
-  build it comes from. With *Update the downloaded certificate automatically* on (off by default),
-  AARE asks that repository for its version at most once a day, never while a car is connected,
+- **Keeping it current:** the certificate expires a few months after the Android Auto
+  build it comes from. With *Update the downloaded certificate automatically* on (**on by default** in
+  DashDeck, off in AARE),
+  the app asks that repository for its version at most once a day, never while a car is connected,
   and downloads the new certificate only if it lasts longer than the Google-issued one on the
   phone; it then replaces the previous download and is offered first. Whether or not it is on,
   when the longest-lasting Google-issued certificate expires within two weeks, the home screen
   warns and one notification says so (another once it has expired), with a *Download certificate*
   action. These checks run when AARE opens and after each session.
-- **Fallback order:** imported certificates first, then the built-in one, then the generated one;
+- **Fallback order:** imported and downloaded certificates first, then the built-in one, then the generated
+  one; expired ones are left out, and so is a download the built-in one outlasts.
   AARE offers them in turn. When a head unit
   refuses one (a failed handshake, or a non-zero `AUTH_COMPLETE`), the next connection offers
   the next one, and the connection log says so.

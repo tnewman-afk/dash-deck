@@ -21,7 +21,7 @@
 
 <p><b>Good to know</b></p>
 <ul>
-<li>Many factory head units only accept a certificate issued by Google. DashDeck can download the one extracted from the Android Auto app, from a third-party repository, only when you tap it; head units that don't check work without it. See the README for the list of tested cars.</li>
+<li>Many factory head units only accept a certificate issued by Google. DashDeck comes with the one from the Android Auto app and once a day looks for a newer one in a third-party repository, which you can turn off. See the README for the list of tested cars.</li>
 <li>Some features need a recent Android version, root or Shizuku: the app says which.</li>
 </ul>
 
